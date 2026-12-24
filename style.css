@@ -73,8 +73,6 @@ button {
 
 /* WALLPAPER */
 
-/* WALLPAPER */
-
 .wallpaper {
   position: absolute;
   inset: 0;
@@ -82,32 +80,29 @@ button {
   overflow: hidden;
 }
 
-.wallpaper::before,
-.wallpaper::after {
-  content: "";
+.wallpaper-image {
   position: absolute;
   inset: 0;
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   transition: opacity .35s ease;
 }
 
-.wallpaper::before {
-  background-image: url("assets/wallpapers/lockscreen.jpg");
+.lock-wallpaper {
   opacity: 1;
 }
 
-.wallpaper::after {
-  background-image: url("assets/wallpapers/homescreen.jpg");
+.home-wallpaper {
   opacity: 0;
 }
 
-.wallpaper.home-wallpaper::before {
+.wallpaper.show-home .lock-wallpaper {
   opacity: 0;
 }
 
-.wallpaper.home-wallpaper::after {
+.wallpaper.show-home .home-wallpaper {
   opacity: 1;
 }
 
