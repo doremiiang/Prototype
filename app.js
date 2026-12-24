@@ -3,6 +3,7 @@ const PASSCODE = "1201";
 
 const phone = document.getElementById("phone");
 const screen = document.getElementById("screen");
+const wallpaper = document.getElementById("wallpaper");
 
 const lockscreen = document.getElementById("lockscreen");
 const passcodeScreen = document.getElementById("passcode");
