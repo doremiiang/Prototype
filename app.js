@@ -108,7 +108,6 @@ function showScreen(name) {
 
   if (name === "lock") {
     lockscreen.classList.remove("hidden");
-    wallpaper.classList.remove("home-wallpaper");
     currentScreen = "lock";
   }
 
@@ -119,7 +118,6 @@ function showScreen(name) {
 
   if (name === "home") {
     homescreen.classList.remove("hidden");
-    wallpaper.classList.add("home-wallpaper");
     currentScreen = "home";
   }
 
@@ -129,14 +127,6 @@ function showScreen(name) {
   }
 
   updateHomebar();
-}
-
-function updateHomebar() {
-  if (currentScreen === "app") {
-    homebar.classList.add("dark");
-  } else {
-    homebar.classList.remove("dark");
-  }
 }
 
 /* --------------------------------
