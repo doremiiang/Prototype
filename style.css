@@ -77,15 +77,14 @@ button {
   position: absolute;
   inset: 0;
   z-index: 0;
-  overflow: hidden;
+  background-image: url("assets/wallpapers/lockscreen.jpg");
+  background-position: center;
+  background-size: cover;
+  transition: background-image .3s ease;
 }
 
-.wallpaper img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  object-position: center;
+.wallpaper.home-wallpaper {
+  background-image: url("assets/wallpapers/homescreen.jpg");
 }
 
 /* STATUS BAR */
