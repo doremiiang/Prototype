@@ -73,18 +73,42 @@ button {
 
 /* WALLPAPER */
 
+/* WALLPAPER */
+
 .wallpaper {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-image: url("assets/wallpapers/lockscreen.jpg");
-  background-position: center;
-  background-size: cover;
-  transition: background-image .3s ease;
+  overflow: hidden;
 }
 
-.wallpaper.home-wallpaper {
+.wallpaper::before,
+.wallpaper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transition: opacity .35s ease;
+}
+
+.wallpaper::before {
+  background-image: url("assets/wallpapers/lockscreen.jpg");
+  opacity: 1;
+}
+
+.wallpaper::after {
   background-image: url("assets/wallpapers/homescreen.jpg");
+  opacity: 0;
+}
+
+.wallpaper.home-wallpaper::before {
+  opacity: 0;
+}
+
+.wallpaper.home-wallpaper::after {
+  opacity: 1;
 }
 
 /* STATUS BAR */
