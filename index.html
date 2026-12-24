@@ -2,120 +2,102 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111114">
-  <title>Virtual Phone — Device Prototype</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111116">
+  <title>Virtual Phone AU — Device Prototype</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="workspace">
-    <header class="project-header">
-      <div>
-        <p class="eyebrow">VIRTUAL PHONE AU · MILESTONE 01</p>
-        <h1>Device Prototype</h1>
-        <p class="subtitle">A first look at the phone shell and display modes.</p>
+  <main class="stage" id="deviceStage">
+    <section class="phone" aria-label="Virtual phone device">
+      <div class="screen">
+        <div class="wallpaper" id="wallpaper"></div>
+
+        <header class="status-bar" aria-label="Status bar">
+          <span class="status-time" id="statusTime">09:41</span>
+
+          <span class="dynamic-island" aria-hidden="true"></span>
+
+          <div class="status-icons" aria-label="Signal, Wi-Fi, battery">
+            <svg viewBox="0 0 18 14" aria-hidden="true">
+              <path d="M1 5.2a12 12 0 0 1 16 0M4 8a7.5 7.5 0 0 1 10 0M7 10.8a3.2 3.2 0 0 1 4 0"/>
+              <circle cx="9" cy="12" r=".8" fill="currentColor" stroke="none"/>
+            </svg>
+
+            <svg viewBox="0 0 18 14" aria-hidden="true">
+              <path d="M2 10.5 9 3l7 7.5H2Z"/>
+              <path d="M5.5 10.5 9 6.8l3.5 3.7"/>
+            </svg>
+
+            <svg class="battery" viewBox="0 0 25 14" aria-hidden="true">
+              <rect x="1" y="2" width="20" height="10" rx="2"/>
+              <path d="M23 5v4"/>
+              <rect class="battery-fill" x="3" y="4" width="14" height="6" rx="1"/>
+            </svg>
+          </div>
+        </header>
+
+        <section class="lockscreen" aria-label="Prototype lock screen">
+          <div class="lockscreen-content">
+            <p class="lock-date" id="lockDate">
+              Thursday, December 25
+            </p>
+
+            <h1 class="lock-time" id="lockTime">09:41</h1>
+
+            <p class="lock-hint">Your phone prototype</p>
+          </div>
+
+          <div class="bottom-shortcuts" aria-hidden="true">
+            <span class="shortcut">
+              <span class="shortcut-glyph">◉</span>
+            </span>
+
+            <span class="shortcut">
+              <span class="shortcut-glyph">⌁</span>
+            </span>
+          </div>
+        </section>
+
+        <div class="home-indicator" aria-hidden="true"></div>
       </div>
-      <span class="build-tag">M1 / PREVIEW</span>
-    </header>
-
-    <section class="prototype-layout" aria-label="Device prototype preview">
-      <div class="device-stage" id="deviceStage">
-        <div class="device" id="device">
-          <div class="screen">
-            <div class="wallpaper" aria-hidden="true">
-              <div class="wallpaper-orb orb-one"></div>
-              <div class="wallpaper-orb orb-two"></div>
-              <div class="wallpaper-grain"></div>
-            </div>
-
-            <div class="status-bar">
-              <span class="status-time" id="statusTime">9:41</span>
-              <div class="island" aria-label="Dynamic Island"></div>
-              <div class="status-icons" aria-label="Status indicators">
-                <svg viewBox="0 0 18 12" role="img" aria-label="Cellular signal">
-                  <path d="M1 11V8.5h2V11zm4 0V6h2v5zm4 0V3.5h2V11zm4 0V1h2v10z" fill="currentColor"/>
-                </svg>
-                <svg viewBox="0 0 17 12" role="img" aria-label="Wi-Fi">
-                  <path d="M1 3.8C5.2.2 11.8.2 16 3.8L8.5 11z" fill="currentColor"/>
-                  <circle cx="8.5" cy="10.1" r="1" fill="#111"/>
-                </svg>
-                <svg viewBox="0 0 22 12" role="img" aria-label="Battery">
-                  <rect x="1" y="1" width="17" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.2"/>
-                  <rect x="3" y="3" width="12" height="6" rx="1" fill="currentColor"/>
-                  <path d="M19 4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                </svg>
-              </div>
-            </div>
-
-            <section class="lockscreen-content">
-              <p class="lock-date" id="lockDate">Thursday, December 25</p>
-              <p class="lock-time" id="lockTime">9:41</p>
-              <div class="lock-message">
-                <span class="lock-message-dot"></span>
-                <span>Device prototype</span>
-                <span class="lock-message-muted">Milestone 01</span>
-              </div>
-            </section>
-
-            <div class="lockscreen-bottom">
-              <button class="quick-action" type="button" aria-label="Flashlight preview">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l1 5-2 2v8l-3 3-3-3v-8L7 8l1-5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 6h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-              </button>
-              <p class="swipe-hint">Tap-based navigation will be added in the next milestone</p>
-              <button class="quick-action" type="button" aria-label="Camera preview">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l1.5-2h5L16 8h4v11H4V8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
-              </button>
-            </div>
-            <div class="home-indicator" aria-hidden="true"></div>
-          </div>
-        </div>
-      </div>
-
-      <aside class="control-panel">
-        <div class="panel-heading">
-          <p class="eyebrow">DEVICE CONTROLS</p>
-          <h2>Preview settings</h2>
-        </div>
-
-        <div class="control-group">
-          <span class="control-label">Display mode</span>
-          <div class="segmented-control" role="group" aria-label="Display mode">
-            <button class="mode-button is-active" type="button" data-mode="framed" aria-pressed="true">Framed</button>
-            <button class="mode-button" type="button" data-mode="fullscreen" aria-pressed="false">Full screen</button>
-          </div>
-          <p class="control-note">Switch between the device mockup and an edge-to-edge screen.</p>
-        </div>
-
-        <div class="control-group">
-          <label class="control-label" for="backgroundColor">Custom stage background</label>
-          <div class="color-control">
-            <input id="backgroundColor" type="color" value="#202027">
-            <span id="colorValue">#202027</span>
-            <button id="resetBackground" class="text-button" type="button">Reset</button>
-          </div>
-          <p class="control-note">This changes the area outside the phone, not the phone wallpaper.</p>
-        </div>
-
-        <div class="spec-card">
-          <p class="eyebrow">CURRENT BUILD</p>
-          <dl>
-            <div><dt>Frame</dt><dd>Glossy black</dd></div>
-            <div><dt>Bezel</dt><dd>Thin</dd></div>
-            <div><dt>Dynamic Island</dt><dd>Fixed</dd></div>
-            <div><dt>Base viewport</dt><dd>393 × 852</dd></div>
-            <div><dt>Navigation</dt><dd>Tap-based · later</dd></div>
-          </dl>
-        </div>
-
-        <p class="panel-footnote"><span class="status-dot"></span> Prototype interaction is local to this preview.</p>
-      </aside>
     </section>
 
-    <footer class="project-footer">
-      <span>VIRTUAL PHONE AU</span>
-      <span>DEVICE SHELL · BUILD 01</span>
-    </footer>
+    <aside class="prototype-controls" aria-label="Prototype controls">
+      <p class="eyebrow">DEVICE PROTOTYPE · MILESTONE 01</p>
+
+      <h2>Display preview</h2>
+
+      <p class="control-description">
+        Mode tampilan berubah otomatis mengikuti ukuran layar.
+      </p>
+
+      <label class="color-label" for="backgroundColor">
+        Desktop background
+      </label>
+
+      <div class="color-control">
+        <input
+          id="backgroundColor"
+          type="color"
+          value="#202027"
+        >
+
+        <output id="colorValue" for="backgroundColor">
+          #202027
+        </output>
+
+        <button id="resetBackground" type="button">
+          Reset
+        </button>
+      </div>
+
+      <p class="mode-note" id="modeNote">
+        Desktop · framed device
+      </p>
+    </aside>
   </main>
+
   <script src="app.js"></script>
 </body>
 </html>
