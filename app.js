@@ -106,6 +106,14 @@ function showScreen(name) {
   homescreen.classList.add("hidden");
   appView.classList.add("hidden");
 
+  // Wallpaper switching
+  const useHomeWallpaper = name === "home" || name === "app";
+
+  wallpaper.classList.toggle(
+    "home-wallpaper",
+    useHomeWallpaper
+  );
+
   if (name === "lock") {
     lockscreen.classList.remove("hidden");
     currentScreen = "lock";
