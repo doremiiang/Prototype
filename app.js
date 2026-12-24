@@ -1,42 +1,35 @@
-const stage = document.getElementById("deviceStage");
-const modeButtons = document.querySelectorAll(".mode-button");
+const DEFAULT_BACKGROUND = "#202027";
+
 const backgroundInput = document.getElementById("backgroundColor");
 const colorValue = document.getElementById("colorValue");
 const resetBackgroundButton = document.getElementById("resetBackground");
+const modeNote = document.getElementById("modeNote");
 
-const DEFAULT_BACKGROUND = "#202027";
-
-function setDisplayMode(mode) {
-  const isFullscreen = mode === "fullscreen";
-
-  stage.classList.toggle("is-fullscreen", isFullscreen);
-
-  modeButtons.forEach((button) => {
-    const selected = button.dataset.mode === mode;
-    button.classList.toggle("is-active", selected);
-    button.setAttribute("aria-pressed", String(selected));
-  });
-}
-
-modeButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    setDisplayMode(button.dataset.mode);
-  });
-});
+// BACKGROUND CUSTOMIZATION
 
 function setStageBackground(color) {
-  document.documentElement.style.setProperty("--stage-background", color);
-  colorValue.textContent = color.toUpperCase();
+  document.documentElement.style.setProperty(
+    "--stage-background",
+    color
+  );
+
   backgroundInput.value = color;
+  colorValue.textContent = color.toUpperCase();
 }
 
-backgroundInput.addEventListener("input", (event) => {
-  setStageBackground(event.target.value);
-});
+// RESPONSIVE DISPLAY LABEL
 
-resetBackgroundButton.addEventListener("click", () => {
-  setStageBackground(DEFAULT_BACKGROUND);
-});
+function updateDisplayLabel() {
+  const isMobile = window.matchMedia(
+    "(max-width: 767px)"
+  ).matches;
+
+  modeNote.textContent = isMobile
+    ? "Mobile · full page"
+    : "Desktop · framed device";
+}
+
+// REAL-TIME CLOCK
 
 function updateClock() {
   const now = new Date();
@@ -58,8 +51,22 @@ function updateClock() {
   document.getElementById("lockDate").textContent = date;
 }
 
-updateClock();
-window.setInterval(updateClock, 1000);
+// EVENT LISTENERS
 
-setDisplayMode("framed");
+backgroundInput.addEventListener("input", (event) => {
+  setStageBackground(event.target.value);
+});
+
+resetBackgroundButton.addEventListener("click", () => {
+  setStageBackground(DEFAULT_BACKGROUND);
+});
+
+window.addEventListener("resize", updateDisplayLabel);
+
+// INITIALIZATION
+
 setStageBackground(DEFAULT_BACKGROUND);
+updateDisplayLabel();
+updateClock();
+
+window.setInterval(updateClock, 1000);
