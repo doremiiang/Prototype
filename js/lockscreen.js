@@ -2,91 +2,152 @@
 const lockScreen = document.getElementById("lockScreen");
 const passcodeScreen = document.getElementById("passcodeScreen");
 const unlockArea = document.getElementById("unlockArea");
+
+const passcodeDots = document.querySelectorAll("#passcodeDots span");
+const keypadButtons = document.querySelectorAll("[data-number]");
+const deleteButton = document.getElementById("deletePasscode");
+const passcodeError = document.getElementById("passcodeError");
 const subtitle = document.getElementById("subtitle");
 
-const dots = document.querySelectorAll("#passcodeDots span");
-const numberButtons = document.querySelectorAll("[data-number]");
-const deleteButton = document.getElementById("deletePasscode");
-const errorText = document.getElementById("passcodeError");
-
-let passcode = "";
 const correctPasscode = "0670";
 
+let enteredPasscode = "";
 let startY = 0;
+let isDragging = false;
+
+/* =========================
+   OPEN PASSCODE
+========================= */
 
 function openPasscode() {
-  lockScreen.classList.add("unlocked");
+  if (passcodeScreen.classList.contains("active")) return;
+
   passcodeScreen.classList.add("active");
-
   subtitle.textContent = "Password: 0670";
-}
 
-function updateDots() {
-  dots.forEach((dot, index) => {
-    dot.classList.toggle("filled", index < passcode.length);
-  });
-}
-
-function resetPasscode() {
-  passcode = "";
+  enteredPasscode = "";
   updateDots();
 }
 
-function enterNumber(number) {
-  if (passcode.length >= 6) return;
-
-  passcode += number;
-  updateDots();
-
-  if (passcode.length === 4) {
-    if (passcode === correctPasscode) {
-      setTimeout(() => {
-        subtitle.textContent = "Welcome back, Ranu.";
-
-        // Home Screen akan ditambahkan pada tahap berikutnya.
-        errorText.textContent = "Passcode correct.";
-      }, 300);
-    } else {
-      errorText.textContent = "Incorrect passcode";
-
-      setTimeout(() => {
-        resetPasscode();
-        errorText.textContent = "";
-      }, 700);
-    }
-  }
-}
+/* =========================
+   SWIPE UP
+========================= */
 
 unlockArea.addEventListener("touchstart", (event) => {
   startY = event.touches[0].clientY;
+  isDragging = true;
 }, { passive: true });
 
 unlockArea.addEventListener("touchend", (event) => {
-  const endY = event.changedTouches[0].clientY;
+  if (!isDragging) return;
 
-  if (startY - endY > 35) {
+  const endY = event.changedTouches[0].clientY;
+  const distance = startY - endY;
+
+  if (distance > 35) {
     openPasscode();
   }
-}, { passive: true });
+
+  isDragging = false;
+});
+
+/* Mouse support for desktop */
 
 unlockArea.addEventListener("mousedown", (event) => {
   startY = event.clientY;
+  isDragging = true;
 });
 
 unlockArea.addEventListener("mouseup", (event) => {
-  if (startY - event.clientY > 35) {
+  if (!isDragging) return;
+
+  const distance = startY - event.clientY;
+
+  if (distance > 35) {
     openPasscode();
   }
+
+  isDragging = false;
 });
 
-numberButtons.forEach((button) => {
+/* =========================
+   PASSCODE DOTS
+========================= */
+
+function updateDots() {
+  passcodeDots.forEach((dot, index) => {
+    dot.classList.toggle(
+      "filled",
+      index < enteredPasscode.length
+    );
+  });
+}
+
+/* =========================
+   NUMBER INPUT
+========================= */
+
+function enterNumber(number) {
+  if (!passcodeScreen.classList.contains("active")) return;
+  if (enteredPasscode.length >= 4) return;
+
+  enteredPasscode += number;
+  updateDots();
+
+  if (enteredPasscode.length === 4) {
+    setTimeout(checkPasscode, 250);
+  }
+}
+
+keypadButtons.forEach((button) => {
   button.addEventListener("click", () => {
     enterNumber(button.dataset.number);
   });
 });
 
+/* =========================
+   DELETE INPUT
+========================= */
+
 deleteButton.addEventListener("click", () => {
-  passcode = passcode.slice(0, -1);
+  enteredPasscode = enteredPasscode.slice(0, -1);
+
+  passcodeError.textContent = "";
   updateDots();
-  errorText.textContent = "";
 });
+
+/* =========================
+   CHECK PASSCODE
+========================= */
+
+function checkPasscode() {
+  if (enteredPasscode === correctPasscode) {
+    unlockPhone();
+    return;
+  }
+
+  passcodeError.textContent = "Incorrect Passcode";
+
+  setTimeout(() => {
+    enteredPasscode = "";
+    updateDots();
+    passcodeError.textContent = "";
+  }, 700);
+}
+
+/* =========================
+   UNLOCK PHONE
+========================= */
+
+function unlockPhone() {
+  lockScreen.classList.add("unlocked");
+
+  passcodeScreen.classList.remove("active");
+
+  subtitle.textContent = "Welcome back, Ranu.";
+
+  setTimeout(() => {
+    lockScreen.style.display = "none";
+    passcodeScreen.style.display = "none";
+  }, 600);
+}
