@@ -56,10 +56,19 @@
   // swipe ke atas bisa dari mana saja di Lock Screen
   lockScreen.addEventListener("pointerdown", event => { startY = event.clientY; });
   lockScreen.addEventListener("pointerup", event => {
-    if (startY !== null && startY - event.clientY > 30) openPasscode();
+    const d = startY - event.clientY;
+    lockScreen.style.transform = "";
+    if (startY !== null && (d > 30 || (Math.abs(d) < 8 && !event.target.closest("button, .notification")))) openPasscode();
     startY = null;
   });
   lockScreen.addEventListener("pointercancel", () => { startY = null; });
+
+  // layar mengikuti jari
+  lockScreen.addEventListener("pointermove", event => {
+    if (startY !== null) lockScreen.style.transform = `translateY(${Math.min(0, event.clientY - startY) / 2}px)`;
+  });
+  document.getElementById("cancelPasscode").onclick = () => passcodeScreen.classList.remove("active");
+  document.querySelector('[aria-label="Flashlight"]').onclick = e => e.currentTarget.classList.toggle("on");
 
   // tombol langsung merespons saat disentuh, tidak menunggu "click"
   function bindKey(button, action) {

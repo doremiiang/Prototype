@@ -84,5 +84,19 @@
       if (c) call(c.name, false);
     };
   });
+  document.addEventListener('app:open', () => {
+    const win = document.getElementById('appWindow'), list = APPS[win.dataset.app];
+    if (!list) return;
+    push(`<h1>${document.getElementById('appTitle').textContent}</h1>${rows(list, i => `<b>${i[0]}</b><small>${i[1]}</small>`)}`).onclick = e => {
+      const item = list[e.target.closest('.row')?.dataset.i];
+      if (!item) return;
+      const p = push(`<button class="back">‹ Back</button><h2>${item[0]}</h2><small>${item[1]}</small><p>${item[2]}</p>`);
+      p.querySelector('.back').onclick = pop;
+    };
+  });
+  // swipe up from the bottom edge = home
+  let y = null;
+  screen.addEventListener('pointerdown', e => { y = screen.getBoundingClientRect().bottom - e.clientY < 30 ? e.clientY : null; });
+  screen.addEventListener('pointerup', e => { if (y !== null && y - e.clientY > 60) document.getElementById('homeBar').click(); y = null; });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 })();
