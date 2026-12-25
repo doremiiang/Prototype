@@ -35,6 +35,10 @@ Data cerita di js/data.js, nama Ranu, passcode 0670, kedua wallpaper, Cikarang, 
 5. Ikon dari HP-Kino dan gesture baru (icons.js, gestures.js). BELUM di GitHub.
 6. Koleksi SVG dimasukkan (js/icon-library.js, assets/icons/svg/), ikon Home dan status bar. BELUM di GitHub.
 
+7. Isi cerita Ranu × Nanda, jam cerita per bab, anomali dan reset (js/story.js). BELUM di GitHub. Belum dites di HP.
+
+8. Layout HP-Kino untuk 11 app (js/kino.js, css/kino.css). BELUM di GitHub, belum dites di HP. Berikutnya: Instagram, X, Foto, Kamera, lalu YouTube dan WhatsApp.
+
 ## Yang perlu dicek
 - [ ] Unggah update 6, cek ikon Home dan status bar di HP.
 - [ ] Unggah update 4 sesuai folder, lalu cek animasi keluar app di HP.

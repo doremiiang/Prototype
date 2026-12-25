@@ -2,6 +2,25 @@
 
 Pembaruan terbaru ditulis paling atas. File ini diperbarui di setiap kiriman.
 
+## Pembaruan 8 (26 Des 2026)
+
+**Perubahan**
+- Layout HP-Kino untuk Catatan, Kalender, Jam, Cuaca, Pengaturan, Telepon, Mail, Safari, Kesehatan, Lacak, Musik (`js/kino.js`, `css/kino.css`).
+
+**Perlu dicek**
+- [ ] Buka tiap app, masuk ke detail, kembali, lalu tutup.
+
+## Pembaruan 7 (26 Des 2026)
+
+**Perubahan**
+- Isi cerita Ranu × Nanda di `js/data.js` (mengganti konten contoh).
+- Jam cerita: Day 0 = pertama dibuka, berhenti saat keluar (`js/time.js`).
+- `js/story.js` baru: tombol Sleep, chat hilang di Day +27, layar reset Day +28.
+
+**Perlu dicek**
+- [ ] Buka `?reset`, baca chat Nanda, tekan Sleep sampai reset.
+- [ ] Di Day +27, buka chat, kembali, buka lagi.
+
 ## Pembaruan 6 (26 Des 2026)
 
 **Perubahan**
