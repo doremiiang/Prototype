@@ -1,5 +1,5 @@
 # Ringkasan Serah Terima Proyek
-Diperbarui: 25 Des 2026
+Diperbarui: 26 Des 2026
 
 ## Prompt pembuka (salin ke akun baru, lampirkan file ini)
 > Lanjutkan proyek saya sesuai RINGKASAN.md. Jangan bangun dari nol, ikuti rencana dan aturan di dalamnya. Balas dalam bahasa Indonesia. Baca repositori dan CHANGELOG.md dulu, lalu bantu saya lanjut.
@@ -33,8 +33,10 @@ Data cerita di js/data.js, nama Ranu, passcode 0670, kedua wallpaper, Cikarang, 
 3. js/screens.js, tab WhatsApp (Chats, Calls) dan foto profil, Photos per bulan dan Memories. SUDAH di GitHub.
 4. Perbaikan animasi keluar app (features.js, homescreen.css, index.html). BELUM di GitHub. Dites otomatis di browser tanpa error JavaScript; belum dites di HP.
 5. Ikon dari HP-Kino dan gesture baru (icons.js, gestures.js). BELUM di GitHub.
+6. Koleksi SVG dimasukkan (js/icon-library.js, assets/icons/svg/), ikon Home dan status bar. BELUM di GitHub.
 
 ## Yang perlu dicek
+- [ ] Unggah update 6, cek ikon Home dan status bar di HP.
 - [ ] Unggah update 4 sesuai folder, lalu cek animasi keluar app di HP.
 - [ ] Buka kunci (ketuk, geser, passcode, Cancel), semua ikon, gesture home dan kembali.
 - [ ] Balasan chat, badge, notifikasi, tab WhatsApp dan Photos, buka foto.

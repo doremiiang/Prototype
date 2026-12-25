@@ -2,6 +2,16 @@
 
 Pembaruan terbaru ditulis paling atas. File ini diperbarui di setiap kiriman.
 
+## Pembaruan 6 (26 Des 2026)
+
+**Perubahan**
+- Koleksi SVG masuk ke `js/icon-library.js` dan `assets/icons/svg/`.
+- Ikon Photos, Instagram, Calendar, X, Safari diganti; ikon Clock dan Calendar ikut jam cerita.
+- Status bar (sinyal, Wi-Fi, baterai) pakai ikon koleksi.
+
+**Perlu dicek**
+- [ ] Semua ikon di Home dan status bar tampil benar di HP.
+
 ## Pembaruan 5 (25 Des 2026)
 
 **Perubahan**

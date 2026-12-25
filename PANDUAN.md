@@ -37,3 +37,8 @@ Dari `youtube.com/watch?v=ABC123`, isi `id: 'ABC123'`.
 3. Tunggu beberapa menit, lalu muat ulang halaman.
 
 Kalau layar kosong, biasanya ada koma atau kutip yang kurang.
+
+## Ikon
+- Semua ikon ada di `js/icon-library.js`, contoh: `SVGLIB.IG.heart`.
+- Ikon app di Home diatur lewat daftar `PAKAI` di `js/icons.js`.
+- `assets/icons/svg/` berisi salinan per file. Mengubah file di sana tidak mengubah tampilan app.
