@@ -2,12 +2,10 @@
 .lock-screen {
   position: absolute;
   inset: 0;
-
   overflow: hidden;
   z-index: 2;
-
   color: white;
-  background: #222;
+  background: transparent;
 
   transition:
     transform .55s cubic-bezier(.22,1,.36,1),
@@ -17,12 +15,10 @@
 .lock-wallpaper {
   position: absolute;
   inset: 0;
-
   background-image: url("../assets/wallpapers/lockscreen.jpg");
   background-position: center;
   background-size: cover;
-
-  z-index: -1;
+  z-index: 0;
 }
 
 /* Status Bar */
@@ -32,7 +28,6 @@
   top: 23px;
   left: 25px;
   right: 25px;
-
   height: 35px;
 
   display: flex;
@@ -61,11 +56,9 @@
 .battery {
   width: 25px;
   height: 12px;
-
   border: 1.5px solid white;
   border-radius: 3px;
   padding: 1.5px;
-
   position: relative;
 }
 
@@ -74,10 +67,8 @@
   position: absolute;
   right: -4px;
   top: 3px;
-
   width: 2px;
   height: 5px;
-
   background: white;
   border-radius: 0 2px 2px 0;
 }
@@ -85,7 +76,6 @@
 .battery-level {
   height: 100%;
   width: 75%;
-
   background: white;
   border-radius: 1px;
 }
@@ -96,14 +86,13 @@
   position: absolute;
   top: -5px;
   left: 50%;
-
   transform: translateX(-50%);
-
   width: 150px;
   height: 36px;
-
   background: #000;
   border-radius: 30px;
+  z-index: 6;
+  pointer-events: none;
 }
 
 /* Clock */
@@ -111,9 +100,10 @@
 .lock-clock {
   position: absolute;
   top: 105px;
-
+  left: 0;
   width: 100%;
   text-align: center;
+  z-index: 2;
 }
 
 .lock-clock p {
@@ -123,7 +113,7 @@
 }
 
 .lock-clock h1 {
-  font-size: clamp(70px, 20vw, 86px);
+  font-size: clamp(58px, 20vw, 86px);
   line-height: 1;
   font-weight: 300;
   letter-spacing: -4px;
@@ -140,14 +130,13 @@
   display: flex;
   flex-direction: column;
   gap: 9px;
+  z-index: 2;
 }
 
 .notification {
   padding: 13px 15px;
-
   background: rgba(245,245,245,.82);
   color: #171717;
-
   border-radius: 17px;
   backdrop-filter: blur(20px);
 }
@@ -155,7 +144,6 @@
 .notification-header {
   display: flex;
   justify-content: space-between;
-
   font-size: 11px;
   color: #666;
   margin-bottom: 6px;
@@ -182,41 +170,36 @@
   bottom: 0;
   left: 0;
   right: 0;
-
   height: 145px;
 
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  z-index: 3;
 }
 
 .lock-shortcuts {
   display: flex;
   justify-content: space-between;
-
   padding: 0 28px;
 }
 
 .shortcut-button {
   width: 45px;
   height: 45px;
-
   border-radius: 50%;
   background: rgba(30,30,30,.5);
-
   color: white;
   font-size: 22px;
 }
 
 .unlock-area {
   height: 55px;
-
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
   gap: 13px;
-
   touch-action: none;
 }
 
@@ -229,7 +212,6 @@
 .passcode-home-indicator {
   width: 135px;
   height: 5px;
-
   background: white;
   border-radius: 10px;
 }
@@ -239,8 +221,7 @@
 .passcode-screen {
   position: absolute;
   inset: 0;
-
-  z-index: 3;
+  z-index: 4;
 
   background: rgba(20,20,20,.88);
   backdrop-filter: blur(28px);
@@ -251,14 +232,12 @@
 
   opacity: 0;
   visibility: hidden;
-
   transition: opacity .35s ease;
 }
 
 .passcode-content {
   width: 100%;
   text-align: center;
-
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -277,7 +256,6 @@
 .passcode-dots span {
   width: 11px;
   height: 11px;
-
   border: 1px solid white;
   border-radius: 50%;
 }
@@ -288,7 +266,6 @@
 
 .keypad {
   width: 235px;
-
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 13px;
@@ -297,12 +274,9 @@
 .keypad button {
   width: 65px;
   height: 65px;
-
   border-radius: 50%;
-
   background: rgba(255,255,255,.15);
   color: white;
-
   font-size: 25px;
   font-weight: 400;
 }
@@ -338,8 +312,8 @@
 /* Subtitle */
 
 .subtitle {
+  width: 100%;
   min-height: 20px;
-
   color: #bdbdbd;
   font-size: 13px;
   text-align: center;
