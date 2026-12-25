@@ -24,8 +24,8 @@ body {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 417px;
+  width: 393px;
   transform: translate(-50%, -50%) scale(var(--device-scale, 1));
   transform-origin: center center;
 }
-#phone { width: 417px; height: 876px; flex: none; }
+#phone { width: 393px; height: 852px; }
