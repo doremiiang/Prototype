@@ -2,6 +2,20 @@
 
 Pembaruan terbaru ditulis paling atas. File ini diperbarui di setiap kiriman.
 
+## Pembaruan 10 (26 Des 2026)
+
+**Perubahan**
+- Keyboard buatan (`js/keyboard.js`): pesan Ranu di bab yang sedang berjalan dikirim setelah pembaca mengetuk kolom pesan. Balasan masuk sesudahnya. Chat yang menunggu ditandai "Draf".
+- Tombol Tidur baru muncul setelah semua pesan di chat Nanda terkirim.
+- Cuaca jadi Jakarta.
+- Label tampilan jadi bahasa Indonesia.
+- Foto Saka tetap mulai berkurang di Day +15.
+
+**Perlu dicek**
+- [ ] Ketik beberapa balasan; keluar di tengah ketikan (pesan batal, bisa diulang).
+- [ ] Ukuran keyboard dan suaranya di HP.
+- [ ] Main dari Day 0 sampai reset.
+
 ## Pembaruan 9 (26 Des 2026)
 
 **Perubahan**

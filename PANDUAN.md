@@ -47,3 +47,6 @@ Kalau layar kosong, biasanya ada koma atau kutip yang kurang.
 
 ## Foto asli
 Taruh di `assets/photos/P01.jpg`, lalu tulis `'P01'` di `FOTO_ADA` (`js/data.js`).
+
+## Keyboard
+Baris berawalan `>` di bab yang sedang berjalan akan "diketik" Ranu saat pembaca mengetuk kolom pesan.

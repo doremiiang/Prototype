@@ -25,7 +25,7 @@ Lampirkan juga Prototype_vs_HP-Kino_audit_and_comparison.docx, dan Prototype-upd
 - Zip hanya berisi file yang berubah atau baru.
 
 ## Pertahankan
-Data cerita di js/data.js, nama Ranu, passcode 0670, kedua wallpaper, Cikarang, UI bahasa Inggris, cerita bahasa Indonesia, daftar app termasuk YouTube, ?now= dan ?reset, progres chat, HTML/CSS/JS terpisah tanpa build.
+Data cerita di js/data.js, nama Ranu, passcode 0670, kedua wallpaper, Jakarta, UI dan cerita bahasa Indonesia, daftar app termasuk YouTube, ?now= dan ?reset, progres chat, HTML/CSS/JS terpisah tanpa build.
 
 ## Pembaruan
 1. Layer JS (YouTube, video, Contacts), bisa dipasang, suara, simulasi panggilan, notifikasi lokal. SUDAH di GitHub.
@@ -41,8 +41,10 @@ Data cerita di js/data.js, nama Ranu, passcode 0670, kedua wallpaper, Cikarang, 
 
 9. Instagram, X, Kamera (js/social.js) dan album Foto. BELUM di GitHub. Lolos tes otomatis, belum dites di HP. Berikutnya: YouTube dan WhatsApp.
 
+10. Keyboard buatan untuk balasan Ranu (js/keyboard.js), label Indonesia, Jakarta. BELUM di GitHub. Lolos tes otomatis Day 0 sampai reset.
+
 ## Yang perlu dicek
-- [ ] Unggah update 9 sesuai folder, lalu tes di HP (daftar di CHANGELOG.md).
+- [ ] Unggah update 10 sesuai folder (sudah mencakup update 9), lalu tes di HP (daftar di CHANGELOG.md).
 - [ ] Tes HP update 7 dan 8: Sleep sampai reset, buka semua app.
 
 ## Rencana (ikuti urutan ini)
@@ -51,10 +53,9 @@ Data cerita di js/data.js, nama Ranu, passcode 0670, kedua wallpaper, Cikarang, 
 3. Lengkapi isi dari draf (chat, notes, mail, calls, voice memo), syarat special memo, foto asli.
 4. Supabase untuk push saat aplikasi tertutup (cek harga terbaru).
 
-## Perlu diputuskan pemilik
-- Foto Saka mulai berkurang di Day +15 (dipakai sekarang) atau +18 (ada di "Urutan hilang" draf; +18 bukan bab).
-- Cuaca: draf menulis Jakarta, aturan proyek menulis Cikarang (dipakai sekarang).
-- UI: aturan menulis bahasa Inggris, sebagian label masih Indonesia.
+## Sudah diputuskan
+- Foto Saka mulai berkurang di Day +15.
+- Cuaca Jakarta, label Indonesia.
 
 ## Keterbatasan saat ini
 - Panggilan hanya simulasi tanpa suara lawan bicara.
