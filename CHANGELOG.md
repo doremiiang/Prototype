@@ -2,6 +2,16 @@
 
 Pembaruan terbaru ditulis paling atas. File ini diperbarui di setiap kiriman.
 
+## Pembaruan 4 (25 Des 2026)
+
+**Perubahan**
+- Animasi keluar app: sudut jendela sekarang membulat (tidak seperti kotak terpotong).
+- Isi app ikut mengecil bersama jendela, tulisan "Belum ada isinya." tidak muncul lagi saat ditutup.
+
+**Perlu dicek**
+- [ ] Buka dan tutup YouTube, Notes, Phone, WhatsApp, Photos di HP.
+- [ ] Di Notes, buka satu catatan lalu Back.
+
 ## Pembaruan 3 (25 Des 2026)
 
 **Perubahan**
@@ -40,6 +50,10 @@ Pembaruan terbaru ditulis paling atas. File ini diperbarui di setiap kiriman.
 - [ ] Pasang ke home screen.
 - [ ] Panggilan lewat `?call=Ibu` (ketuk layar sekali agar ada suara).
 - [ ] Izin notifikasi muncul saat membuka WhatsApp.
+
+## Catatan serah terima (25 Des 2026)
+- RINGKASAN.md ditulis ulang lengkap untuk pindah akun. Kode tidak berubah.
+- Pembaruan 3 belum ada di GitHub saat dicek.
 
 ## Selanjutnya
 - Tahap 3: header seragam, ikon lebih detail, dan tampilan khusus untuk app lain.
