@@ -1,7 +1,16 @@
 :root {
   --design-width: 417;
   --design-height: 876;
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  --ink: #000;
+  --sub: #8e8e93;
+  --line: #e5e5ea;
+  --bg: #f2f2f7;
+  --card: #fff;
+  --wa: #25D366;
+  --wa-dark: #075E54;
+  --blue: #007aff;
+  --red: #ff3b30;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Pretendard Variable", Pretendard, "Helvetica Neue", sans-serif;
 }
 * { box-sizing: border-box; }
 html, body { width: 100%; height: 100%; margin: 0; }
@@ -11,6 +20,9 @@ body {
   color: #fff;
   font-family: var(--font);
   -webkit-font-smoothing: antialiased;
+}
+button, input, textarea {
+  font: inherit;
 }
 #stage {
   position: fixed;
@@ -29,3 +41,26 @@ body {
   transform-origin: center center;
 }
 #phone { width: 393px; height: 852px; }
+
+/* Stacked layers ala HP-Kino */
+#layers, #exits {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#layers > .layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+}
+#toasts {
+  position: absolute;
+  top: 58px;
+  left: 12px;
+  right: 12px;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
