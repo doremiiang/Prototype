@@ -23,10 +23,13 @@ const PHOTOS = [
   { src: 'assets/wallpapers/homescreen.jpg', at: '2026-12-24T19:05', ket: 'Contoh foto 2' },
 ];
 
-// Incoming calls on the story clock (EXAMPLE)
+// Panggilan masuk sesuai jam cerita (CONTOH)
 const CALLS = [{ name: 'Ibu', at: '2026-12-25T19:00' }];
-// YouTube (EXAMPLE). id = the part after watch?v=
-const VIDEOS = [{ title: 'Example video 1', channel: 'Channel A', id: '' }, { title: 'Example video 2', channel: 'Channel B', id: '' }];
+// YouTube (CONTOH). id = bagian setelah watch?v=
+const VIDEOS = [
+  { title: 'Contoh video 1', channel: 'Kanal A', id: '' },
+  { title: 'Contoh video 2', channel: 'Kanal B', id: '' },
+];
 
 // Isi aplikasi lain (CONTOH). Format: ['judul', 'keterangan kecil', 'isi']
 const APPS = {
