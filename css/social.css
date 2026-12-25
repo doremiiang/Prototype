@@ -1,0 +1,76 @@
+/* Instagram, X, Kamera: diadaptasi dari HP-Kino (dipakai dengan izin) */
+#appWindow .kw button{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}
+#appWindow .kw.insta,#appWindow .kw.xapp{background:#fff}
+#appWindow .kw.insta .nav,#appWindow .kw.xapp .nav{min-height:auto;padding:54px 14px 8px;border-bottom:.5px solid #eee;gap:10px}
+#appWindow .kw.insta .nav .back,#appWindow .kw.xapp .nav .back{min-width:30px;font-size:30px;line-height:1;color:#000}
+#appWindow .kw.insta .nav h2,#appWindow .kw.xapp .nav h2{text-align:left;font-size:20px}
+#appWindow .kw.xapp:not(.sub) .nav h2{text-align:center}
+#appWindow .kw .logo{font:italic 700 26px Georgia,serif}
+.sav{width:34px;height:34px;border-radius:50%;background:#d5d8e2;color:#2a2f4a;display:grid;place-items:center;font-weight:700;flex:none}
+.sav.big{width:60px;height:60px;font-size:22px}
+.sav.xs{width:28px;height:28px;font-size:13px}
+.sav.x{width:40px;height:40px}
+.kw .stories{display:flex;gap:14px;padding:8px 12px 12px;overflow-x:auto;border-bottom:.5px solid #dbdbdb;scrollbar-width:none;min-height:104px}
+#appWindow .kw .story{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;flex:none;width:72px}
+.kw .story .ring{padding:2.5px;border-radius:50%;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf)}
+.kw .story .ring.seen{background:#dbdbdb}
+.kw .story .ring.none{background:transparent}
+.kw .story .ring>div{border:2.5px solid #fff;border-radius:50%;overflow:hidden}
+.kw .story span:last-child{max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kw .post{margin-bottom:14px}
+#appWindow .kw .phd{display:flex;align-items:center;gap:9px;padding:9px 12px;font-size:14px}
+.kw .post .img{aspect-ratio:4/5;background:#eee}
+.kw .post .img img{width:100%;height:100%;object-fit:cover;display:block}
+.kw .post .acts{display:flex;gap:14px;padding:10px 12px 6px;align-items:center}
+.kw .post .acts svg{width:25px;height:25px;fill:none;stroke:#000;stroke-width:1.8;stroke-linejoin:round;display:block}
+.kw .post .acts .lk.on svg{fill:#ff3040;stroke:#ff3040}
+.kw .post .acts .bm{margin-left:auto}
+.kw .post .cap{padding:0 12px;font-size:14px;line-height:1.45}
+.kw .post .tm{padding:4px 12px;font-size:11px;color:#8e8e93}
+.kw .igbar{flex:none;display:grid;grid-template-columns:repeat(5,1fr);padding:10px 0 30px;border-top:.5px solid #dbdbdb;background:#fff}
+#appWindow .kw .igbar button{display:grid;place-items:center}
+.kw .igbar svg{width:26px;height:26px;fill:none;stroke:#000;stroke-width:1.8;stroke-linejoin:round}
+.kw .igbar .on svg{stroke-width:2.8}
+.kw .igbar .on .sav{outline:2px solid #000}
+.kw .ighd{display:flex;gap:24px;align-items:center;padding:14px 16px 6px;text-align:center;font-size:13px}
+.kw .ighd b{display:block;font-size:18px}
+.kw .igname{padding:0 16px 8px;font-size:14px}
+.kw .iggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+#appWindow .kw .iggrid button{aspect-ratio:1;min-width:0;overflow:hidden}
+.kw .iggrid img{width:100%;height:100%;object-fit:cover;display:block}
+#appWindow .kw.igstory{position:absolute;inset:0;z-index:20;background:#000;color:#fff;display:flex;flex-direction:column;justify-content:center;width:100%}
+.kw.igstory .shd{position:absolute;top:56px;left:14px;display:flex;gap:8px;align-items:center;font-size:14px}
+.kw.igstory img{width:100%;max-height:65%;object-fit:contain}
+#appWindow .kw.igstory p{color:#fff;text-align:center;padding:18px 24px;font-size:16px}
+.kw .xlogo{font-size:24px}
+.kw .xtabs{display:flex;border-bottom:.5px solid #eff3f4}
+.kw .xtabs span{flex:1;text-align:center;padding:12px 0;font-size:15px;color:#536471}
+.kw .xtabs span.on{color:#0f1419;font-weight:700;box-shadow:inset 0 -3px #1d9bf0}
+.kw .xpost{display:flex;gap:10px;padding:12px 14px;border-bottom:.5px solid #eff3f4;cursor:pointer}
+.kw .xb{flex:1;min-width:0}
+.kw .xh{display:flex;gap:4px;font-size:15px;white-space:nowrap}
+.kw .xh span{color:#536471;overflow:hidden;text-overflow:ellipsis}
+.kw .xt{font-size:15px;line-height:1.35;margin-top:2px;white-space:pre-wrap}
+.kw .xpost.big .xt{font-size:18px}
+.kw .xa{display:flex;justify-content:space-between;margin-top:8px;color:#536471;font-size:13px}
+.kw .xa>*{display:flex;align-items:center;gap:4px}
+.kw .xa svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+#appWindow .kw .xa .xl.on{color:#f91880}
+.kw .xa .xl.on svg{fill:currentColor}
+.kw .xempty{padding:40px;text-align:center;color:#536471}
+#appWindow .kw.cam{position:absolute;inset:0;background:#000;color:#fff;display:flex;flex-direction:column}
+.kw .cam-top{height:96px;flex:none}
+.kw .cam-view{position:relative;flex:1;min-height:0;overflow:hidden;background:#111}
+.kw .cam-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kw .cam-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.kw .cam-modes{display:flex;justify-content:center;gap:22px;padding:14px 0 8px;font-size:13px}
+.kw .cam-modes .on{color:#ffd60a}
+.kw .cam-bot{display:flex;justify-content:space-between;align-items:center;padding:6px 34px 44px}
+#appWindow .kw .cam-thumb{width:46px;height:46px;border-radius:8px;overflow:hidden;background:#222}
+.kw .cam-thumb img{width:100%;height:100%;object-fit:cover}
+#appWindow .kw .cam-shut{width:74px;height:74px;border-radius:50%;border:4px solid #fff;display:grid;place-items:center}
+.kw .cam-shut i{width:60px;height:60px;border-radius:50%;background:#fff}
+.kw .cam-shut:active i{transform:scale(.88)}
+#appWindow .kw .cam-flip{width:46px;height:46px;border-radius:50%;background:#ffffff26;font-size:24px}
+#appWindow .kw .cam-full{position:absolute;inset:0;background:#000;width:100%}
+.kw .cam-full img{width:100%;max-height:100%;object-fit:contain}

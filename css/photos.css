@@ -18,3 +18,10 @@ figcaption { padding:10px 16px; text-align:center; font-size:14px; }
 #photoRoot .ph-tabs button { color:#8e8e93; font-size:13px; font-weight:600; } #photoRoot .ph-tabs .on { color:#007aff; }
 #photoRoot .ph-memory { position:relative; display:block; width:calc(100% - 32px); height:380px; margin:0 16px; overflow:hidden; border-radius:18px; }
 .ph-memory img { width:100%; height:100%; object-fit:cover; } .ph-memory b { position:absolute; left:16px; bottom:14px; color:#fff; font-size:22px; }
+#photoRoot .ph-nav + h1 { padding-top:4px; }
+.ph-albums { display:grid; grid-template-columns:1fr 1fr; gap:16px 12px; padding:0 16px 16px; }
+#photoRoot .ph-albums button { display:flex; flex-direction:column; align-items:flex-start; min-width:0; text-align:left; }
+.ph-albums img, .ph-albums i { width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; background:#e5e5ea; margin-bottom:5px; }
+.ph-albums b { font-size:14px; font-weight:500; } .ph-albums small { font-size:13px; color:#8e8e93; }
+.ph-grid button.vid { position:relative; }
+.ph-grid button.vid::after { content:'▶'; position:absolute; right:6px; bottom:4px; color:#fff; font-size:12px; text-shadow:0 0 4px #000; }
