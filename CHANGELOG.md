@@ -2,6 +2,18 @@
 
 Pembaruan terbaru ditulis paling atas. File ini diperbarui di setiap kiriman.
 
+## Pembaruan 3 (25 Des 2026)
+
+**Perubahan**
+- Lock, Passcode, Home, dan jendela app sekarang dibuat oleh `js/screens.js`.
+- WhatsApp: tab Chats dan Calls, bisa pakai foto profil (`foto: 'assets/...'` di `CHATS`).
+- Photos: judul per bulan, tab Library dan For You, kartu Memories.
+
+**Perlu dicek**
+- [ ] Buka kunci, home, dan semua ikon masih berfungsi.
+- [ ] Chat, balasan, notifikasi, dan badge WhatsApp.
+- [ ] Tab WhatsApp dan Photos, lalu buka satu foto.
+
 ## Pembaruan 2 (25 Des 2026)
 
 **Perubahan**
@@ -30,6 +42,5 @@ Pembaruan terbaru ditulis paling atas. File ini diperbarui di setiap kiriman.
 - [ ] Izin notifikasi muncul saat membuka WhatsApp.
 
 ## Selanjutnya
-- Tahap 2: rapikan WhatsApp, Photos, header aplikasi; pindahkan lock dan home screen ke layer JavaScript.
-- Tahap 3: lengkapi tampilan aplikasi lain.
-- Nanti: belajar Supabase untuk push saat aplikasi tertutup.
+- Tahap 3: header seragam, ikon lebih detail, dan tampilan khusus untuk app lain.
+- Nanti: Supabase untuk push saat aplikasi tertutup.
