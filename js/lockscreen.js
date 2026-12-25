@@ -7,7 +7,6 @@
   const numberButtons = document.querySelectorAll("[data-number]");
   const deleteButton = document.getElementById("deletePasscode");
   const error = document.getElementById("passcodeError");
-  const subtitle = document.getElementById("subtitle");
   const correctPasscode = "0670";
   let entered = "";
   let startY = null;
@@ -18,7 +17,6 @@
   function openPasscode() {
     if (!passcodeScreen || passcodeScreen.classList.contains("active")) return;
     passcodeScreen.classList.add("active");
-    subtitle.textContent = "Password: 0670";
     entered = "";
     error.textContent = "";
     updateDots();
@@ -32,7 +30,6 @@
     homeScreen.style.display = "block";
     passcodeScreen.classList.remove("active");
     lockScreen.classList.add("unlocked");
-    subtitle.textContent = "Welcome back, Ranu.";
     window.setTimeout(() => {
       lockScreen.style.display = "none";
       passcodeScreen.style.display = "none";
