@@ -53,5 +53,5 @@
   const today = now();
   document.getElementById("iconDay").textContent = today.getDate();
   document.getElementById("iconWeekday").textContent =
-    today.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase();
+    today.toLocaleDateString("id-ID", { weekday: "short" }).toUpperCase();
 })();

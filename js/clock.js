@@ -7,12 +7,12 @@
 
   function updateClock() {
     const d = now();
-    const time = d.toLocaleTimeString("en-GB", { hour:"2-digit", minute:"2-digit", hour12:false });
-    const date = d.toLocaleDateString("en-US", { weekday:"long", month:"long", day:"numeric" });
+    const time = d.toLocaleTimeString("id-ID", { hour:"2-digit", minute:"2-digit", hour12:false });
+    const date = d.toLocaleDateString("id-ID", { weekday:"long", month:"long", day:"numeric" });
     if (statusTime) statusTime.textContent = time;
     if (lockTime) lockTime.textContent = time;
     if (lockDate) lockDate.textContent = date;
-    if (month) month.textContent = d.toLocaleDateString("en-US", { month:"long" }).toUpperCase();
+    if (month) month.textContent = d.toLocaleDateString("id-ID", { month:"long" }).toUpperCase();
     if (day) day.textContent = d.getDate();
     const ev = { '-4': 'Deadline ilustrasi Nanda', 0: 'Hari Luar Angkasa TK B', 2: 'Ulang tahun ke-5 Saka', 8: 'Makan di rumah Ibu', 15: 'Planetarium bertiga', 21: 'Beli galon' };
     const we = document.querySelector('.wcal .we');

@@ -47,7 +47,7 @@
     weather() {
       const cloud = '<svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.4 2A3 3 0 0 0 7 18z" fill="#fff"/></svg>';
       const h = now().getHours();
-      page({ cls: 'weather', body: `<div class="wbig"><div class="c">Cikarang</div><div class="t">28°</div><div class="s">Berawan</div><div class="s">T:30° R:24°</div></div><div class="wcard"><div class="wt">Prakiraan per jam</div><div class="wrow">${[0,1,2,3,4,5].map(i => `<div><span>${i ? String((h + i) % 24).padStart(2, '0') : 'Skrg'}</span>${cloud}<span>${28 - (i > 2)}°</span></div>`).join('')}</div></div><div class="wcard"><div class="wt">Prakiraan 5 hari</div>${[0,1,2,3,4].map(i => `<div style="display:flex;justify-content:space-between;padding:7px 0"><span>${i ? new Date(+now() + i * 864e5).toLocaleDateString('id-ID', { weekday: 'short' }) : 'Hari ini'}</span><span>24° — ${30 - i % 3}°</span></div>`).join('')}</div>` });
+      page({ cls: 'weather', body: `<div class="wbig"><div class="c">Jakarta</div><div class="t">28°</div><div class="s">Berawan</div><div class="s">T:30° R:24°</div></div><div class="wcard"><div class="wt">Prakiraan per jam</div><div class="wrow">${[0,1,2,3,4,5].map(i => `<div><span>${i ? String((h + i) % 24).padStart(2, '0') : 'Skrg'}</span>${cloud}<span>${28 - (i > 2)}°</span></div>`).join('')}</div></div><div class="wcard"><div class="wt">Prakiraan 5 hari</div>${[0,1,2,3,4].map(i => `<div style="display:flex;justify-content:space-between;padding:7px 0"><span>${i ? new Date(+now() + i * 864e5).toLocaleDateString('id-ID', { weekday: 'short' }) : 'Hari ini'}</span><span>24° — ${30 - i % 3}°</span></div>`).join('')}</div>` });
     },
     settings() {
       const rows = list => `<div class="list">${list.map(([c, t, v = '']) => `<div class="row"><div class="sicon" style="background:${c}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/></svg></div><div class="rt"><div class="r1">${t}<span>${v}</span></div></div>${CHEV}</div>`).join('')}</div>`;
@@ -72,7 +72,7 @@
       page({ cls: 'findapp', body: `<svg class="fm-map" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice"><rect width="160" height="160" fill="#dcead2"/><path d="M-10 110L170 50M40 -10L110 170" stroke="#fff" stroke-width="9"/>${DAY < 21 ? '<circle cx="80" cy="80" r="8" fill="#007aff" stroke="#fff" stroke-width="3"/>' : ''}</svg><div class="fm-sheet"><div class="fm-grab"></div><div class="fm-h">Orang</div>${list.map(p => `<div class="fm-row"><div class="rt"><b>${p[0]}</b><span>${p[2]}</span></div></div>`).join('')}</div>` });
     },
     music() {
-      page({ cls: 'music', big: 'Liked Songs', body: `<div class="list">${[1,2,3,4,5].map(i => `<div class="row song"><div class="sart"></div><div class="rt"><div class="r1">Lagu ${i}</div><div class="r2">Lngshot</div></div></div>`).join('')}</div>` });
+      page({ cls: 'music', big: 'Lagu yang Disukai', body: `<div class="list">${[1,2,3,4,5].map(i => `<div class="row song"><div class="sart"></div><div class="rt"><div class="r1">Lagu ${i}</div><div class="r2">Lngshot</div></div></div>`).join('')}</div>` });
     },
   };
   document.addEventListener('app:open', () => {

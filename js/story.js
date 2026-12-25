@@ -2,12 +2,12 @@
 (() => {
   const screen = document.querySelector('.phone-screen'), root = document.getElementById('chatRoot');
   if (DAY === 28) {
-    const d = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-    screen.insertAdjacentHTML('beforeend', `<div class="reset"><h1>Hello</h1><p>${d}</p><p class="note">Nanda. Kuning. Bilang makasih.</p></div>`);
+    const d = new Date().toLocaleDateString('id-ID', { weekday: 'long', month: 'long', day: 'numeric' });
+    screen.insertAdjacentHTML('beforeend', `<div class="reset"><h1>Halo</h1><p>${d}</p><p class="note">Nanda. Kuning. Bilang makasih.</p></div>`);
     return;
   }
   const btn = screen.appendChild(document.createElement('button'));
-  btn.className = 'sleep'; btn.textContent = 'Sleep'; btn.hidden = true;
+  btn.className = 'sleep'; btn.textContent = 'Tidur'; btn.hidden = true;
   btn.onclick = () => { STORY.ch++; STORY.ms = 0; saveStory(); location.reload(); };
   let open = null;
   root.addEventListener('click', e => {
@@ -16,13 +16,13 @@
     if (b.dataset.chat) { open = b.dataset.chat; if (open === 'nanda') { STORY.read = STORY.ch; saveStory(); } }
   }, true);
   const leave = () => {
-    if (DAY >= 27 && open) { STORY.x[open] = 1; saveStory(); trim(CHATS.find(c => c.id === open)); }
+    if (DAY >= 27 && open && !chatPending(open)) { STORY.x[open] = 1; saveStory(); trim(CHATS.find(c => c.id === open)); }
     open = null;
   };
   root.addEventListener('click', e => { if (e.target.closest('[data-back]')) leave(); }, true);
   setInterval(() => {
     const home = document.getElementById('lockScreen').classList.contains('unlocked') && !screen.classList.contains('app-open');
     if (!screen.classList.contains('app-open') && open) leave();
-    btn.hidden = !(home && STORY.read === STORY.ch);
+    btn.hidden = !(home && STORY.read === STORY.ch && !chatPending('nanda'));
   }, 500);
 })();

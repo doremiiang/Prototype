@@ -58,13 +58,13 @@ const fotoSrc = (id, ket) => FOTO_ADA.includes(id) ? `assets/photos/${id}.jpg` :
 // album -> daftar ID foto. Video: V01-V03.
 const ids = s => s.split(' ').map(x => x.includes('-') ? x.split('-') : [x]).flatMap(([a, b]) => b ? Array.from({ length: b - a + 1 }, (_, i) => +a + i) : [+a]).map(n => 'P' + String(n).padStart(2, '0'));
 const ALBUMS = {
-  Favorites: ids('1-3 13 14 20'),
+  Favorit: ids('1-3 13 14 20'),
   'Ranu & Nanda': ids('1 5 7 13-19'),
   Family: ids('2 11 30-35'),
   Saka: ids('3 4 9 11 20-29'),
-  Holidays: ids('6 36-44'),
-  Screenshots: ids('8 45-49'),
-  Videos: ['V01', 'V02', 'V03'],
+  Liburan: ids('6 36-44'),
+  'Tangkapan Layar': ids('8 45-49'),
+  Video: ['V01', 'V02', 'V03'],
 };
 const VID = [['V01', 0, 'Saka menyebut urutan planet. Pluto dua kali'], ['V02', 2, 'Tiup lilin, gagal, diulang'], ['V03', -132, 'Sawah lewat, Saka menghitung sapi']];
 let PHOTOS = RAW.split(';').map((r, i) => { const [day, ket] = r.split('|'); return { id: 'P' + String(i + 1).padStart(2, '0'), day: +day, ket }; })
@@ -130,9 +130,9 @@ const pick = (...rows) => rows.filter(r => r[0] <= DAY).map(r => r.slice(1));
 const memo = DAY >= 2 && DAY < 15;
 const APPS = {
   notes: DAY >= 27 ? [] : pick(
-    [-99,'Belanja minggu ini','Pinned','Telur, galon, susu Saka, lem, kopi Nanda. Satu barang lagi (pasti lupa)'],
-    [-99,'Jangan dilupakan soal Saka','Pinned','Nggak suka daun bawang. Lampu lorong nyala. Kalau nangis, peluk dulu'],
-    [-99,'Ide hadiah Nanda','Family','Mug penghangat. Gantungan baru? Jangan, dia sayang yang lama'],
+    [-99,'Belanja minggu ini','Disematkan','Telur, galon, susu Saka, lem, kopi Nanda. Satu barang lagi (pasti lupa)'],
+    [-99,'Jangan dilupakan soal Saka','Disematkan','Nggak suka daun bawang. Lampu lorong nyala. Kalau nangis, peluk dulu'],
+    [-99,'Ide hadiah Nanda','Keluarga','Mug penghangat. Gantungan baru? Jangan, dia sayang yang lama'],
     [-99,'Pertanyaan aneh','Saka','"Saturnus kalau cincinnya lepas, masih Saturnus?"'],
     [-99,'Tumbuh kembang','Saka','Kata pertama: Yah. Papa protes 3 hari'],
     [-99,'Voice memo: Latihan ngomong','0:42','"Nanda, aku mau... Bukan. Saya mau. Kenapa jadi saya lagi. Aku suka kamu."'],
@@ -147,9 +147,9 @@ const APPS = {
   mail: pick([-99,'Tiket Yogyakarta','3 orang','Kereta dan hotel.'],[-99,'Reservasi meja pojok','Anniversary','Terkonfirmasi.'],[1,'Invoice Bu Yani','Katering','Lunas.'],[15,'E-tiket planetarium','3 orang','Status: digunakan 1']),
   safari: [['kenapa Saturnus punya cincin', 'Tab', 'Cincinnya dari es dan batu.'], ['sup untuk anak', 'Tab', 'Resep.'], ['harga kartu Pokémon', 'Tab', 'Pencarian.']],
   clock: [['Mas bangun', 'Alarm', 'Aktif'], ['Jemput Saka', 'Alarm', 'Aktif'], ['19:58', 'Tanpa nama', 'Aktif']],
-  weather: [['Cikarang 28°', 'Berawan', 'H:30° L:24°']],
-  settings: [['iPhone Ranu', 'Nama perangkat', 'Ranu'], ['Screen Time', 'iPad Saka', '1 jam per hari']],
-  music: [['Liked Songs', 'Lngshot', 'Belum ada audio.']],
+  weather: [['Jakarta 28°', 'Berawan', 'H:30° L:24°']],
+  settings: [['iPhone Ranu', 'Nama perangkat', 'Ranu'], ['Durasi Layar', 'iPad Saka', '1 jam per hari']],
+  music: [['Lagu yang Disukai', 'Lngshot', 'Belum ada audio.']],
   health: [['Langkah', 'Hari ini', DAY < 21 ? '4.200 langkah. Tidur 6 j.' : '0 langkah. Tidur —']],
   findmy: [['Nanda', 'Lokasi', DAY < 21 ? 'Rumah' : 'Lokasi tidak ditemukan'], ['iPad Saka', 'Lokasi', DAY < 21 ? 'Rumah' : 'Lokasi tidak ditemukan']],
 };

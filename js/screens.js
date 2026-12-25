@@ -53,7 +53,7 @@ document.getElementById("homeBar").insertAdjacentHTML("beforebegin", [
 "</button>",
 "<button type=\"button\" class=\"widget wwx\" data-app=\"weather\" data-name=\"Cuaca\">",
 "<svg class=\"wx\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 18h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.4 2A3 3 0 0 0 7 18z\"/></svg>",
-"<span class=\"c\">Cikarang</span>",
+"<span class=\"c\">Jakarta</span>",
 "<span class=\"t\">28°</span>",
 "<span class=\"d\">Berawan</span>",
 "<span class=\"hl\">H:30° L:24°</span>",

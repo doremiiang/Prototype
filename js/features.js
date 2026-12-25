@@ -54,14 +54,14 @@
 
   // calls
   function call(name, incoming) {
-    const c = screen.appendChild(el('call', `<h2></h2><p>${incoming ? 'Incoming call' : 'Calling…'}</p>
-      <div>${incoming ? '<button class="yes">Accept</button>' : ''}<button class="no">${incoming ? 'Decline' : 'End'}</button></div>`));
+    const c = screen.appendChild(el('call', `<h2></h2><p>${incoming ? 'Panggilan masuk' : 'Memanggil…'}</p>
+      <div>${incoming ? '<button class="yes">Terima</button>' : ''}<button class="no">${incoming ? 'Tolak' : 'Akhiri'}</button></div>`));
     c.querySelector('h2').textContent = name;
     let timer;
-    if (incoming) { ring(); ringing = setInterval(ring, 2000); notify(name, 'Incoming call'); }
+    if (incoming) { ring(); ringing = setInterval(ring, 2000); notify(name, 'Panggilan masuk'); }
     c.addEventListener('click', e => {
       if (e.target.className === 'yes') {
-        clearInterval(ringing); e.target.remove(); c.querySelector('.no').textContent = 'End';
+        clearInterval(ringing); e.target.remove(); c.querySelector('.no').textContent = 'Akhiri';
         let s = 0;
         timer = setInterval(() => c.querySelector('p').textContent = new Date(++s * 1000).toISOString().slice(14, 19), 1000);
       } else if (e.target.className === 'no') { clearInterval(ringing); clearInterval(timer); c.remove(); }
@@ -80,10 +80,10 @@
     if (app === 'youtube') push(`<h1>YouTube</h1>${rows(VIDEOS, v => `<b>${v.title}</b><small>${v.channel}</small>`)}`).onclick = e => {
       const v = VIDEOS[e.target.closest('.row')?.dataset.i];
       if (!v) return;
-      const p = push(`<button class="back">‹ Back</button>${v.id ? `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}" allowfullscreen></iframe>` : '<div class="novid">No video yet</div>'}<h3>${v.title}</h3><small>${v.channel}</small>`);
+      const p = push(`<button class="back">‹ Kembali</button>${v.id ? `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}" allowfullscreen></iframe>` : '<div class="novid">Belum ada video</div>'}<h3>${v.title}</h3><small>${v.channel}</small>`);
       p.querySelector('.back').onclick = pop;
     };
-    if (app === 'phone') push(`<h1>Contacts</h1>${rows(CHATS, c => `<b>${c.name}</b><small>Call</small>`)}`).onclick = e => {
+    if (app === 'phone') push(`<h1>Kontak</h1>${rows(CHATS, c => `<b>${c.name}</b><small>Telepon</small>`)}`).onclick = e => {
       const c = CHATS[e.target.closest('.row')?.dataset.i];
       if (c) call(c.name, false);
     };
@@ -94,7 +94,7 @@
     push(`<h1>${document.getElementById('appTitle').textContent}</h1>${rows(list, i => `<b>${i[0]}</b><small>${i[1]}</small>`)}`).onclick = e => {
       const item = list[e.target.closest('.row')?.dataset.i];
       if (!item) return;
-      const p = push(`<button class="back">‹ Back</button><h2>${item[0]}</h2><small>${item[1]}</small><p>${item[2]}</p>`);
+      const p = push(`<button class="back">‹ Kembali</button><h2>${item[0]}</h2><small>${item[1]}</small><p>${item[2]}</p>`);
       p.querySelector('.back').onclick = pop;
     };
   });

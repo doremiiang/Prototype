@@ -15,7 +15,7 @@
   function page(cls, title, body, { sub, footer = '' } = {}) {
     const el = document.createElement('div');
     el.className = `kw win ${cls}${sub ? ' sub' : ''}`;
-    el.innerHTML = `<div class="nav">${sub ? '<button class="back" aria-label="Back">‹</button>' : ''}<h2>${title}</h2></div><div class="body">${body}</div>${footer}`;
+    el.innerHTML = `<div class="nav">${sub ? '<button class="back" aria-label="Kembali">‹</button>' : ''}<h2>${title}</h2></div><div class="body">${body}</div>${footer}`;
     if (sub) el.querySelector('.back').onclick = () => el.remove();
     return win.appendChild(el);
   }
@@ -49,7 +49,7 @@
       <div class="stories">${info.highlights.map(h => `<div class="story"><div class="ring seen"><div>${av(h.length > 2 ? h : '★', 'big')}</div></div><span>${h}</span></div>`).join('')}</div>
       <div class="iggrid">${list.map(p => `<button data-p="${p.k}"><img src="${img(p.foto)}" alt="${esc(p.cap)}"></button>`).join('')}</div>`, { sub: true, footer: igBar(u === 'ranuadiwangsa' ? 'me' : '') });
     wireIg(el);
-    on(el, '[data-p]', b => { const v = page('insta', 'Posts', card(list.find(p => p.k === +b.dataset.p)), { sub: true }); wireIg(v); });
+    on(el, '[data-p]', b => { const v = page('insta', 'Postingan', card(list.find(p => p.k === +b.dataset.p)), { sub: true }); wireIg(v); });
   }
   function instagram() {
     const stories = IG_STORIES.map(([d, user, foto, text]) => ({ user, foto, text, at: D(d, '09:00') })).filter(s => shown(s.at) && now() - new Date(s.at) < 864e5);
@@ -80,12 +80,12 @@
     el.querySelectorAll('.xl').forEach(b => b.addEventListener('click', e => e.stopPropagation()));
     on(el, '.xpost[data-x]:not(.big)', c => {
       const p = list.find(x => x.k === +c.dataset.x);
-      wireX(page('xapp', 'Post', xCard(p, true) + p.reps.map(([u, t]) => xCard({ user: u, text: t, reps: [] })).join(''), { sub: true }), list);
+      wireX(page('xapp', 'Postingan', xCard(p, true) + p.reps.map(([u, t]) => xCard({ user: u, text: t, reps: [] })).join(''), { sub: true }), list);
     });
   }
   function x() {
     const list = xPosts();
-    const el = page('xapp', '<span class="xlogo">𝕏</span>', `<div class="xtabs"><span>For you</span><span class="on">Following</span></div>${list.map(p => xCard(p)).join('') || '<div class="xempty">Belum ada postingan</div>'}`);
+    const el = page('xapp', '<span class="xlogo">𝕏</span>', `<div class="xtabs"><span>Untuk Anda</span><span class="on">Mengikuti</span></div>${list.map(p => xCard(p)).join('') || '<div class="xempty">Belum ada postingan</div>'}`);
     wireX(el, list);
   }
 
@@ -97,7 +97,7 @@
     const el = document.createElement('div');
     el.className = 'kw cam';
     el.innerHTML = `<div class="cam-top"></div><div class="cam-view"><img alt=""><div class="cam-flash"></div></div>
-      <div class="cam-modes"><span>VIDEO</span><span class="on">PHOTO</span><span>PORTRAIT</span></div>
+      <div class="cam-modes"><span>VIDEO</span><span class="on">FOTO</span><span>POTRET</span></div>
       <div class="cam-bot"><button class="cam-thumb" aria-label="Foto terakhir"><img alt=""></button><button class="cam-shut" aria-label="Jepret"><i></i></button><button class="cam-flip" aria-label="Balik kamera">⟲</button></div>`;
     const view = el.querySelector('.cam-view img'), thumb = el.querySelector('.cam-thumb img');
     const draw = () => { if (cur) view.src = cur.src; if (last) thumb.src = last.src; };
