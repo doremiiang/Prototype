@@ -15,3 +15,8 @@
 .lock-shortcuts svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; }
 .lock-shortcuts button.on { background:#fff; color:#000; }
 #cancelPasscode { align-self:flex-end; margin-right:52px; border:0; background:none; color:#fff; font-size:15px; }
+/* ikon status bar dari koleksi: bentuk isi, warnanya ikut teks */
+.phone-screen .status-bar .status-icons svg { fill:currentColor; stroke:none; }
+.phone-screen .status-bar .status-icons svg:nth-child(1) { width:18px; height:12px; }
+.phone-screen .status-bar .status-icons svg:nth-child(2) { width:16px; height:12px; }
+.phone-screen .status-bar .status-icons svg:nth-child(3) { width:27px; height:13px; }
