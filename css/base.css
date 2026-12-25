@@ -16,13 +16,16 @@
   box-sizing: border-box;
 }
 
+html {
+  width: 100%;
+  min-height: 100%;
+}
+
 body {
-  margin: 0;
+  width: 100%;
   min-height: 100svh;
   background: #111;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
+  font-family: var(--font);
   overflow-x: hidden;
 }
 
@@ -34,21 +37,21 @@ button {
 
 .website {
   width: 100%;
-  min-height: 100vh;
+  min-height: 100svh;
 
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
 
-  gap: 18px;
-  padding: 20px;
+  gap: 10px;
+  padding: 12px 0;
 }
 
 .phone-container {
-  width: 100%;
+  width: min(100%, var(--phone-width));
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 16px 0 20px;
+  flex-shrink: 0;
 }
