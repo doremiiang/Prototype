@@ -1,0 +1,39 @@
+# Panduan mengubah konten
+
+Hampir semua konten ada di `js/data.js`.
+
+| Yang diubah | Bagian |
+|---|---|
+| Chat WhatsApp | `CHATS` |
+| Foto | `PHOTOS` (file foto taruh di `assets/photos/`) |
+| Panggilan masuk | `CALLS` |
+| Video YouTube | `VIDEOS` |
+| Aplikasi lain | `APPS` |
+
+Wallpaper: ganti file di `assets/wallpapers/` dengan nama yang sama.
+
+## Aturan menulis
+- Teks diapit tanda kutip: `'Halo'`. Kalau teks berisi `'`, pakai `"Jum'at"`.
+- Pisahkan tiap isian dengan koma.
+- Waktu: `'2026-12-25T19:00'` (tahun-bulan-tanggal T jam:menit).
+
+## Contoh: menambah catatan
+    notes: [
+      ['Belanja', 'Kemarin', 'Susu, roti, telur.'],
+      ['Ide', 'Hari ini', 'Tulis idemu di sini.'],
+    ],
+
+## Video YouTube
+Dari `youtube.com/watch?v=ABC123`, isi `id: 'ABC123'`.
+
+## Tes
+- `?now=2026-12-25T18:59` memajukan jam cerita.
+- `?call=Ibu` mencoba panggilan.
+- `?reset` menghapus progres chat.
+
+## Menyimpan ke GitHub
+1. Ubah file, lalu **Commit changes**.
+2. Di `index.html`, naikkan angka `?v=` file yang kamu ubah (misalnya `data.js?v=8` jadi `?v=9`).
+3. Tunggu beberapa menit, lalu muat ulang halaman.
+
+Kalau layar kosong, biasanya ada koma atau kutip yang kurang.
