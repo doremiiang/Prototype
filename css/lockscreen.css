@@ -1,0 +1,347 @@
+
+.lock-screen {
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+  z-index: 2;
+
+  color: white;
+  background: #222;
+
+  transition:
+    transform .55s cubic-bezier(.22,1,.36,1),
+    opacity .45s ease;
+}
+
+.lock-wallpaper {
+  position: absolute;
+  inset: 0;
+
+  background-image: url("../assets/wallpapers/lockscreen.jpg");
+  background-position: center;
+  background-size: cover;
+
+  z-index: -1;
+}
+
+/* Status Bar */
+
+.status-bar {
+  position: absolute;
+  top: 23px;
+  left: 25px;
+  right: 25px;
+
+  height: 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  z-index: 5;
+}
+
+.status-left {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.status-right svg {
+  width: 18px;
+  height: 18px;
+}
+
+.battery {
+  width: 25px;
+  height: 12px;
+
+  border: 1.5px solid white;
+  border-radius: 3px;
+  padding: 1.5px;
+
+  position: relative;
+}
+
+.battery::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: 3px;
+
+  width: 2px;
+  height: 5px;
+
+  background: white;
+  border-radius: 0 2px 2px 0;
+}
+
+.battery-level {
+  height: 100%;
+  width: 75%;
+
+  background: white;
+  border-radius: 1px;
+}
+
+/* Dynamic Island */
+
+.dynamic-island {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 150px;
+  height: 36px;
+
+  background: #000;
+  border-radius: 30px;
+}
+
+/* Clock */
+
+.lock-clock {
+  position: absolute;
+  top: 105px;
+
+  width: 100%;
+  text-align: center;
+}
+
+.lock-clock p {
+  font-size: 17px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.lock-clock h1 {
+  font-size: clamp(70px, 20vw, 86px);
+  line-height: 1;
+  font-weight: 300;
+  letter-spacing: -4px;
+}
+
+/* Notifications */
+
+.notifications {
+  position: absolute;
+  top: 310px;
+  left: 16px;
+  right: 16px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.notification {
+  padding: 13px 15px;
+
+  background: rgba(245,245,245,.82);
+  color: #171717;
+
+  border-radius: 17px;
+  backdrop-filter: blur(20px);
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+
+  font-size: 11px;
+  color: #666;
+  margin-bottom: 6px;
+}
+
+.notification-app {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.notification-content strong {
+  font-size: 13px;
+}
+
+.notification-content p {
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+/* Bottom */
+
+.lock-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  height: 145px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.lock-shortcuts {
+  display: flex;
+  justify-content: space-between;
+
+  padding: 0 28px;
+}
+
+.shortcut-button {
+  width: 45px;
+  height: 45px;
+
+  border-radius: 50%;
+  background: rgba(30,30,30,.5);
+
+  color: white;
+  font-size: 22px;
+}
+
+.unlock-area {
+  height: 55px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 13px;
+
+  touch-action: none;
+}
+
+.unlock-hint {
+  font-size: 12px;
+  color: rgba(255,255,255,.85);
+}
+
+.home-indicator,
+.passcode-home-indicator {
+  width: 135px;
+  height: 5px;
+
+  background: white;
+  border-radius: 10px;
+}
+
+/* Passcode */
+
+.passcode-screen {
+  position: absolute;
+  inset: 0;
+
+  z-index: 3;
+
+  background: rgba(20,20,20,.88);
+  backdrop-filter: blur(28px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition: opacity .35s ease;
+}
+
+.passcode-content {
+  width: 100%;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+.passcode-content > p:first-child {
+  font-size: 19px;
+}
+
+.passcode-dots {
+  display: flex;
+  gap: 17px;
+}
+
+.passcode-dots span {
+  width: 11px;
+  height: 11px;
+
+  border: 1px solid white;
+  border-radius: 50%;
+}
+
+.passcode-dots span.filled {
+  background: white;
+}
+
+.keypad {
+  width: 235px;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+
+.keypad button {
+  width: 65px;
+  height: 65px;
+
+  border-radius: 50%;
+
+  background: rgba(255,255,255,.15);
+  color: white;
+
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.keypad button:active {
+  background: rgba(255,255,255,.4);
+}
+
+.passcode-error {
+  font-size: 12px;
+  color: #ff7777;
+  min-height: 15px;
+}
+
+.passcode-home-indicator {
+  position: absolute;
+  bottom: 10px;
+}
+
+/* States */
+
+.lock-screen.unlocked {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.passcode-screen.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Subtitle */
+
+.subtitle {
+  min-height: 20px;
+
+  color: #bdbdbd;
+  font-size: 13px;
+  text-align: center;
+  letter-spacing: .2px;
+}
