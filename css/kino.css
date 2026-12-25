@@ -1,0 +1,153 @@
+/* Layout dari HP-Kino (dipakai dengan izin) */
+#appWindow .kw{--blue:#007aff;--sub:#8e8e93;--card:#fff;--red:#ff3b30;--bg:#f2f2f7}
+#appWindow .kw.win{background:var(--bg);display:flex;flex-direction:column;animation:appin .3s cubic-bezier(.2,.85,.25,1)}
+#appWindow .kw.win.sub{animation:slidein .3s cubic-bezier(.2,.85,.25,1)}
+@keyframes appin{from{transform:scale(.5);opacity:0;border-radius:50px}}
+@keyframes slidein{from{transform:translateX(100%)}}
+#appWindow .kw .nav{flex:none;padding:54px 8px 6px;display:flex;align-items:center;min-height:98px;position:relative;z-index:2;background:inherit}
+#appWindow .kw .nav .back{color:var(--blue);font-size:17px;display:flex;align-items:center;gap:4px;padding:6px;white-space:nowrap;min-width:70px}
+#appWindow .kw .nav .back svg{width:12px;height:21px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#appWindow .kw .nav h2{flex:1;text-align:center;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.3px}
+#appWindow .kw .nav .act{min-width:70px;display:flex;justify-content:flex-end;gap:16px;padding-right:8px}
+#appWindow .kw .nav .act svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#appWindow .kw .bigtitle{font-size:34px;font-weight:700;padding:0 18px 8px;letter-spacing:-.6px}
+#appWindow .kw .body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:40px;scrollbar-width:none}
+#appWindow .kw .body::-webkit-scrollbar{display:none}
+#appWindow .kw .list{background:var(--card);margin:0 16px 22px;border-radius:12px;overflow:hidden}
+#appWindow .kw .row{display:flex;align-items:center;gap:12px;padding:11px 16px;position:relative;cursor:pointer;width:100%;min-height:44px}
+#appWindow .kw .row + .row::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid #c6c6c8}
+#appWindow .kw .row:active{background:#e5e5ea}
+#appWindow .kw .row .rt{flex:1;min-width:0}
+#appWindow .kw .row .r1{font-size:17px;display:flex;justify-content:space-between;gap:8px;letter-spacing:-.3px}
+#appWindow .kw .row .r1 span{font-size:15px;color:var(--sub);flex:none}
+#appWindow .kw .row .r2{font-size:15px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;letter-spacing:-.2px}
+#appWindow .kw .chev{width:8px;height:14px;fill:none;stroke:#c4c4c6;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#appWindow .kw .sectionh{font-size:13px;color:var(--sub);text-transform:uppercase;padding:6px 32px 7px}
+#appWindow .kw .sicon{width:29px;height:29px;border-radius:7px;display:grid;place-items:center;flex:none}
+#appWindow .kw .sicon svg{width:18px;height:18px;fill:#fff}
+#appWindow .kw.notes{background:#f2f2f7}
+#appWindow .kw.notes .nav .back{color:#e3a600}
+#appWindow .kw.notes .r1 b{font-weight:600}
+#appWindow .kw .notebody{padding:0 20px 40px;font-size:17px;line-height:1.5;white-space:pre-wrap;letter-spacing:-.2px}
+#appWindow .kw .notebody h3{font-size:26px;font-weight:700;margin-bottom:6px}
+#appWindow .kw.notepage{background:#fff}
+#appWindow .kw .calhead{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11px;color:var(--sub);padding:0 8px 6px;border-bottom:.5px solid #ddd;background:#fff}
+#appWindow .kw .calgrid{display:grid;grid-template-columns:repeat(7,1fr);background:#fff;padding:8px 8px;text-align:center;row-gap:2px}
+#appWindow .kw .calgrid span{font-size:19px;height:48px;display:flex;flex-direction:column;align-items:center;position:relative}
+#appWindow .kw .calgrid span b{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font-weight:400}
+#appWindow .kw .calgrid span.today b{background:var(--red);color:#fff;font-weight:600}
+#appWindow .kw .calgrid span.wk{color:#8e8e93}
+#appWindow .kw .calgrid span.ev::after{content:"";width:5px;height:5px;border-radius:50%;background:#c7c7cc;margin-top:3px}
+#appWindow .kw .evrow{display:flex;gap:10px;padding:11px 16px;background:#fff;border-bottom:.5px solid #eee}
+#appWindow .kw .evrow i{width:4px;border-radius:2px;flex:none}
+#appWindow .kw .evrow .et{font-size:16px;font-weight:500}
+#appWindow .kw .evrow .es{font-size:13px;color:var(--sub)}
+#appWindow .kw.dark-app{background:#000;color:#fff}
+#appWindow .kw.dark-app .nav{background:#000}
+#appWindow .kw.dark-app .list{background:#1c1c1e}
+#appWindow .kw.dark-app .row + .row::before{border-color:#38383a}
+#appWindow .kw.dark-app .nav .back{color:#ff9f0a}
+#appWindow .kw .alarm .at{font-size:52px;font-weight:200;letter-spacing:-1px}
+#appWindow .kw .sw{width:51px;height:31px;border-radius:16px;background:#34c759;position:relative;flex:none}
+#appWindow .kw .sw::after{content:"";position:absolute;right:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+#appWindow .kw .sw.off{background:#39393d}
+#appWindow .kw .sw.off::after{right:auto;left:2px}
+#appWindow .kw.weather{background:linear-gradient(180deg,#2f3e57 0%,#55667f 100%);color:#fff}
+#appWindow .kw.weather .nav{background:transparent}
+#appWindow .kw.weather .nav .back{color:#fff}
+#appWindow .kw .wbig{text-align:center;padding-top:6px;text-shadow:0 1px 4px rgba(0,0,0,.15)}
+#appWindow .kw .wbig .c{font-size:34px}
+#appWindow .kw .wbig .t{font-size:100px;font-weight:200;line-height:1;margin-left:24px}
+#appWindow .kw .wbig .s{font-size:20px;font-weight:500;opacity:.9}
+#appWindow .kw .wcard{margin:20px 16px 0;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.12);font-size:14px}
+#appWindow .kw .wcard .wt{font-size:12px;text-transform:uppercase;opacity:.65;padding-bottom:8px;border-bottom:.5px solid rgba(255,255,255,.25);margin-bottom:10px}
+#appWindow .kw .wrow{display:flex;justify-content:space-between;text-align:center}
+#appWindow .kw .wrow div{display:flex;flex-direction:column;gap:8px;align-items:center;font-weight:500}
+#appWindow .kw .wrow svg{width:26px;height:26px}
+#appWindow .kw.music{background:#fff}
+#appWindow .kw .mhead{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 0 18px}
+#appWindow .kw .mhead h3{font-size:22px;font-weight:700}
+#appWindow .kw .mhead .by{color:#fa2d48;font-size:18px}
+#appWindow .kw.safari{background:#f2f2f7}
+#appWindow .kw .sbar{position:absolute;left:12px;right:12px;bottom:40px;background:#fff;border-radius:14px;padding:12px 14px;color:#8e8e93;font-size:17px;box-shadow:0 2px 12px rgba(0,0,0,.12);display:flex;gap:8px;align-items:center;z-index:3}
+#appWindow .kw .sbar svg{width:16px;height:16px;fill:none;stroke:#8e8e93;stroke-width:2.2}
+#appWindow .kw.cal .calbar{display:flex;justify-content:space-between;align-items:center;padding:0 16px 8px}
+#appWindow .kw.cal .cm{font-size:28px;color:#ff3b30;padding:0 10px}
+#appWindow .kw .calgrid span{cursor:pointer}
+#appWindow .kw .calgrid span.sel b{background:#000;color:#fff;font-weight:600}
+#appWindow .kw .calgrid span.today.sel b,#appWindow .kw .calgrid span.today b{background:var(--red);color:#fff}
+#appWindow .kw .caldate{border-top:.5px solid #ddd;padding:12px 16px 6px;font-weight:600}
+#appWindow .kw.music .sart{width:46px;height:46px;border-radius:6px;object-fit:cover;flex:none;background:#eee}
+#appWindow .kw.music .song.now .r1{color:#fa2d48}
+#appWindow .kw.music .mplayall,#appWindow .kw.music .mshuf{cursor:pointer}
+#appWindow .kw.mail{background:#fff}
+#appWindow .kw.mail .nav .back{color:#007aff}
+#appWindow .kw .msearch{margin:4px 16px 8px;background:#eeeef0;border-radius:10px;padding:7px 10px;color:#8e8e93;font-size:16px;display:flex;align-items:center;gap:6px}
+#appWindow .kw .msearch svg{width:15px;height:15px;fill:none;stroke:#8e8e93;stroke-width:1.8}
+#appWindow .kw .mcats{display:flex;gap:6px;padding:2px 16px 10px;overflow-x:auto;scrollbar-width:none}
+#appWindow .kw .mcats span{flex:none;font-size:13px;padding:6px 11px;border-radius:16px;background:#eeeef0;color:#3c3c43;font-weight:500}
+#appWindow .kw .mcats span.on{background:#007aff;color:#fff}
+#appWindow .kw .mrow2{display:flex;align-items:flex-start;gap:9px;width:100%;text-align:left;padding:10px 14px 10px 6px;border:0;background:none;font:inherit;color:#000;position:relative}
+#appWindow .kw .mrow2::after{content:'';position:absolute;left:62px;right:0;bottom:0;height:.5px;background:#d1d1d6}
+#appWindow .kw .mrow2 .mdot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:18px;background:transparent}
+#appWindow .kw .mrow2.un .mdot{background:#007aff}
+#appWindow .kw .mrow2 .av.sm{width:38px;height:38px;flex:none;margin-top:2px}
+#appWindow .kw .mrow2:not(.un) .m1 b{font-weight:500}
+#appWindow .kw .mfoot{display:flex;justify-content:space-between;align-items:center;padding:10px 18px 26px;border-top:.5px solid #d1d1d6;background:#f9f9f9}
+#appWindow .kw .mfoot small{font-size:12px;color:#3c3c43}
+#appWindow .kw .mfoot svg{width:24px;height:24px;fill:none;stroke:#007aff;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+#appWindow .kw .mfoot span{width:24px}
+#appWindow .kw .mnav{color:#007aff;font-size:18px;letter-spacing:6px}
+#appWindow .kw .mhead{display:flex;gap:10px;padding:10px 16px 6px;align-items:center}
+#appWindow .kw .mhead .av.sm{width:42px;height:42px}
+#appWindow .kw .mhead b{display:block;font-size:16px}
+#appWindow .kw .mhead small{display:block;font-size:13px;color:#8e8e93}
+#appWindow .kw .mhead .maddr{font-size:12px}
+#appWindow .kw .msubj{font-size:20px;font-weight:700;margin:6px 16px 12px;line-height:1.25}
+#appWindow .kw .mbody{white-space:pre-wrap;font-size:15.5px;line-height:1.5;padding:0 16px 30px;color:#1c1c1e;border-top:.5px solid #e5e5ea;padding-top:14px;margin:0 0}
+#appWindow .kw .sfh{font-size:13px;font-weight:600;color:#8e8e93;padding:14px 18px 6px;text-transform:uppercase}
+#appWindow .kw.safari .row{display:flex;align-items:center;gap:10px}
+#appWindow .kw .sfic{flex:none;width:28px;height:28px;border-radius:7px;background:#e5e5ea;color:#3c3c43;display:grid;place-items:center;font-weight:700;font-size:14px}
+#appWindow .kw .post .cm{display:inline-flex;cursor:pointer}
+#appWindow .kw .callrow .replay{color:#007aff;font-size:12px;font-weight:600;margin-right:6px}
+#appWindow .kw.findapp .body{padding:0;position:relative;display:flex;flex-direction:column}
+#appWindow .kw.findapp:not(.sub) .nav{display:none}
+#appWindow .kw .fm-map{display:block;width:100%;height:330px;flex:none}
+#appWindow .kw.findapp:not(.sub) .fm-map{height:400px}
+#appWindow .kw .fm-pin .fm-av{width:25px;height:25px;margin:0}
+#appWindow .kw .fm-pin.kr circle{filter:drop-shadow(0 1px 3px rgba(0,0,0,.3))}
+#appWindow .kw .fm-pin.me circle{fill:#007aff}
+#appWindow .kw .fm-sheet{flex:1;background:#fff;border-radius:16px 16px 0 0;margin-top:-16px;position:relative;padding:8px 16px 20px;box-shadow:0 -2px 12px rgba(0,0,0,.08)}
+#appWindow .kw .fm-grab{width:36px;height:5px;border-radius:3px;background:#d1d1d6;margin:0 auto 10px}
+#appWindow .kw .fm-h{font-size:22px;font-weight:700;margin:4px 0 10px}
+#appWindow .kw .fm-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:.5px solid #e5e5ea;cursor:pointer}
+#appWindow .kw .fm-row .rt{flex:1;display:flex;flex-direction:column;line-height:1.3}
+#appWindow .kw .fm-row b{font-size:16px;font-weight:600}
+#appWindow .kw .fm-row span{font-size:14px;color:#3c3c43}
+#appWindow .kw .fm-row small{font-size:12px;color:#8e8e93}
+#appWindow .kw .fm-row em{font-style:normal;font-size:13px;color:#8e8e93}
+#appWindow .kw .fm-addr{font-size:16px;line-height:1.5;margin-bottom:16px}
+#appWindow .kw .fm-addr span{font-size:14px;color:#8e8e93}
+#appWindow .kw .fm-acts{margin:0}
+#appWindow .kw.healthapp .body{background:#f2f2f7}
+#appWindow .kw .hcard{background:#fff;margin:0 16px 12px;border-radius:12px;padding:12px 16px}
+#appWindow .kw .hcard p{margin:6px 0 0;font-size:15px;line-height:1.4}
+#appWindow .kw .hc-t{font-size:14px;font-weight:600}
+#appWindow .kw .hc-v{font-size:28px;font-weight:700;margin-top:4px}
+#appWindow .kw .hc-v small{font-size:14px;color:#8e8e93;font-weight:600}
+#appWindow .kw .hc-bars{display:flex;gap:8px;height:70px;align-items:flex-end;margin-top:10px}
+#appWindow .kw .hc-bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+#appWindow .kw .hc-bars i{display:block;width:100%;border-radius:4px}
+#appWindow .kw .hc-bars span{font-size:10px;color:#8e8e93}
+#appWindow .kw .hc-bars.st{height:90px}
+#appWindow .kw.notes .row{position:relative}
+#appWindow .kw.notes .row .ndot{position:absolute;right:16px;top:50%;transform:translateY(-50%);margin:0}
+#appWindow .kw.notes .row:has(.ndot) .rt{padding-right:22px}
+#appWindow .kw .sw{flex:none;position:relative;width:51px;height:31px;border-radius:16px;background:#e9e9eb;transition:background .2s;margin-left:8px}
+#appWindow .kw .sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .2s}
+#appWindow .kw .sw.on{background:#34c759}
+#appWindow .kw .sw.on::after{transform:translateX(20px)}
+#appWindow .kw{position:absolute;inset:0;z-index:10;text-align:left;overflow:hidden}
+:where(.kw *){box-sizing:border-box;margin:0;padding:0}
+#appWindow .kw button{border:0;background:none;font:inherit;color:inherit;text-align:left}
+.app-window #appWindow .kw p{color:inherit;font-size:15px}
