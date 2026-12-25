@@ -1,276 +1,124 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
   <title>Ranu's iPhone</title>
-
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/phone.css">
   <link rel="stylesheet" href="css/lockscreen.css">
   <link rel="stylesheet" href="css/homescreen.css">
 </head>
-
 <body>
-
   <main id="stage">
+    <div id="deviceGroup">
+      <div id="phone">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="dynamic-island" aria-hidden="true"></div>
 
-    <div id="phone">
-
-      <div class="phone-frame">
-
-        <div class="phone-screen">
-
-          <!-- LOCK SCREEN -->
-          <section id="lockScreen" class="lock-screen">
-
-            <div class="lock-wallpaper"></div>
-
-            <!-- STATUS BAR -->
-            <div class="status-bar">
-
-              <span id="statusTime">9:41</span>
-
-              <div class="dynamic-island"></div>
-
-              <div class="status-icons">
-                <span>●</span>
-                <span>◔</span>
-                <span class="battery">
-                  <span></span>
-                </span>
-              </div>
-
-            </div>
-
-            <!-- CLOCK -->
-            <div class="lock-clock">
-              <p id="lockDate">Thursday, December 25</p>
-              <h1 id="lockTime">23:59</h1>
-            </div>
-
-            <!-- NOTIFICATIONS -->
-            <div class="notifications">
-
-              <article class="notification">
-                <div class="notification-header">
-                  <span>MESSAGES</span>
-                  <span>now</span>
+            <section id="lockScreen" class="lock-screen">
+              <div class="lock-wallpaper"></div>
+              <div class="status-bar">
+                <span id="statusTime">09:41</span>
+                <div class="status-icons" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M2 20V13M7 20V10M12 20V7M17 20V4" /></svg>
+                  <svg viewBox="0 0 24 24"><path d="M2 8C7 3 17 3 22 8M5 12C9 8 15 8 19 12M9 16C11 14 13 14 15 16"/><circle cx="12" cy="20" r="1"/></svg>
+                  <span class="battery"><i></i></span>
                 </div>
-
-                <strong>Nanda</strong>
-                <p>Jangan lupa sarapan besok, ya.</p>
-              </article>
-
-              <article class="notification">
-                <div class="notification-header">
-                  <span>CALENDAR</span>
-                  <span>1h ago</span>
+              </div>
+              <div class="lock-clock">
+                <p id="lockDate">Thursday, December 25</p>
+                <h1 id="lockTime">09:41</h1>
+              </div>
+              <div class="notifications">
+                <article class="notification">
+                  <div class="notification-header"><span>MESSAGES</span><span>now</span></div>
+                  <strong>Nanda</strong><p>Jangan lupa sarapan besok, ya.</p>
+                </article>
+                <article class="notification">
+                  <div class="notification-header"><span>CALENDAR</span><span>1h ago</span></div>
+                  <strong>Upcoming event</strong><p>Family dinner</p>
+                </article>
+              </div>
+              <div class="lock-bottom">
+                <div class="lock-shortcuts">
+                  <button type="button" aria-label="Flashlight">◉</button>
+                  <button type="button" aria-label="Camera">◎</button>
                 </div>
-
-                <strong>Upcoming event</strong>
-                <p>Family dinner</p>
-              </article>
-
-            </div>
-
-            <!-- BOTTOM -->
-            <div class="lock-bottom">
-
-              <div class="lock-shortcuts">
-                <button aria-label="Flashlight">◉</button>
-                <button aria-label="Camera">◎</button>
+                <div id="unlockArea">
+                  <span>Swipe up to unlock</span>
+                  <div class="home-indicator"></div>
+                </div>
               </div>
+            </section>
 
-              <div id="unlockArea">
-                <span>Swipe up to unlock</span>
-                <div class="home-indicator"></div>
+            <section id="passcodeScreen" class="passcode-screen" aria-label="Passcode">
+              <div class="passcode-content">
+                <p>Enter Passcode</p>
+                <div id="passcodeDots" class="passcode-dots">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <div class="keypad">
+                  <button data-number="1">1</button><button data-number="2">2</button><button data-number="3">3</button>
+                  <button data-number="4">4</button><button data-number="5">5</button><button data-number="6">6</button>
+                  <button data-number="7">7</button><button data-number="8">8</button><button data-number="9">9</button>
+                  <span></span><button data-number="0">0</button><button id="deletePasscode" aria-label="Delete">⌫</button>
+                </div>
+                <p id="passcodeError" aria-live="polite"></p>
               </div>
+              <div class="home-indicator passcode-indicator"></div>
+            </section>
 
-            </div>
-
-          </section>
-
-          <!-- PASSCODE -->
-          <section id="passcodeScreen" class="passcode-screen">
-
-            <div class="passcode-content">
-
-              <p>Enter Passcode</p>
-
-              <div id="passcodeDots" class="passcode-dots">
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
+            <section id="homeScreen" class="home-screen" hidden>
+              <div class="home-wallpaper"></div>
+              <div class="home-content">
+                <div class="top-widgets">
+                  <div class="calendar-widget">
+                    <span class="widget-month" id="calendarMonth">DECEMBER</span>
+                    <strong class="widget-day" id="calendarDay">25</strong>
+                    <span class="widget-event">No events today</span>
+                  </div>
+                  <div class="weather-widget">
+                    <span class="weather-location">Cikarang</span><strong class="weather-temp">28°</strong>
+                    <span class="weather-condition">Cloudy</span><span class="weather-high-low">H: 30° L: 24°</span>
+                  </div>
+                </div>
+                <div class="app-grid">
+                  <div class="app-item"><div class="app-icon instagram">◎</div><span>Instagram</span></div>
+                  <div class="app-item"><div class="app-icon photos">✿</div><span>Photos</span></div>
+                  <div class="app-item"><div class="app-icon calendar-icon">25</div><span>Calendar</span></div>
+                  <div class="app-item"><div class="app-icon clock-icon">◷</div><span>Clock</span></div>
+                  <div class="app-item"><div class="app-icon notes">▤</div><span>Notes</span></div>
+                  <div class="app-item"><div class="app-icon weather-icon">☁</div><span>Weather</span></div>
+                  <div class="app-item"><div class="app-icon camera">◎</div><span>Camera</span></div>
+                  <div class="app-item"><div class="app-icon settings">⚙</div><span>Settings</span></div>
+                </div>
+                <div class="lower-layout">
+                  <div class="findmy-widget"><strong>Find My</strong><div class="map-pattern"><span>●</span></div><small>No location updates</small></div>
+                  <div class="lower-apps">
+                    <div class="app-item"><div class="app-icon x-app">𝕏</div><span>X</span></div>
+                    <div class="app-item"><div class="app-icon mail">✉</div><span>Mail</span></div>
+                    <div class="app-item"><div class="app-icon youtube">▶</div><span>YouTube</span></div>
+                    <div class="app-item"><div class="app-icon health">♡</div><span>Health</span></div>
+                  </div>
+                </div>
               </div>
-
-              <div class="keypad">
-                <button data-number="1">1</button>
-                <button data-number="2">2</button>
-                <button data-number="3">3</button>
-
-                <button data-number="4">4</button>
-                <button data-number="5">5</button>
-                <button data-number="6">6</button>
-
-                <button data-number="7">7</button>
-                <button data-number="8">8</button>
-                <button data-number="9">9</button>
-
-                <span></span>
-                <button data-number="0">0</button>
-                <button id="deletePasscode">⌫</button>
+              <div class="dock">
+                <div class="app-icon phone-app">☎</div><div class="app-icon safari">◉</div>
+                <div class="app-icon whatsapp">●</div><div class="app-icon music">♫</div>
               </div>
-
-              <p id="passcodeError"></p>
-
-            </div>
-
-            <div class="home-indicator"></div>
-
-          </section>
-          
-<!-- HOME SCREEN -->
-<section id="homeScreen" class="home-screen" hidden>
-
-  <div class="home-wallpaper"></div>
-
-  <div class="home-content">
-
-    <!-- TOP WIDGETS -->
-    <div class="top-widgets">
-
-      <div class="calendar-widget">
-        <span class="widget-month" id="calendarMonth">DECEMBER</span>
-        <strong class="widget-day" id="calendarDay">25</strong>
-        <span class="widget-event">No events today</span>
+              <div class="home-indicator home-indicator-home"></div>
+            </section>
+          </div>
+        </div>
       </div>
-
-      <div class="weather-widget">
-        <span class="weather-location">Cikarang</span>
-        <strong class="weather-temp">28°</strong>
-        <span class="weather-condition">Cloudy</span>
-        <span class="weather-high-low">H: 30° L: 24°</span>
-      </div>
-
+      <p id="subtitle">Swipe up to unlock.</p>
     </div>
-
-    <!-- APP GRID -->
-    <div class="app-grid">
-
-      <div class="app-item">
-        <div class="app-icon instagram">◎</div>
-        <span>Instagram</span>
-      </div>
-
-      <div class="app-item">
-        <div class="app-icon photos">✿</div>
-        <span>Photos</span>
-      </div>
-
-      <div class="app-item">
-        <div class="app-icon calendar-icon">25</div>
-        <span>Calendar</span>
-      </div>
-
-      <div class="app-item">
-        <div class="app-icon clock-icon">◷</div>
-        <span>Clock</span>
-      </div>
-
-      <div class="app-item">
-        <div class="app-icon notes">▤</div>
-        <span>Notes</span>
-      </div>
-
-      <div class="app-item">
-        <div class="app-icon weather-icon">☁</div>
-        <span>Weather</span>
-      </div>
-
-      <div class="app-item">
-        <div class="app-icon camera">◎</div>
-        <span>Camera</span>
-      </div>
-
-      <div class="app-item">
-        <div class="app-icon settings">⚙</div>
-        <span>Settings</span>
-      </div>
-
-    </div>
-
-    <!-- LOWER AREA -->
-    <div class="lower-layout">
-
-      <div class="findmy-widget">
-        <div class="findmy-title">Find My</div>
-
-        <div class="map-pattern">
-          <span class="map-pin">●</span>
-        </div>
-
-        <span class="findmy-status">No location updates</span>
-      </div>
-
-      <div class="lower-apps">
-
-        <div class="app-item">
-          <div class="app-icon x-app">𝕏</div>
-          <span>X</span>
-        </div>
-
-        <div class="app-item">
-          <div class="app-icon mail">✉</div>
-          <span>Mail</span>
-        </div>
-
-        <div class="app-item">
-          <div class="app-icon youtube">▶</div>
-          <span>YouTube</span>
-        </div>
-
-        <div class="app-item">
-          <div class="app-icon health">♡</div>
-          <span>Health</span>
-        </div>
-
-      </div>
-
-    </div>
-
-  </div>
-
-  <!-- DOCK -->
-  <div class="dock">
-    <div class="app-icon phone">☎</div>
-    <div class="app-icon safari">◉</div>
-    <div class="app-icon whatsapp">●</div>
-    <div class="app-icon music">♫</div>
-  </div>
-
-  <div class="home-indicator"></div>
-
-</section>
-
-
-        </div>
-      </div>
-    </div>
-
-    <!-- SUBTITLE -->
-    <div id="subtitle">Swipe up to unlock.</div>
-
   </main>
-
   <script src="js/clock.js"></script>
   <script src="js/lockscreen.js"></script>
   <script src="js/main.js"></script>
-
 </body>
 </html>
