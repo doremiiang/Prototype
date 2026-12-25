@@ -1,49 +1,112 @@
-// ===== Cerita: edit di sini (isinya masih CONTOH) =====
-// Pesan: [dari, teks, 'YYYY-MM-DDTHH:MM', pilihan?]   dari: 'me' = Ranu, 'them' = lawan chat
-// pilihan = { id:'unik', opsi:[ { teks, balasan:['...', '...'] } ] }
+// ===== Cerita Ranu × Nanda =====
+// S(hari, 'jam', `baris`): baris berawalan > = dikirim Ranu. Hari 0 = pertama kali dibuka.
+const S = (day, hm, text) => text.trim().split('\n').map((t, i) => {
+  const at = new Date(Date.parse(D(day, hm)) + i * 20000);
+  return [t[0] === '>' ? 'me' : 'them', t.replace(/^>/, ''), at.toISOString()];
+});
+const chat = (id, name, ...m) => ({ id, name, msgs: m.flat() });
 const CHATS = [
-  { id: 'nanda', name: 'Nanda', msgs: [
-    ['them', 'Mas, sudah tidur?', '2026-12-24T22:10'],
-    ['me', 'Belum. kenapa?', '2026-12-24T22:12'],
-    ['them', 'Jangan lupa sarapan besok, ya.', '2026-12-24T22:13'],
-    ['them', 'Nanti malam jadi ikut makan bareng keluarga?', '2026-12-25T09:00', { id: 'makan', opsi: [
-      { teks: 'Jadi, sayang', balasan: ['Yeay', 'Berangkat jam 7 ya'] },
-      { teks: 'Kayaknya nggak bisa', balasan: ['Lho, kenapa?', 'Ya udah. Kabarin kalau berubah pikiran'] },
-    ] }],
-  ] },
-  { id: 'ibu', name: 'Ibu', msgs: [
-    ['them', 'Nak, pulang jam berapa?', '2026-12-25T08:15'],
-  ] },
+chat('nanda', 'Nandaku 🤍',
+ S(-292,'20:00',`Lima tahun. Masih betah?\n>Masih\nJawabannya pendek banget\n>Lihat meja\n...Mas. Ini tempat makan balas budi\n>Yang sekarang aku udah nggak kaget sama bonnya`),
+ S(-200,'11:00',`Mas, aku lagi pengen makan yang waktu itu\n>Yang balas budi?`),
+ S(-40,'21:00',`Mas, inget nggak dulu kamu ngechat aku pake "saya"\n>Kenapa sayang?\n"Selamat siang. Saya Ranu. Apakah Nanda sedang ada kelas?"\n>Itu namanya sopan\nKayak mau nagih tugas kelompok wkwk\n>Kamu juga balesnya "Iya, Mas Ranu"`),
+ S(-20,'19:30',`Mas, anakmu nggak mau tidur sendiri\nKatanya kamarnya kejauhan\n>Kamarnya sebelahan\nMenurut dia itu sejauh Neptunus\n>Yaudah temenin dulu\nSama kamu. Aku kemarin udah\n>Gantian, siap`),
+ S(-14,'12:15',`>[foto soto] Laporan\nDiterima\nBtw sambelnya kebanyakan\n>Dari foto keliatan?\nDari suamiku keliatan`),
+ S(-9,'16:00',`MAS\nSAKA JATOH DARI SOFA\n>Nangis nggak\nNangis. Oke. Es batu, lap, peluk\nAku bilang ke dia, lihat Papa dulu, pelan-pelan aja\n>Terus?\nSekarang minta es krim\n>Sembuh total\nAku yang belum. Tanganku masih gemeter wkwk`),
+ S(-4,'12:00',`Deadline. Jangan ajak aku ngobrol\n>Oke\nKok oke doang\n>Udah makan belum sayang?\nBelum\n>Buka pintu\n...MAS KOK DI RUMAH\n>Bawa nasi padang`),
+ S(-1,'18:00',`Tali tasku putus dikit\n>Ganti aja tasnya\nNggak ah. Gantungannya udah pas di situ\n>Yang kuningnya udah bulukan\nBulukan tapi setia`),
+ S(0,'07:12',`Mas\nKostumnya jangan ketinggalan di mobil\nCincinnya udah aku lem ulang, jangan didudukin 🙏\n>Siap sayang\n>Udah di tangan anaknya\nITU LEBIH BAHAYA`),
+ S(0,'12:20',`>[foto bekal] Laporan\n>Kenapa nasinya bentuk beruang\n...\nMAS ITU BEKAL SAKA\n>Pantesan sosisnya gurita\nTerus anakku makan sambel teri kamu??\n>Aman, belum dibuka. Sudah aku telepon Bu Sinta\n>Marlo nanya apa aku lagi diet lucu\nWKWKWKWK`),
+ S(0,'20:00',`>Belum tidur?\nBelum. Lagi mandangin Saka tidur masih pake cincinnya\n>Lepas nanti penyok\nNggak tega\n>Yaudah aku yang lepas`),
+ S(1,'17:00',`Balon 20 cukup nggak\n>Cukup\nKamu udah niup berapa\n>Tiga\nDalam satu jam??\n>Dua diambil anaknya`),
+ S(2,'19:00',`Lima tahun, Mas\nKemarin dia masih segede guling kecil\n>Sekarang udah bisa nawar jam tidur\nNurun kamu\n>Ngeyelnya nurun Papa`),
+ S(10,'19:00',`Mas tadi tidurnya lama banget\n>Jam berapa emang\nNggak tau. Lama aja\nNanti pulang beli telur ya\n>Kemarin kan udah\nKemarin yang mana?`),
+ S(15,'19:00',`Seru ya tadi. Saka diem pas lampunya mati\n>Aku fotoin kok nggak ada ya\nKamu nggak foto, Mas\n>Foto. Tiga kali\nYaudah, yang penting kamu lihat`),
+ S(17,'21:00',`>Sayang, kamu ngerasa ada yang aneh nggak\nAneh gimana, Mas?\n>Foto yang di planetarium beneran nggak ada\nKamu capek kayaknya\nMau aku masakin sup?\n>Aku nanya foto\nIya, supnya pake jagung ya`),
+ S(21,'19:50',`>Sayang kamu di mana\n>Saka udah dijemput?\nDi rumah, Mas\n>Aku di rumah\nLihat aku dulu. Pelan-pelan aja.`),
+ S(27,'19:50',`>Kalau aku lupa sesuatu yang penting, kamu bakal kasih tau kan\nMas udah beli galon?\n>Nanda\nLihat aku dulu. Pelan-pelan aja.`)),
+chat('kecil', 'Keluarga Kecil',
+ S(-20,'20:00',`Nanda: Yang nyalain AC 16 siapa\n>Saturnus dingin katanya\nNanda: Saturnus apa ayahnya Saturnus\nSaka: aku tidur sama ayah papa yaaa 🥺🪐`),
+ S(-7,'17:00',`Nanda: Malam ini mau makan apa\nSaka: naget dino 🦖\n>Ikut Saka\nNanda: Kalian berdua umurnya sama ya`),
+ S(0,'17:00',`Saka: AYAHHHH\nSaka: Papa liat aku gmbar aaapaaa 😎\nNanda: Bagus, Sayang. Tapi janjinya iPad sampai jam berapa?\nSaka: 5 menit 👽\n>Jagoan, iPad-nya taruh nak\n>Ayah kunci sekarang.\nSaka: Ayah jangannn 😱😢😭`),
+ S(21,'18:00',`Nanda: Jangan lupa galon\nSaka: ayah bangun\nSaka: eh salah 😝 ayah PULANG`),
+ S(25,'18:00',`>Kalian lagi di mana\nSaka: ayah liat gambar aku\n>Mana, Nak\nSaka: [foto tidak dapat dimuat]\n>Papa mana\nSaka: ayah jangan nanya terus nanti pusing 🪐`)),
+chat('ibu', 'Ibu',
+ S(0,'08:15',`Minggu depan makan di rumah ya. Ibu masak rawon.`),
+ S(19,'20:00',`>Bu, waktu aku kecelakaan dulu aku dirawat berapa lama\nSudah makan, Mas?\n>Sudah. Berapa lama, Bu\nJangan tidur terlalu malam.\nIbu kangen.`),
+ S(21,'09:00',`Mas, sudah makan?\nIbu di sini.`)),
+chat('wisesa', 'Wisesa',
+ S(-60,'22:00',`bro gue masih nunggu komisi mak comblang\n>Udah dibayar pake katering nikahan\nitu 6 tahun lalu\nlu minta nomor dia tuh mukanya kayak mau minjem duit\n>Gue cuma mau bilang makasih\nmakasih kok sampe punya anak`),
+ S(10,'22:00',`ran, lu denger gue ngga sih\n>Denger apa\nhah? gue ngga chat apa apa`),
+ S(20,'22:00',`>Ses, pertama kali gue ketemu Nanda itu gimana\nlah lu yang ngalamin\n>Gue nggak inget urutannya\neh bola semalem lu nonton ga\n>Jawab dulu\ngue disini ran`)),
+chat('shawn', 'Ko Shawn', S(22,'13:00',`>Ko, Nanda belakangan aneh nggak\nAneh dari lahir\n>Serius, Ko\nDia nitip nanya, lu mau kopi nggak\n>Dia di sebelah aku\nOh ya?`)),
+chat('sinta', 'Bu Sinta TK',
+ S(0,'14:00',`Pak, tadi Saka bilang cincin Saturnus itu sama seperti cincin Ayah dan Papanya.\n>Maaf kelasnya jadi heboh, Bu`),
+ S(23,'10:00',`>Bu, Saka masuk hari ini?\nKostumnya lucu sekali, Pak.\n>Itu sudah tiga minggu lalu, Bu\nIuran kegiatan ditunggu sampai Jumat 🙏`)),
+chat('adiwangsa', 'Keluarga Adiwangsa', S(0,'18:00',`Bapak: [video: kucing jatuh dari kulkas]\nWildan: mas, kado saka titip di aku aja dulu. jangan bilang anaknya\nIbu: Saka mau kue apa?\n>Saturnus, Bu\nIbu: Kue bentuknya bagaimana itu.`)),
+chat('karsa', 'Keluarga Karsa', S(0,'16:00',`Mama Meilani: Ahma kirim bakcang sama sup. Dimakan, jangan difoto saja.\nPapa Hendra: Saka, Pluto itu planet bukan?\nNanda: Pa, jangan dipancing\nKo Shawn: Panggil gue Koko dong sekali-sekali.\nNanda: Ogah. Kita cuma beda setahun kalii.\nKo Shawn: Setahun tetep setahun.\nNanda: Waktu kecil aja kita dikira kembar wlee`)),
+chat('tk', 'TK B Matahari', S(-1,'15:00',`Bu Sinta: Besok Hari Luar Angkasa. Kostum dipakai dari rumah ya.\nMama Alya: Kalau jadi bulan boleh pakai piyama?\nBu Sinta: Boleh sekali.`)),
+chat('tim', 'Tim Proyek', S(0,'13:00',`Pak Jaya: Revisi denah masuk hari ini.\nMarlo: on it. Ranu, is that a bear in your lunch\nJendral: saksi mata, itu beruang\nJusa: rapat diundur jam 4\nPak Jaya: Fokus.`)),
+chat('yani', 'Bu Yani Katering', S(0,'09:00',`Pak, menunya jadi nasi kuning atau mie ulang tahun?\nSisa pembayarannya bisa sebelum hari H ya.`), S(1,'10:00',`>Dua-duanya, Bu. Sudah saya transfer`)),
 ];
 
-// Foto galeri (CONTOH). Taruh fotomu di assets/photos/ lalu tulis di sini.
-// at = kapan foto itu muncul di galeri (ikut jam cerita)
-const PHOTOS = [
-  { src: 'assets/wallpapers/lockscreen.jpg', at: '2026-12-20T17:40', ket: 'Contoh foto 1' },
-  { src: 'assets/wallpapers/homescreen.jpg', at: '2026-12-24T19:05', ket: 'Contoh foto 2' },
-];
+// ---- Foto. Punya file aslinya? Taruh di assets/photos/P01.jpg lalu tulis 'P01' di FOTO_ADA.
+const FOTO_ADA = [];
+const RAW = `-2484|Foto pertama berdua, miring;-2118|Tangan bercincin di atas berkas;-1824|Tangan kecil. Halo;-1459|Krim kue di hidung;-292|Nanda pura-pura baca bon;-132|Gudeg, Saka ketiduran;-40|Kopi dingin, gantungan kuning;-6|Resep sup, roket;0|Saka jadi Saturnus;0|Bekal nasi beruang. Laporan;2|Tiup lilin;10|Meja makan, empat kursi;-2400|Nanda tertawa, buram;-2118|Habis akad, dasi miring;-1900|Bayangan di trotoar;-700|Nanda ketiduran pegang stylus;-200|Selfie di lift;-60|Nanda pakai kaus Ranu;-14|Pap manyun;-1700|Saka tidur di dada Ayah;-1500|Merangkak ke kamera;-1200|Pakai sepatu Ayah;-800|Coretan di tembok;-400|Seragam pertama;-90|Selfie dahi;-30|Menyusun planet;-9|Lutut merah, es krim;-1|Hafalan pakai cincin;2|Sepeda baru;-2000|Meja dua keluarga;-1400|Digendong Akong;-900|Imlek;-500|Lebaran;-100|Cabai Bapak;8|Rawon, satu kursi buram;-132|Papan stasiun;-132|Jendela kereta;-132|Saka di kaca;-131|Becak;-131|Malioboro;-131|Menawar kaus;-130|Candi, payung kuning;-130|Es krim meleleh;-129|Koper pulang;-45|Harga kartu Pokémon;-25|Jadwal TK;-10|Cara betulkan tali tas;-3|Rundown Luar Angkasa;13|Jadwal planetarium;-19|Remote AC;-15|Struk, galon lupa;-12|Makan siang kantor;-8|Macet;-4|Nasi padang;-2|Foto jempol;1|Balon;6|Saka tidur melintang;11|Lampu lorong, terang sekali`;
+const PHOTOS = RAW.split(';').map((r, i) => {
+  const [day, ket] = r.split('|'), id = 'P' + String(i + 1).padStart(2, '0');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#c9cede"/><text x="200" y="190" font-size="40" text-anchor="middle" fill="#2a2f4a">${id}</text><text x="200" y="240" font-size="22" text-anchor="middle" fill="#2a2f4a">${ket}</text></svg>`;
+  return { day: +day, ket, at: D(+day, '12:00'), src: FOTO_ADA.includes(id) ? `assets/photos/${id}.jpg` : 'data:image/svg+xml,' + encodeURIComponent(svg) };
+}).filter(p => DAY < 21 || p.day < -40 || (DAY < 27 && p.day % 2 === 0))
+  .filter(p => DAY < 27 || p.day < -1800);
 
-// Panggilan masuk sesuai jam cerita (CONTOH)
-const CALLS = [{ name: 'Ibu', at: '2026-12-25T19:00' }];
-// YouTube (CONTOH). id = bagian setelah watch?v=
+const CALLS = [];
 const VIDEOS = [
-  { title: 'Contoh video 1', channel: 'Kanal A', id: '' },
-  { title: 'Contoh video 2', channel: 'Kanal B', id: '' },
+  { title: 'Urutan planet untuk anak', channel: 'Riwayat', id: '' },
+  { title: 'CoComelon', channel: 'Riwayat', id: '' },
+  { title: 'Video Pokémon', channel: 'Riwayat', id: '' },
 ];
 
-// Isi aplikasi lain (CONTOH). Format: ['judul', 'keterangan kecil', 'isi']
+// ---- Aplikasi lain: [hari, judul, keterangan, isi]
+const pick = (...rows) => rows.filter(r => r[0] <= DAY).map(r => r.slice(1));
+const memo = DAY >= 2 && DAY < 15;
 const APPS = {
-  notes: [['Belanja', 'Kemarin', 'Susu, roti, telur.']],
-  mail: [['Kampus', 'Jadwal baru', 'Kelas pindah ke hari Senin.']],
-  calendar: [['Makan malam keluarga', '25 Des, 19:00', 'Di rumah.']],
-  clock: [['06:30', 'Alarm harian', 'Aktif.']],
+  notes: DAY >= 27 ? [] : pick(
+    [-99,'Belanja minggu ini','Pinned','Telur, galon, susu Saka, lem, kopi Nanda. Satu barang lagi (pasti lupa)'],
+    [-99,'Jangan dilupakan soal Saka','Pinned','Nggak suka daun bawang. Lampu lorong nyala. Kalau nangis, peluk dulu'],
+    [-99,'Ide hadiah Nanda','Family','Mug penghangat. Gantungan baru? Jangan, dia sayang yang lama'],
+    [-99,'Pertanyaan aneh','Saka','"Saturnus kalau cincinnya lepas, masih Saturnus?"'],
+    [-99,'Tumbuh kembang','Saka','Kata pertama: Yah. Papa protes 3 hari'],
+    [-99,'Voice memo: Latihan ngomong','0:42','"Nanda, aku mau... Bukan. Saya mau. Kenapa jadi saya lagi. Aku suka kamu."'],
+    [-99,'Voice memo: Yah','0:18','Saka: Yah.<br>Nanda: Aku yang begadang, kamu yang disebut?'],
+    [2,'Voice memo: Selamat lima tahun','0:35','Saka: Aku mau Ayah sama Papa sama aku terus. Sama sepeda.'],
+    [9,'Voice memo: Buat nanti','0:50','"Dia kalau gambar, lidahnya keluar sedikit. Saka juga."'])
+    .concat(memo ? [['Tanpa judul', '', 'Aku nggak ingat persis pertama kali lihat kamu. Yang aku punya cuma suara kamu dan sesuatu warna kuning<br><br>Selebihnya aku ingat semua.']] : []),
+  calendar: pick([-99,'Deadline ilustrasi Nanda','H-4','Jangan diajak ngobrol'],[-99,'Hari Luar Angkasa TK B','Day 0','Bawa cincin'],[-99,'Ulang tahun ke-5 Saka','+2 hari','Kue Saturnus'],[-99,'Makan di rumah Ibu','+8 hari','Rawon'],[-99,'Planetarium bertiga','+15 hari','3 tiket']),
+  phone: pick([0,'Nandaku 🤍','0:38','Nanda: Mas, cincinnya?<br>Ranu: Di anaknya<br>Nanda: Didudukin nggak?<br>Ranu: ...Sedikit'],
+    [10,'Ibu','0:29','Ibu: Mas, dengar Ibu?<br>Ranu: Dengar, Bu. Kenapa?<br>Ibu: Ibu cuma mau kamu dengar.'],
+    [21,'Nandaku 🤍','0:44','Ranu: Kamu di mana<br>Nanda: Di sini.<br>Ranu: Aku nggak lihat<br>Nanda: Lihat aku dulu. Pelan-pelan aja.<br>(sambungan terputus)']),
+  mail: pick([-99,'Tiket Yogyakarta','3 orang','Kereta dan hotel.'],[-99,'Reservasi meja pojok','Anniversary','Terkonfirmasi.'],[1,'Invoice Bu Yani','Katering','Lunas.'],[15,'E-tiket planetarium','3 orang','Status: digunakan 1']),
+  instagram: pick([-99,'ranuadiwangsa','Highlight: Saka, Cintaku','Sah. Halo, Saka. Lima, masih.'],[-99,'nandakarsa','Kopi','Mas foto aku, hasilnya begini'],[2,'nandakarsa','Story','Kue Saturnus, cincinnya miring. "Ayahnya yang bawa"']),
+  x: pick([-99,'@ranu','Lima tahun','Orang yang sama, untungnya'],[-99,'@nanda','Pagi','Ada yang manasin mobil sampai aku selesai satu halaman'],[10,'@nanda','Malam','Kalau ada yang tidur lama banget, boleh dibangunin kan']),
+  safari: [['kenapa Saturnus punya cincin', 'Tab', 'Cincinnya dari es dan batu.'], ['sup untuk anak', 'Tab', 'Resep.'], ['harga kartu Pokémon', 'Tab', 'Pencarian.']],
+  clock: [['Mas bangun', 'Alarm', 'Aktif'], ['Jemput Saka', 'Alarm', 'Aktif'], ['19:58', 'Tanpa nama', 'Aktif']],
   weather: [['Cikarang 28°', 'Berawan', 'H:30° L:24°']],
-  settings: [['Wi-Fi', 'Rumah', 'Tersambung.']],
-  instagram: [['nanda', 'Postingan', 'Sore yang cerah.']],
-  x: [['@ranu', '2 jam', 'Ngantuk.']],
-  safari: [['Riwayat', 'resep nasi goreng', 'Contoh halaman.']],
-  music: [['Lagu Contoh', 'Artis Contoh', 'Belum ada audio.']],
-  health: [['Langkah', 'Hari ini', '4.200 langkah.']],
-  camera: [['Kamera', 'Contoh', 'Belum mengambil foto.']],
-  findmy: [['Nanda', 'Lokasi', 'Tidak ada pembaruan.']],
+  settings: [['iPhone Ranu', 'Nama perangkat', 'Ranu'], ['Screen Time', 'iPad Saka', '1 jam per hari']],
+  music: [['Liked Songs', 'Lngshot', 'Belum ada audio.']],
+  health: [['Langkah', 'Hari ini', DAY < 21 ? '4.200 langkah. Tidur 6 j.' : '0 langkah. Tidur —']],
+  camera: [['Kamera', 'Galeri', 'Lihat di Foto.']],
+  findmy: [['Nanda', 'Lokasi', DAY < 21 ? 'Rumah' : 'Lokasi tidak ditemukan'], ['iPad Saka', 'Lokasi', DAY < 21 ? 'Rumah' : 'Lokasi tidak ditemukan']],
 };
+
+// ---- Anomali Day 27: nama berubah, chat terbaru hilang setelah chatnya ditutup
+const trim = c => { c.msgs = c.msgs.filter(m => Date.parse(m[2]) < Date.parse(D(-100))); };
+if (DAY >= 27) {
+  CHATS[0].name = 'Nanda (sepupu Wisesa)';
+  CHATS.forEach(c => { if (STORY.x[c.id]) trim(c); });
+}
+
+// pertama kali dibuka: pesan lama dianggap sudah dibaca
+try {
+  if (!localStorage.getItem('ranu:chat')) localStorage.setItem('ranu:chat', JSON.stringify({ ans: {}, seen: Object.fromEntries(CHATS.map(c => [c.id, Date.parse(D(0, '00:00'))])) }));
+} catch (e) {}

@@ -1,0 +1,28 @@
+// Tombol Sleep (maju bab), jejak chat yang sudah dibuka, dan layar reset
+(() => {
+  const screen = document.querySelector('.phone-screen'), root = document.getElementById('chatRoot');
+  if (DAY === 28) {
+    const d = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    screen.insertAdjacentHTML('beforeend', `<div class="reset"><h1>Hello</h1><p>${d}</p><p class="note">Nanda. Kuning. Bilang makasih.</p></div>`);
+    return;
+  }
+  const btn = screen.appendChild(document.createElement('button'));
+  btn.className = 'sleep'; btn.textContent = 'Sleep'; btn.hidden = true;
+  btn.onclick = () => { STORY.ch++; STORY.ms = 0; saveStory(); location.reload(); };
+  let open = null;
+  root.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.chat) { open = b.dataset.chat; if (open === 'nanda') { STORY.read = STORY.ch; saveStory(); } }
+  }, true);
+  const leave = () => {
+    if (DAY >= 27 && open) { STORY.x[open] = 1; saveStory(); trim(CHATS.find(c => c.id === open)); }
+    open = null;
+  };
+  root.addEventListener('click', e => { if (e.target.closest('[data-back]')) leave(); }, true);
+  setInterval(() => {
+    const home = document.getElementById('lockScreen').classList.contains('unlocked') && !screen.classList.contains('app-open');
+    if (!screen.classList.contains('app-open') && open) leave();
+    btn.hidden = !(home && STORY.read === STORY.ch);
+  }, 500);
+})();
