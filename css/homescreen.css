@@ -1,0 +1,319 @@
+
+/* =========================
+   HOME SCREEN
+========================= */
+
+.home-screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+
+  color: white;
+  z-index: 1;
+}
+
+.home-screen[hidden] {
+  display: none;
+}
+
+.home-wallpaper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  background-image: url("../assets/wallpapers/homescreen.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* CONTENT */
+
+.home-content {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  padding: 75px 18px 110px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* =========================
+   TOP WIDGETS
+========================= */
+
+.top-widgets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.calendar-widget,
+.weather-widget {
+  height: 145px;
+  padding: 13px;
+
+  border-radius: 21px;
+  background: rgba(30, 30, 30, .38);
+  backdrop-filter: blur(18px);
+}
+
+.calendar-widget {
+  display: flex;
+  flex-direction: column;
+}
+
+.widget-month {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .8px;
+}
+
+.widget-day {
+  margin-top: 3px;
+  font-size: 43px;
+  line-height: 1;
+}
+
+.widget-event {
+  margin-top: auto;
+  font-size: 10px;
+  color: rgba(255,255,255,.8);
+}
+
+.weather-widget {
+  display: flex;
+  flex-direction: column;
+}
+
+.weather-location {
+  font-size: 12px;
+}
+
+.weather-temp {
+  margin-top: 3px;
+  font-size: 38px;
+  line-height: 1;
+  font-weight: 300;
+}
+
+.weather-condition {
+  margin-top: 5px;
+  font-size: 11px;
+}
+
+.weather-high-low {
+  margin-top: auto;
+  font-size: 10px;
+}
+
+/* =========================
+   APP GRID
+========================= */
+
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  row-gap: 18px;
+}
+
+.app-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+
+  color: white;
+  font-size: 10px;
+  text-align: center;
+}
+
+.app-icon {
+  width: 53px;
+  height: 53px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+  font-size: 27px;
+  color: white;
+}
+
+/* APP ICON COLORS */
+
+.instagram {
+  background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
+}
+
+.photos {
+  background: #fff;
+  color: #e65b8c;
+}
+
+.calendar-icon {
+  background: #fff;
+  color: #e53935;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.clock-icon {
+  background: #242424;
+}
+
+.notes {
+  background: #f5e9a8;
+  color: #333;
+}
+
+.weather-icon {
+  background: linear-gradient(145deg, #70b9e8, #387bbd);
+}
+
+.camera {
+  background: #555;
+}
+
+.settings {
+  background: #858585;
+}
+
+.x-app {
+  background: #000;
+}
+
+.mail {
+  background: #368de8;
+}
+
+.youtube {
+  background: #f00;
+}
+
+.health {
+  background: #fff;
+  color: #e94c70;
+}
+
+/* =========================
+   LOWER LAYOUT
+========================= */
+
+.lower-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 12px;
+}
+
+.findmy-widget {
+  height: 160px;
+  padding: 11px;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+  border-radius: 20px;
+
+  background: rgba(230, 240, 230, .75);
+  color: #222;
+}
+
+.findmy-title {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.map-pattern {
+  flex: 1;
+  margin: 7px -11px;
+
+  position: relative;
+  overflow: hidden;
+
+  background:
+    linear-gradient(35deg, transparent 45%, #fff 46%, #fff 49%, transparent 50%),
+    linear-gradient(-25deg, transparent 40%, #fff 41%, #fff 44%, transparent 45%),
+    #c5dfc4;
+}
+
+.map-pin {
+  position: absolute;
+  top: 40%;
+  left: 48%;
+
+  color: #2688ee;
+  font-size: 23px;
+}
+
+.findmy-status {
+  font-size: 9px;
+}
+
+/* LOWER APPS */
+
+.lower-apps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  row-gap: 13px;
+}
+
+/* =========================
+   DOCK
+========================= */
+
+.dock {
+  position: absolute;
+  left: 15px;
+  right: 15px;
+  bottom: 24px;
+
+  height: 76px;
+  padding: 10px 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-radius: 25px;
+  background: rgba(220, 220, 220, .28);
+  backdrop-filter: blur(22px);
+
+  z-index: 2;
+}
+
+.dock .app-icon {
+  width: 53px;
+  height: 53px;
+}
+
+.phone {
+  background: #28bd65;
+}
+
+.safari {
+  background: #e8f5ff;
+  color: #1686e8;
+}
+
+.whatsapp {
+  background: #25d366;
+}
+
+.music {
+  background: linear-gradient(145deg, #f56b9b, #a42b91);
+}
+
+/* HOME INDICATOR */
+
+.home-screen > .home-indicator {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+}
