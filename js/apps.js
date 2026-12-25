@@ -19,6 +19,8 @@
     title.textContent = button.dataset.name;
     win.classList.remove("closing");
     win.hidden = false;
+    win.dataset.app = button.dataset.app;
+    document.dispatchEvent(new Event("app:open"));
     screen.classList.add("app-open");
   }
 
@@ -48,8 +50,8 @@
   });
 
   // ikon Calendar mengikuti tanggal hari ini
-  const now = new Date();
-  document.getElementById("iconDay").textContent = now.getDate();
+  const today = now();
+  document.getElementById("iconDay").textContent = today.getDate();
   document.getElementById("iconWeekday").textContent =
-    now.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase();
+    today.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase();
 })();
