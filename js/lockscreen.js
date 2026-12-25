@@ -1,7 +1,6 @@
 (() => {
   const lockScreen = document.getElementById("lockScreen");
   const passcodeScreen = document.getElementById("passcodeScreen");
-  const unlockArea = document.getElementById("unlockArea");
   const homeScreen = document.getElementById("homeScreen");
   const dots = [...document.querySelectorAll("#passcodeDots span")];
   const numberButtons = document.querySelectorAll("[data-number]");
@@ -44,33 +43,39 @@
         entered = "";
         updateDots();
         error.textContent = "";
-      }, 700);
+      }, 450);
     }
   }
   function addDigit(digit) {
     if (!passcodeScreen.classList.contains("active") || entered.length >= 4) return;
     entered += digit;
     updateDots();
-    if (entered.length === 4) window.setTimeout(checkPasscode, 220);
+    if (entered.length === 4) window.setTimeout(checkPasscode, 120);
   }
 
-  unlockArea.addEventListener("touchstart", event => {
-    startY = event.touches[0].clientY;
-  }, { passive:true });
-  unlockArea.addEventListener("touchend", event => {
-    if (startY === null) return;
-    const distance = startY - event.changedTouches[0].clientY;
-    if (distance > 25) openPasscode();
-    startY = null;
-  }, { passive:true });
-  unlockArea.addEventListener("pointerdown", event => { startY = event.clientY; });
-  unlockArea.addEventListener("pointerup", event => {
-    if (startY === null) return;
-    if (startY - event.clientY > 25) openPasscode();
+  // swipe ke atas bisa dari mana saja di Lock Screen
+  lockScreen.addEventListener("pointerdown", event => { startY = event.clientY; });
+  lockScreen.addEventListener("pointerup", event => {
+    if (startY !== null && startY - event.clientY > 30) openPasscode();
     startY = null;
   });
-  numberButtons.forEach(button => button.addEventListener("click", () => addDigit(button.dataset.number)));
-  deleteButton.addEventListener("click", () => {
+  lockScreen.addEventListener("pointercancel", () => { startY = null; });
+
+  // tombol langsung merespons saat disentuh, tidak menunggu "click"
+  function bindKey(button, action) {
+    const release = () => button.classList.remove("pressed");
+    button.addEventListener("pointerdown", event => {
+      event.preventDefault();
+      button.classList.add("pressed");
+      action();
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(type => button.addEventListener(type, release));
+    // untuk keyboard (Enter / spasi)
+    button.addEventListener("click", event => { if (event.detail === 0) action(); });
+  }
+  numberButtons.forEach(button => bindKey(button, () => addDigit(button.dataset.number)));
+  bindKey(deleteButton, () => {
+    if (entered.length >= 4) return;
     entered = entered.slice(0, -1);
     error.textContent = "";
     updateDots();
