@@ -35,3 +35,8 @@
 .badge[hidden] { display:none; }
 .wa-toast { position:absolute; z-index:25; top:54px; left:10px; right:10px; transform:translateY(-200%); visibility:hidden; transition:.3s; cursor:pointer; }
 .wa-toast.on { transform:none; visibility:visible; }
+.wa-tabs, .ph-tabs { display:flex; justify-content:space-around; padding:10px 0 28px; background:#f6f6f6; border-top:.5px solid #c6c6c8; }
+#chatRoot .wa-tabs button { color:#8e8e93; font-size:13px; font-weight:600; } #chatRoot .wa-tabs .on { color:#128c7e; }
+img.av { object-fit:cover; }
+.wa-call { display:flex; justify-content:space-between; padding:14px 16px; border-bottom:.5px solid #c6c6c8; }
+.wa-list > p { padding:0 16px; color:#8e8e93; }

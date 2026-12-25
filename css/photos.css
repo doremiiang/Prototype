@@ -14,3 +14,7 @@
 #photoRoot figure { flex:1; min-height:0; margin:0; padding-bottom:30px; display:flex; flex-direction:column; justify-content:center; }
 figure img { width:100%; max-height:85%; object-fit:contain; }
 figcaption { padding:10px 16px; text-align:center; font-size:14px; }
+.ph-scroll { padding-bottom:8px; } .ph-scroll h2 { margin:10px 16px 6px; font-size:19px; }
+#photoRoot .ph-tabs button { color:#8e8e93; font-size:13px; font-weight:600; } #photoRoot .ph-tabs .on { color:#007aff; }
+#photoRoot .ph-memory { position:relative; display:block; width:calc(100% - 32px); height:380px; margin:0 16px; overflow:hidden; border-radius:18px; }
+.ph-memory img { width:100%; height:100%; object-fit:cover; } .ph-memory b { position:absolute; left:16px; bottom:14px; color:#fff; font-size:22px; }
