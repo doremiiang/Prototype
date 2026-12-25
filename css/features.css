@@ -20,3 +20,8 @@
 .phone-screen .status-bar .status-icons svg:nth-child(1) { width:18px; height:12px; }
 .phone-screen .status-bar .status-icons svg:nth-child(2) { width:16px; height:12px; }
 .phone-screen .status-bar .status-icons svg:nth-child(3) { width:27px; height:13px; }
+
+.sleep{position:absolute;top:52px;right:16px;z-index:5;border:0;border-radius:99px;padding:8px 16px;background:#ffffffd9;color:#111;font:600 13px inherit}
+.sleep[hidden]{display:none}
+.reset{position:absolute;inset:0;z-index:99;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.reset .note{margin-top:60px;opacity:.6}
