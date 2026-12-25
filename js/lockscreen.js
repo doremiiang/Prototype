@@ -143,10 +143,22 @@ function checkPasscode() {
 function unlockPhone() {
   const homeScreen = document.getElementById("homeScreen");
 
-  homeScreen.hidden = false;
+  if (!homeScreen) {
+    console.error("Home Screen element not found.");
+    return;
+  }
 
-  lockScreen.classList.add("unlocked");
+  // Tampilkan Home Screen
+  homeScreen.hidden = false;
+  homeScreen.style.display = "block";
+
+  requestAnimationFrame(() => {
+    homeScreen.classList.add("visible");
+  });
+
+  // Hilangkan Passcode dan Lock Screen
   passcodeScreen.classList.remove("active");
+  lockScreen.classList.add("unlocked");
 
   subtitle.textContent = "Welcome back, Ranu.";
 
