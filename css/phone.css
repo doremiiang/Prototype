@@ -1,9 +1,9 @@
 
 .phone-container {
   width: min(
-    100%,
     var(--phone-width),
-    calc((100svh - 150px) * 393 / 852)
+    calc((100svh - 64px) * 393 / 872),
+    calc(100vw - 24px)
   );
 
   aspect-ratio: 393 / 852;
@@ -12,6 +12,9 @@
 }
 
 .phone-frame {
+  position: absolute;
+  inset: 0;
+
   width: 100%;
   height: 100%;
   padding: 9px;
@@ -29,9 +32,7 @@
 
   box-shadow:
     0 0 0 3px #111,
-    0 12px 40px rgba(0, 0, 0, .6);
-
-  position: relative;
+    0 12px 40px rgba(0,0,0,.6);
 }
 
 .phone-screen {
