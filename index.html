@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#111111">
   <title>Ranu's iPhone</title>
-  <link rel="stylesheet" href="css/style.css?v=2">
-  <link rel="stylesheet" href="css/phone.css?v=2">
-  <link rel="stylesheet" href="css/lockscreen.css?v=2">
-  <link rel="stylesheet" href="css/homescreen.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/phone.css?v=3">
+  <link rel="stylesheet" href="css/lockscreen.css?v=3">
+  <link rel="stylesheet" href="css/homescreen.css?v=3">
 </head>
 <body>
   <main id="stage">
@@ -18,16 +18,17 @@
           <div class="phone-screen">
             <div class="dynamic-island" aria-hidden="true"></div>
 
+            <div class="status-bar">
+              <span id="statusTime">09:41</span>
+              <div class="status-icons" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M2 20V13M7 20V10M12 20V7M17 20V4" /></svg>
+                <svg viewBox="0 0 24 24"><path d="M2 8C7 3 17 3 22 8M5 12C9 8 15 8 19 12M9 16C11 14 13 14 15 16"/><circle cx="12" cy="20" r="1"/></svg>
+                <span class="battery"><i></i></span>
+              </div>
+            </div>
+
             <section id="lockScreen" class="lock-screen">
               <div class="lock-wallpaper"></div>
-              <div class="status-bar">
-                <span id="statusTime">09:41</span>
-                <div class="status-icons" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M2 20V13M7 20V10M12 20V7M17 20V4" /></svg>
-                  <svg viewBox="0 0 24 24"><path d="M2 8C7 3 17 3 22 8M5 12C9 8 15 8 19 12M9 16C11 14 13 14 15 16"/><circle cx="12" cy="20" r="1"/></svg>
-                  <span class="battery"><i></i></span>
-                </div>
-              </div>
               <div class="lock-clock">
                 <p id="lockDate">Thursday, December 25</p>
                 <h1 id="lockTime">09:41</h1>
@@ -116,8 +117,8 @@
       </div>
     </div>
   </main>
-  <script src="js/clock.js?v=2"></script>
-  <script src="js/lockscreen.js?v=2"></script>
-  <script src="js/main.js?v=2"></script>
+  <script src="js/clock.js?v=3"></script>
+  <script src="js/lockscreen.js?v=3"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>
