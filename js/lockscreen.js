@@ -139,9 +139,13 @@ function checkPasscode() {
    UNLOCK PHONE
 ========================= */
 
-function unlockPhone() {
-  lockScreen.classList.add("unlocked");
 
+function unlockPhone() {
+  const homeScreen = document.getElementById("homeScreen");
+
+  homeScreen.hidden = false;
+
+  lockScreen.classList.add("unlocked");
   passcodeScreen.classList.remove("active");
 
   subtitle.textContent = "Welcome back, Ranu.";
