@@ -1,6 +1,6 @@
-.lock-screen { position:absolute; inset:0; z-index:2; overflow:hidden; color:#fff; background:#111; transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .45s ease; }
+.lock-screen { touch-action:none; user-select:none; -webkit-user-select:none; position:absolute; inset:0; z-index:2; overflow:hidden; color:#fff; background:#111; transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .45s ease; }
 .lock-wallpaper { position:absolute; inset:0; z-index:0; background:#34414b url("../assets/wallpapers/lockscreen.jpg") center/cover no-repeat; }
-.status-bar { position:absolute; z-index:5; top:23px; left:25px; right:25px; height:35px; display:flex; align-items:center; justify-content:space-between; }
+.status-bar { position:absolute; z-index:15; color:#fff; pointer-events:none; filter:drop-shadow(0 1px 2px rgba(0,0,0,.45)); top:23px; left:25px; right:25px; height:35px; display:flex; align-items:center; justify-content:space-between; }
 #statusTime { font-size:15px; font-weight:600; }
 .status-icons { display:flex; align-items:center; gap:6px; }
 .status-icons svg { width:18px; height:18px; fill:none; stroke:#fff; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
@@ -21,16 +21,20 @@
 #unlockArea { height:55px; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:13px; touch-action:none; user-select:none; }
 #unlockArea span { color:rgba(255,255,255,.9); font-size:12px; }
 .home-indicator { width:135px; height:5px; border-radius:10px; background:#fff; }
-.passcode-screen { position:absolute; inset:0; z-index:10; display:flex; align-items:center; justify-content:center; color:#fff; background:rgba(20,20,20,.88); backdrop-filter:blur(28px); opacity:0; visibility:hidden; transition:opacity .3s ease; }
+.passcode-screen { position:absolute; inset:0; z-index:10; overflow:hidden; display:flex; align-items:center; justify-content:center; color:#fff; background:#141416; opacity:0; visibility:hidden; transition:opacity .2s ease; user-select:none; -webkit-user-select:none; touch-action:none; }
+/* wallpaper diblur sekali saja, lebih ringan daripada backdrop-filter */
+.passcode-screen::before { content:""; position:absolute; inset:-60px; background:url("../assets/wallpapers/lockscreen.jpg") center/cover no-repeat; filter:blur(28px) brightness(.45); }
+.passcode-content, .passcode-indicator { z-index:1; }
 .passcode-screen.active { opacity:1; visibility:visible; }
-.passcode-content { width:100%; display:flex; flex-direction:column; align-items:center; gap:23px; text-align:center; }
+.passcode-content { position:relative; width:100%; display:flex; flex-direction:column; align-items:center; gap:23px; text-align:center; }
 .passcode-content>p:first-child { margin:0; font-size:19px; }
 .passcode-dots { display:flex; gap:17px; }
 .passcode-dots span { width:11px; height:11px; border:1px solid #fff; border-radius:50%; }
 .passcode-dots span.filled { background:#fff; }
 .keypad { width:235px; display:grid; grid-template-columns:repeat(3,1fr); gap:13px; }
-.keypad button { width:65px; height:65px; border:0; border-radius:50%; color:#fff; background:rgba(255,255,255,.15); font-size:25px; }
-.keypad button:active { background:rgba(255,255,255,.4); }
+.keypad button { -webkit-appearance:none; appearance:none; width:65px; height:65px; padding:0; display:flex; align-items:center; justify-content:center; border:0; border-radius:50%; outline:none; box-shadow:none; color:#fff; background:#56565a; font:inherit; font-size:28px; line-height:1; cursor:pointer; touch-action:none; -webkit-tap-highlight-color:transparent; }
+.keypad button:active, .keypad button.pressed { background:#9a9a9f; }
+.keypad button:focus-visible { outline:2px solid #fff; outline-offset:2px; }
 #passcodeError { min-height:15px; margin:0; color:#ff7777; font-size:12px; }
 .passcode-indicator { position:absolute; bottom:10px; left:50%; transform:translateX(-50%); }
 .lock-screen.unlocked { transform:translateY(-100%); opacity:0; pointer-events:none; }
