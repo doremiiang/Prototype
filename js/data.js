@@ -37,7 +37,7 @@ const APPS = {
   mail: [['Kampus', 'Jadwal baru', 'Kelas pindah ke hari Senin.']],
   calendar: [['Makan malam keluarga', '25 Des, 19:00', 'Di rumah.']],
   clock: [['06:30', 'Alarm harian', 'Aktif.']],
-  weather: [['Jakarta 28°', 'Berawan', 'H:30° L:24°']],
+  weather: [['Cikarang 28°', 'Berawan', 'H:30° L:24°']],
   settings: [['Wi-Fi', 'Rumah', 'Tersambung.']],
   instagram: [['nanda', 'Postingan', 'Sore yang cerah.']],
   x: [['@ranu', '2 jam', 'Ngantuk.']],
