@@ -22,7 +22,7 @@
   }
   function unlockPhone() {
     if (!homeScreen) {
-      console.error("Home Screen element not found.");
+      console.error("Elemen Home Screen tidak ditemukan.");
       return;
     }
     homeScreen.hidden = false;
@@ -38,7 +38,7 @@
     if (entered === correctPasscode) {
       unlockPhone();
     } else {
-      error.textContent = "Incorrect Passcode";
+      error.textContent = "Kode Sandi Salah";
       window.setTimeout(() => {
         entered = "";
         updateDots();
@@ -68,7 +68,7 @@
     if (startY !== null) lockScreen.style.transform = `translateY(${Math.min(0, event.clientY - startY) / 2}px)`;
   });
   document.getElementById("cancelPasscode").onclick = () => passcodeScreen.classList.remove("active");
-  document.querySelector('[aria-label="Flashlight"]').onclick = e => e.currentTarget.classList.toggle("on");
+  document.querySelector('[aria-label="Senter"]').onclick = e => e.currentTarget.classList.toggle("on");
 
   // tombol langsung merespons saat disentuh, tidak menunggu "click"
   function bindKey(button, action) {
