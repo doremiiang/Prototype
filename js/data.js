@@ -15,3 +15,10 @@ const CHATS = [
     ['them', 'Nak, pulang jam berapa?', '2026-12-25T08:15'],
   ] },
 ];
+
+// Foto galeri (CONTOH). Taruh fotomu di assets/photos/ lalu tulis di sini.
+// at = kapan foto itu muncul di galeri (ikut jam cerita)
+const PHOTOS = [
+  { src: 'assets/wallpapers/lockscreen.jpg', at: '2026-12-20T17:40', ket: 'Contoh foto 1' },
+  { src: 'assets/wallpapers/homescreen.jpg', at: '2026-12-24T19:05', ket: 'Contoh foto 2' },
+];
