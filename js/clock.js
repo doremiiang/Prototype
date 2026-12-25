@@ -1,10 +1,15 @@
 
+const statusTime = document.getElementById("statusTime");
+const lockTime = document.getElementById("lockTime");
+const lockDate = document.getElementById("lockDate");
+
 function updateClock() {
   const now = new Date();
 
   const time = now.toLocaleTimeString("en-GB", {
     hour: "2-digit",
-    minute: "2-digit"
+    minute: "2-digit",
+    hour12: false
   });
 
   const date = now.toLocaleDateString("en-US", {
@@ -13,10 +18,17 @@ function updateClock() {
     day: "numeric"
   });
 
-  document.getElementById("lockTime").textContent = time;
-  document.getElementById("statusTime").textContent = time;
+  if (statusTime) {
+    statusTime.textContent = time;
+  }
 
-  document.getElementById("lockDate").textContent = date;
+  if (lockTime) {
+    lockTime.textContent = time;
+  }
+
+  if (lockDate) {
+    lockDate.textContent = date;
+  }
 }
 
 updateClock();
