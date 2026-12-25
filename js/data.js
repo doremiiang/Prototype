@@ -3,12 +3,12 @@
 // pilihan = { id:'unik', opsi:[ { teks, balasan:['...', '...'] } ] }
 const CHATS = [
   { id: 'nanda', name: 'Nanda', msgs: [
-    ['them', 'Ran, udah tidur?', '2026-12-24T22:10'],
-    ['me', 'belum. kenapa?', '2026-12-24T22:12'],
+    ['them', 'Mas, sudah tidur?', '2026-12-24T22:10'],
+    ['me', 'Belum. kenapa?', '2026-12-24T22:12'],
     ['them', 'Jangan lupa sarapan besok, ya.', '2026-12-24T22:13'],
     ['them', 'Nanti malam jadi ikut makan bareng keluarga?', '2026-12-25T09:00', { id: 'makan', opsi: [
-      { teks: 'jadi dong', balasan: ['yeay', 'aku jemput jam 7 ya'] },
-      { teks: 'kayaknya nggak bisa', balasan: ['lho, kenapa?', 'ya udah. kabarin kalau berubah pikiran'] },
+      { teks: 'Jadi, sayang', balasan: ['Yeay', 'Berangkat jam 7 ya'] },
+      { teks: 'Kayaknya nggak bisa', balasan: ['Lho, kenapa?', 'Ya udah. Kabarin kalau berubah pikiran'] },
     ] }],
   ] },
   { id: 'ibu', name: 'Ibu', msgs: [
@@ -37,7 +37,7 @@ const APPS = {
   mail: [['Kampus', 'Jadwal baru', 'Kelas pindah ke hari Senin.']],
   calendar: [['Makan malam keluarga', '25 Des, 19:00', 'Di rumah.']],
   clock: [['06:30', 'Alarm harian', 'Aktif.']],
-  weather: [['Cikarang 28°', 'Berawan', 'H:30° L:24°']],
+  weather: [['Jakarta 28°', 'Berawan', 'H:30° L:24°']],
   settings: [['Wi-Fi', 'Rumah', 'Tersambung.']],
   instagram: [['nanda', 'Postingan', 'Sore yang cerah.']],
   x: [['@ranu', '2 jam', 'Ngantuk.']],
