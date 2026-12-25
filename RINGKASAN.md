@@ -32,6 +32,7 @@ Data cerita di js/data.js, nama Ranu, passcode 0670, kedua wallpaper, Cikarang, 
 2. Lock screen baru, gesture, konten contoh (APPS), PANDUAN.md. SUDAH di GitHub.
 3. js/screens.js, tab WhatsApp (Chats, Calls) dan foto profil, Photos per bulan dan Memories. SUDAH di GitHub.
 4. Perbaikan animasi keluar app (features.js, homescreen.css, index.html). BELUM di GitHub. Dites otomatis di browser tanpa error JavaScript; belum dites di HP.
+5. Ikon dari HP-Kino dan gesture baru (icons.js, gestures.js). BELUM di GitHub.
 
 ## Yang perlu dicek
 - [ ] Unggah update 4 sesuai folder, lalu cek animasi keluar app di HP.

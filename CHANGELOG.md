@@ -2,6 +2,16 @@
 
 Pembaruan terbaru ditulis paling atas. File ini diperbarui di setiap kiriman.
 
+## Pembaruan 5 (25 Des 2026)
+
+**Perubahan**
+- Ikon Phone, Mail, Camera, Settings, Clock, Notes, Weather, Health, Music dari HP-Kino (`js/icons.js`).
+- App mengecil mengikuti jari, notifikasi bisa digeser untuk dihapus, passcode salah bergetar, ikon mengecil saat ditekan.
+
+**Perlu dicek**
+- [ ] Semua ikon tampil benar.
+- [ ] Tiga gesture baru di HP.
+
 ## Pembaruan 4 (25 Des 2026)
 
 **Perubahan**
