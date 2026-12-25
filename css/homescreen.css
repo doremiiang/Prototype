@@ -34,9 +34,10 @@
 .dock { position:absolute; left:10px; right:10px; bottom:12px; padding:15px 14px; display:grid; grid-template-columns:repeat(4,1fr); border-radius:36px; background:rgba(200,200,210,.28); -webkit-backdrop-filter:blur(30px) saturate(1.5); backdrop-filter:blur(30px) saturate(1.5); }
 
 /* jendela aplikasi */
-.app-window { position:absolute; inset:0; z-index:8; padding:70px 20px 40px; background:#f2f2f7; color:#000; animation:appin .3s cubic-bezier(.2,.85,.25,1); }
+.app-window { position:absolute; inset:0; z-index:8; padding:70px 20px 40px; overflow:hidden; border-radius:52px; background:#f2f2f7; color:#000; animation:appin .3s cubic-bezier(.2,.85,.25,1); }
 .app-window header { font-size:32px; font-weight:700; }
 .app-window p { color:#8e8e93; font-size:15px; }
+.app-window .layer p { color:#000; font-size:16px; }
 .app-window.closing { opacity:0; transform:scale(.3); transition:transform .22s ease, opacity .22s ease; }
 @keyframes appin { from { transform:scale(.3); opacity:0; } }
 .phone-screen.app-open .status-bar { color:#000; filter:none; }
