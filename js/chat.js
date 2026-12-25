@@ -1,7 +1,7 @@
 (() => {
   const win = document.getElementById('appWindow'), root = document.getElementById('chatRoot');
   const screen = document.querySelector('.phone-screen');
-  let save = { seen: {}, ans: {} }, current = null, last = '';
+  let save = { seen: {}, ans: {} }, current = null, last = '', tab = 'chats';
   try { save = Object.assign(save, JSON.parse(localStorage.getItem('ranu:chat'))); } catch (e) {}
   const store = () => { try { localStorage.setItem('ranu:chat', JSON.stringify(save)); } catch (e) {} };
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -25,13 +25,20 @@
   const visible = c => timeline(c).filter(m => m.t <= +now());
   const unread = c => visible(c).filter(m => m.from !== 'me' && m.t > (save.seen[c.id] || 0)).length;
 
+  const av = c => c.foto ? `<img class="av" src="${c.foto}" alt="">` : `<span class="av">${esc(c.name[0])}</span>`;
+  const tabs = () => `<nav class="wa-tabs">${[['chats', 'Chats'], ['calls', 'Calls']].map(([k, v]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${v}</button>`).join('')}</nav>`;
+  function calls() {
+    const done = CALLS.filter(x => Date.parse(x.at) <= +now());
+    return `<div class="wa-head"><h1>Calls</h1></div><div class="wa-list">${done.map(x => `<div class="wa-call"><b>${esc(x.name)}</b><time>${hm(x.at)}</time></div>`).join('') || '<p>No calls yet</p>'}</div>` + tabs();
+  }
+
   function list() {
     const rows = CHATS.map(c => ({ c, m: visible(c).pop(), n: unread(c) })).filter(r => r.m)
       .sort((a, b) => b.m.t - a.m.t);
     return `<div class="wa-head"><h1>Chats</h1></div><div class="wa-list">` + rows.map(({ c, m, n }) =>
-      `<button class="wa-row" data-chat="${c.id}"><span class="av">${esc(c.name[0])}</span>
+      `<button class="wa-row" data-chat="${c.id}">${av(c)}
        <span class="rt"><span class="r1"><b>${esc(c.name)}</b><time>${hm(m.t)}</time></span>
-       <span class="r2"><span>${esc(m.text)}</span>${n ? `<i>${n}</i>` : ''}</span></span></button>`).join('') + `</div>`;
+       <span class="r2"><span>${esc(m.text)}</span>${n ? `<i>${n}</i>` : ''}</span></span></button>`).join('') + `</div>` + tabs();
   }
 
   function room(c) {
@@ -44,7 +51,7 @@
       const sep = d !== day ? `<div class="wa-day">${day = d}</div>` : '';
       return `${sep}<div class="bub ${m.from === 'me' ? 'me' : ''}">${esc(m.text)}<time>${hm(m.t)}</time></div>`;
     }).join('');
-    return `<div class="wa-nav"><button data-back aria-label="Kembali">‹</button><span class="av">${esc(c.name[0])}</span><h2>${esc(c.name)}</h2></div>
+    return `<div class="wa-nav"><button data-back aria-label="Kembali">‹</button>${av(c)}<h2>${esc(c.name)}</h2></div>
       <div class="wa-msgs">${bubbles}${typing ? '<div class="bub typing"><i></i><i></i><i></i></div>' : ''}</div>
       <div class="wa-reply">${q && !typing ? q.ask.opsi.map((o, i) =>
         `<button data-ask="${q.ask.id}" data-i="${i}">${esc(o.teks)}</button>`).join('') : '<span>Pesan</span>'}</div>`;
@@ -54,7 +61,7 @@
     if (win.hidden || win.dataset.app !== 'whatsapp') return;
     const c = CHATS.find(x => x.id === current);
     if (c && unread(c)) { save.seen[c.id] = +now(); store(); }
-    const html = c ? room(c) : list();
+    const html = c ? room(c) : tab === 'calls' ? calls() : list();
     if (html === last) return;
     root.innerHTML = last = html;
     const box = root.querySelector('.wa-msgs');
@@ -90,6 +97,7 @@
     const b = e.target.closest('button');
     if (!b) return;
     if (b.dataset.chat) current = b.dataset.chat;
+    else if (b.dataset.tab) tab = b.dataset.tab;
     else if ('back' in b.dataset) current = null;
     else if (b.dataset.ask) { save.ans[b.dataset.ask] = { i: +b.dataset.i, at: +now() }; store(); }
     tick();
@@ -101,7 +109,7 @@
     icon.click();
     current = n.dataset.chat; tick();
   });
-  document.addEventListener('app:open', () => { current = null; last = ''; tick(); });
+  document.addEventListener('app:open', () => { current = null; tab = 'chats'; last = ''; tick(); });
   tick();
   setInterval(tick, 1000);
 })();
