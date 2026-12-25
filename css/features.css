@@ -1,0 +1,12 @@
+.layer { position:absolute; inset:0; overflow:auto; padding:70px 20px 40px; background:#f2f2f7; color:#000; animation:slide .28s ease; }
+@keyframes slide { from { transform:translateX(100%); } }
+.layer h1 { margin:0 0 12px; }
+.layer .row { display:flex; flex-direction:column; width:100%; padding:12px 0; border:0; border-bottom:1px solid #ddd; background:none; text-align:left; font:inherit; color:#000; }
+.layer small { color:#8e8e93; }
+.layer .back { border:0; background:none; color:#007aff; font-size:16px; padding:0 0 10px; }
+.layer iframe, .novid { width:100%; aspect-ratio:16/9; border:0; background:#000; color:#fff; display:grid; place-items:center; }
+.call { position:absolute; inset:0; z-index:12; display:flex; flex-direction:column; align-items:center; padding:120px 30px 80px; background:#1c1c1e; color:#fff; }
+.call div { margin-top:auto; display:flex; gap:60px; }
+.call button { width:80px; height:80px; border:0; border-radius:50%; color:#fff; }
+.call .yes { background:#30c85e; } .call .no { background:#ff3b30; }
+.phone-screen:has(.call) .status-bar { color:#fff; }
