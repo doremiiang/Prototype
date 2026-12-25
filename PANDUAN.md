@@ -42,3 +42,6 @@ Kalau layar kosong, biasanya ada koma atau kutip yang kurang.
 - Semua ikon ada di `js/icon-library.js`, contoh: `SVGLIB.IG.heart`.
 - Ikon app di Home diatur lewat daftar `PAKAI` di `js/icons.js`.
 - `assets/icons/svg/` berisi salinan per file. Mengubah file di sana tidak mengubah tampilan app.
+
+## Foto asli
+Taruh di `assets/photos/P01.jpg`, lalu tulis `'P01'` di `FOTO_ADA` (`js/data.js`).

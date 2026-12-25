@@ -2,14 +2,6 @@
 
 Pembaruan terbaru ditulis paling atas. File ini diperbarui di setiap kiriman.
 
-## Pembaruan 8 (26 Des 2026)
-
-**Perubahan**
-- Layout HP-Kino untuk Catatan, Kalender, Jam, Cuaca, Pengaturan, Telepon, Mail, Safari, Kesehatan, Lacak, Musik (`js/kino.js`, `css/kino.css`).
-
-**Perlu dicek**
-- [ ] Buka tiap app, masuk ke detail, kembali, lalu tutup.
-
 ## Pembaruan 7 (26 Des 2026)
 
 **Perubahan**
