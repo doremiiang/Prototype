@@ -4,15 +4,19 @@
   const el = (cls, html) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; return d; };
   const stack = [];
   function push(html) {
-    const layer = screen.appendChild(el('layer', html));
+    // layer ada di dalam jendela app supaya ikut membesar dan mengecil
+    const layer = document.getElementById('appWindow').appendChild(el('layer', html));
     layer.style.zIndex = 9;
+    if (!stack.length) layer.style.animation = 'none';
     stack.push(layer);
     return layer;
   }
   const pop = () => stack.pop()?.remove();
   const clear = () => { while (stack.length) pop(); };
   // home bar closes the app: drop its layers too
-  new MutationObserver(() => { if (!screen.classList.contains('app-open')) clear(); })
+  // tunggu animasi tutup selesai, baru isinya dihapus
+  const closed = () => { if (!screen.classList.contains('app-open')) clear(); };
+  new MutationObserver(() => { if (!screen.classList.contains('app-open')) setTimeout(closed, 220); })
     .observe(screen, { attributes: true, attributeFilter: ['class'] });
   // swipe from the left edge = back
   let x = null;
