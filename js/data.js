@@ -53,12 +53,70 @@ chat('yani', 'Bu Yani Katering', S(0,'09:00',`Pak, menunya jadi nasi kuning atau
 // ---- Foto. Punya file aslinya? Taruh di assets/photos/P01.jpg lalu tulis 'P01' di FOTO_ADA.
 const FOTO_ADA = [];
 const RAW = `-2484|Foto pertama berdua, miring;-2118|Tangan bercincin di atas berkas;-1824|Tangan kecil. Halo;-1459|Krim kue di hidung;-292|Nanda pura-pura baca bon;-132|Gudeg, Saka ketiduran;-40|Kopi dingin, gantungan kuning;-6|Resep sup, roket;0|Saka jadi Saturnus;0|Bekal nasi beruang. Laporan;2|Tiup lilin;10|Meja makan, empat kursi;-2400|Nanda tertawa, buram;-2118|Habis akad, dasi miring;-1900|Bayangan di trotoar;-700|Nanda ketiduran pegang stylus;-200|Selfie di lift;-60|Nanda pakai kaus Ranu;-14|Pap manyun;-1700|Saka tidur di dada Ayah;-1500|Merangkak ke kamera;-1200|Pakai sepatu Ayah;-800|Coretan di tembok;-400|Seragam pertama;-90|Selfie dahi;-30|Menyusun planet;-9|Lutut merah, es krim;-1|Hafalan pakai cincin;2|Sepeda baru;-2000|Meja dua keluarga;-1400|Digendong Akong;-900|Imlek;-500|Lebaran;-100|Cabai Bapak;8|Rawon, satu kursi buram;-132|Papan stasiun;-132|Jendela kereta;-132|Saka di kaca;-131|Becak;-131|Malioboro;-131|Menawar kaus;-130|Candi, payung kuning;-130|Es krim meleleh;-129|Koper pulang;-45|Harga kartu Pokémon;-25|Jadwal TK;-10|Cara betulkan tali tas;-3|Rundown Luar Angkasa;13|Jadwal planetarium;-19|Remote AC;-15|Struk, galon lupa;-12|Makan siang kantor;-8|Macet;-4|Nasi padang;-2|Foto jempol;1|Balon;6|Saka tidur melintang;11|Lampu lorong, terang sekali`;
-const PHOTOS = RAW.split(';').map((r, i) => {
-  const [day, ket] = r.split('|'), id = 'P' + String(i + 1).padStart(2, '0');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#c9cede"/><text x="200" y="190" font-size="40" text-anchor="middle" fill="#2a2f4a">${id}</text><text x="200" y="240" font-size="22" text-anchor="middle" fill="#2a2f4a">${ket}</text></svg>`;
-  return { day: +day, ket, at: D(+day, '12:00'), src: FOTO_ADA.includes(id) ? `assets/photos/${id}.jpg` : 'data:image/svg+xml,' + encodeURIComponent(svg) };
-}).filter(p => DAY < 21 || p.day < -40 || (DAY < 27 && p.day % 2 === 0))
+// gambar sementara; dipakai Foto, Instagram, dan Kamera
+const fotoSrc = (id, ket) => FOTO_ADA.includes(id) ? `assets/photos/${id}.jpg` : 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#c9cede"/><text x="200" y="190" font-size="40" text-anchor="middle" fill="#2a2f4a">${id}</text><text x="200" y="240" font-size="22" text-anchor="middle" fill="#2a2f4a">${ket}</text></svg>`);
+// album -> daftar ID foto. Video: V01-V03.
+const ids = s => s.split(' ').map(x => x.includes('-') ? x.split('-') : [x]).flatMap(([a, b]) => b ? Array.from({ length: b - a + 1 }, (_, i) => +a + i) : [+a]).map(n => 'P' + String(n).padStart(2, '0'));
+const ALBUMS = {
+  Favorites: ids('1-3 13 14 20'),
+  'Ranu & Nanda': ids('1 5 7 13-19'),
+  Family: ids('2 11 30-35'),
+  Saka: ids('3 4 9 11 20-29'),
+  Holidays: ids('6 36-44'),
+  Screenshots: ids('8 45-49'),
+  Videos: ['V01', 'V02', 'V03'],
+};
+const VID = [['V01', 0, 'Saka menyebut urutan planet. Pluto dua kali'], ['V02', 2, 'Tiup lilin, gagal, diulang'], ['V03', -132, 'Sawah lewat, Saka menghitung sapi']];
+let PHOTOS = RAW.split(';').map((r, i) => { const [day, ket] = r.split('|'); return { id: 'P' + String(i + 1).padStart(2, '0'), day: +day, ket }; })
+  .concat(VID.map(([id, day, ket]) => ({ id, day, ket, video: true })))
+  .map(p => ({ ...p, at: D(p.day, '12:00'), src: fotoSrc(p.id, p.ket) }))
+  .filter(p => DAY < 21 || p.day < -40 || (DAY < 27 && p.day % 2 === 0))
   .filter(p => DAY < 27 || p.day < -1800);
+// Mulai Day +15 foto Saka berkurang (terbaru dulu), tanpa masuk Recently Deleted
+if (DAY >= 15) {
+  const gone = PHOTOS.filter(p => ALBUMS.Saka.includes(p.id) && p.day > -1800).sort((a, b) => b.day - a.day).slice(0, DAY >= 21 ? 8 : 4).map(p => p.id);
+  PHOTOS = PHOTOS.filter(p => !gone.includes(p.id));
+}
+
+// ---- Instagram: [hari, akun, ID foto, caption, suka, komentar]
+const IG_USERS = {
+  ranuadiwangsa: { name: 'Ranu Adiwangsa', highlights: ['Saka', 'Cintaku'] },
+  nandakarsa: { name: 'Nanda Karsa', highlights: ['👨‍👩‍👦‍👦', '❤️'] },
+};
+// Mulai reset (Day +27) postingan baru hilang, yang lama bertahan
+const lama = r => DAY < 27 || r[0] < -1000;
+const IG_POSTS = [
+  [-2118, 'ranuadiwangsa', 'P14', 'Sah', 214],
+  [-1824, 'ranuadiwangsa', 'P03', 'Halo, Saka', 301],
+  [-1459, 'ranuadiwangsa', 'P04', 'Satu', 188],
+  [-292, 'ranuadiwangsa', 'P05', 'Lima. Masih', 176, [['wisesa', 'Komisi gue mana']]],
+  [-132, 'ranuadiwangsa', 'P06', 'Jogja, koper jadi kasur', 142, [['nandakarsa', 'Kopernya aku yang geret ya Mas']]],
+  [-40, 'ranuadiwangsa', 'P07', 'Kopinya dingin lagi', 97, [['ko.shawn', 'Buang. Udah basi itu']]],
+  [-200, 'nandakarsa', 'P17', 'Mas foto aku, hasilnya begini', 233],
+  [-291, 'nandakarsa', 'P05', 'Anniv. Dia latihan muka nggak kaget', 265, [['wisesa', 'Komisi gue mana']]],
+  [-131, 'nandakarsa', 'P41', 'Jogja', 190],
+  [-60, 'nandakarsa', 'P57', 'Sketsa Saka tidur', 412, [['ranuadiwangsa', 'Mirip. Ngileran juga']]],
+  [-45, 'nandakarsa', 'P07', 'Kopi ke-2, masih penuh', 156],
+  [-10, 'nandakarsa', 'P08', 'Roket kardus', 178],
+  [-4, 'nandakarsa', 'P54', 'Deadline, tolong', 121],
+  [0, 'nandakarsa', 'P09', 'Astronot gagal, jadi planet', 356],
+  [2, 'nandakarsa', 'P11', 'Lima tahun jadi Papa', 389],
+].filter(lama);
+// story: [hari, akun, ID foto, teks] (tampil 1 hari)
+const IG_STORIES = [[2, 'nandakarsa', 'P11', 'Kue Saturnus, cincinnya miring. "Ayahnya yang bawa"']];
+
+// ---- X: [hari, jam, akun, teks, balasan]
+const X_USERS = { ranu: 'Ranu', nanda: 'Nanda', wisesa: 'Wisesa', wildan: 'Wildan' };
+const X_POSTS = [
+  [-292, '22:10', 'ranu', 'Lima tahun. Orang yang sama, untungnya'],
+  [-30, '17:45', 'ranu', 'Rapat jam 4 jadi jam 6'],
+  [-15, '18:50', 'ranu', 'Galon lupa lagi'],
+  [-8, '18:20', 'ranu', 'Macet. Saka nanya kenapa mobil nggak terbang'],
+  [-25, '07:05', 'nanda', 'Ada yang manasin mobil sampai aku selesai satu halaman'],
+  [-5, '14:30', 'nanda', 'Klien: bisa lebih ceria?\nAku: (tidak ceria)'],
+  [-2, '20:15', 'nanda', 'Anakku tanya Pluto sedih nggak. Aku nggak siap'],
+  [10, '18:30', 'nanda', 'Kalau ada yang tidur lama banget, boleh dibangunin kan', [['wisesa', 'romantis amat lu berdua'], ['wildan', 'kak itu mas ranu kan']]],
+].filter(lama);
 
 const CALLS = [];
 const VIDEOS = [
@@ -87,15 +145,12 @@ const APPS = {
     [10,'Ibu','0:29','Ibu: Mas, dengar Ibu?<br>Ranu: Dengar, Bu. Kenapa?<br>Ibu: Ibu cuma mau kamu dengar.'],
     [21,'Nandaku 🤍','0:44','Ranu: Kamu di mana<br>Nanda: Di sini.<br>Ranu: Aku nggak lihat<br>Nanda: Lihat aku dulu. Pelan-pelan aja.<br>(sambungan terputus)']),
   mail: pick([-99,'Tiket Yogyakarta','3 orang','Kereta dan hotel.'],[-99,'Reservasi meja pojok','Anniversary','Terkonfirmasi.'],[1,'Invoice Bu Yani','Katering','Lunas.'],[15,'E-tiket planetarium','3 orang','Status: digunakan 1']),
-  instagram: pick([-99,'ranuadiwangsa','Highlight: Saka, Cintaku','Sah. Halo, Saka. Lima, masih.'],[-99,'nandakarsa','Kopi','Mas foto aku, hasilnya begini'],[2,'nandakarsa','Story','Kue Saturnus, cincinnya miring. "Ayahnya yang bawa"']),
-  x: pick([-99,'@ranu','Lima tahun','Orang yang sama, untungnya'],[-99,'@nanda','Pagi','Ada yang manasin mobil sampai aku selesai satu halaman'],[10,'@nanda','Malam','Kalau ada yang tidur lama banget, boleh dibangunin kan']),
   safari: [['kenapa Saturnus punya cincin', 'Tab', 'Cincinnya dari es dan batu.'], ['sup untuk anak', 'Tab', 'Resep.'], ['harga kartu Pokémon', 'Tab', 'Pencarian.']],
   clock: [['Mas bangun', 'Alarm', 'Aktif'], ['Jemput Saka', 'Alarm', 'Aktif'], ['19:58', 'Tanpa nama', 'Aktif']],
   weather: [['Cikarang 28°', 'Berawan', 'H:30° L:24°']],
   settings: [['iPhone Ranu', 'Nama perangkat', 'Ranu'], ['Screen Time', 'iPad Saka', '1 jam per hari']],
   music: [['Liked Songs', 'Lngshot', 'Belum ada audio.']],
   health: [['Langkah', 'Hari ini', DAY < 21 ? '4.200 langkah. Tidur 6 j.' : '0 langkah. Tidur —']],
-  camera: [['Kamera', 'Galeri', 'Lihat di Foto.']],
   findmy: [['Nanda', 'Lokasi', DAY < 21 ? 'Rumah' : 'Lokasi tidak ditemukan'], ['iPad Saka', 'Lokasi', DAY < 21 ? 'Rumah' : 'Lokasi tidak ditemukan']],
 };
 
