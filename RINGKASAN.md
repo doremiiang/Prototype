@@ -31,25 +31,30 @@ Data cerita di js/data.js, nama Ranu, passcode 0670, kedua wallpaper, Cikarang, 
 1. Layer JS (YouTube, video, Contacts), bisa dipasang, suara, simulasi panggilan, notifikasi lokal. SUDAH di GitHub.
 2. Lock screen baru, gesture, konten contoh (APPS), PANDUAN.md. SUDAH di GitHub.
 3. js/screens.js, tab WhatsApp (Chats, Calls) dan foto profil, Photos per bulan dan Memories. SUDAH di GitHub.
-4. Perbaikan animasi keluar app (features.js, homescreen.css, index.html). BELUM di GitHub. Dites otomatis di browser tanpa error JavaScript; belum dites di HP.
-5. Ikon dari HP-Kino dan gesture baru (icons.js, gestures.js). BELUM di GitHub.
-6. Koleksi SVG dimasukkan (js/icon-library.js, assets/icons/svg/), ikon Home dan status bar. BELUM di GitHub.
+4. Perbaikan animasi keluar app (features.js, homescreen.css, index.html). SUDAH di GitHub. Dites otomatis di browser tanpa error JavaScript; belum dites di HP.
+5. Ikon dari HP-Kino dan gesture baru (icons.js, gestures.js). SUDAH di GitHub.
+6. Koleksi SVG dimasukkan (js/icon-library.js, assets/icons/svg/), ikon Home dan status bar. SUDAH di GitHub.
 
-7. Isi cerita Ranu × Nanda, jam cerita per bab, anomali dan reset (js/story.js). BELUM di GitHub. Belum dites di HP.
+7. Isi cerita Ranu × Nanda, jam cerita per bab, anomali dan reset (js/story.js). SUDAH di GitHub. Belum dites di HP.
 
-8. Layout HP-Kino untuk 11 app (js/kino.js, css/kino.css). BELUM di GitHub, belum dites di HP. Berikutnya: Instagram, X, Foto, Kamera, lalu YouTube dan WhatsApp.
+8. Layout HP-Kino untuk 11 app (js/kino.js, css/kino.css). SUDAH di GitHub, lolos tes otomatis di browser, belum dites di HP.
+
+9. Instagram, X, Kamera (js/social.js) dan album Foto. BELUM di GitHub. Lolos tes otomatis, belum dites di HP. Berikutnya: YouTube dan WhatsApp.
 
 ## Yang perlu dicek
-- [ ] Unggah update 6, cek ikon Home dan status bar di HP.
-- [ ] Unggah update 4 sesuai folder, lalu cek animasi keluar app di HP.
-- [ ] Buka kunci (ketuk, geser, passcode, Cancel), semua ikon, gesture home dan kembali.
-- [ ] Balasan chat, badge, notifikasi, tab WhatsApp dan Photos, buka foto.
-- [ ] Pasang ke home screen; tes panggilan dengan ?call=Ibu.
+- [ ] Unggah update 9 sesuai folder, lalu tes di HP (daftar di CHANGELOG.md).
+- [ ] Tes HP update 7 dan 8: Sleep sampai reset, buka semua app.
 
 ## Rencana (ikuti urutan ini)
-1. Unggah dan tes update 4; selesaikan tes HP untuk update 3.
-2. Tahap 3: header seragam, ikon lebih detail, tampilan khusus app lain (sederhana dulu: Settings, Clock, Calendar, Weather, Notes; lalu Mail, Phone, Safari, Music, Health, Camera, Find My; terakhir Instagram dan X).
-3. Supabase: ajari dan pasang push saat aplikasi tertutup (paket gratis ada, proyek dijeda setelah seminggu tidak aktif; cek harga terbaru).
+1. Tes update 7, 8, 9 di HP.
+2. Layout YouTube dan WhatsApp ala HP-Kino.
+3. Lengkapi isi dari draf (chat, notes, mail, calls, voice memo), syarat special memo, foto asli.
+4. Supabase untuk push saat aplikasi tertutup (cek harga terbaru).
+
+## Perlu diputuskan pemilik
+- Foto Saka mulai berkurang di Day +15 (dipakai sekarang) atau +18 (ada di "Urutan hilang" draf; +18 bukan bab).
+- Cuaca: draf menulis Jakarta, aturan proyek menulis Cikarang (dipakai sekarang).
+- UI: aturan menulis bahasa Inggris, sebagian label masih Indonesia.
 
 ## Keterbatasan saat ini
 - Panggilan hanya simulasi tanpa suara lawan bicara.

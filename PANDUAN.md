@@ -5,7 +5,9 @@ Hampir semua konten ada di `js/data.js`.
 | Yang diubah | Bagian |
 |---|---|
 | Chat WhatsApp | `CHATS` |
-| Foto | `PHOTOS` (file foto taruh di `assets/photos/`) |
+| Foto | `RAW` dan `ALBUMS` (file foto taruh di `assets/photos/`) |
+| Instagram | `IG_POSTS`, `IG_STORIES` |
+| X | `X_POSTS` |
 | Panggilan masuk | `CALLS` |
 | Video YouTube | `VIDEOS` |
 | Aplikasi lain | `APPS` |

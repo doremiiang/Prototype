@@ -2,6 +2,21 @@
 
 Pembaruan terbaru ditulis paling atas. File ini diperbarui di setiap kiriman.
 
+## Pembaruan 9 (26 Des 2026)
+
+**Perubahan**
+- Instagram (feed, story, profil, komentar) dan X (feed, balasan) dengan isi dari draf isi HP (`js/social.js`, `css/social.css`, `js/data.js`).
+- Kamera: menampilkan foto acak dari album, bisa jepret.
+- Foto: tab Albums. Mulai Day +15 foto Saka berkurang tanpa masuk Recently Deleted.
+- Widget kalender menampilkan acara hari ini.
+- Tanggal posting yang tidak ada di draf diisi sementara.
+
+**Perlu dicek**
+- [ ] Instagram: buka story di Day +2, profil, satu postingan, suka.
+- [ ] X: buka cuitan "tidur lama" di Day +10.
+- [ ] Foto: album Saka di Day +10, +15, +21.
+- [ ] Kamera: jepret, balik, buka thumbnail.
+
 ## Pembaruan 8 (26 Des 2026)
 
 **Perubahan**
