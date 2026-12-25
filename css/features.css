@@ -10,3 +10,8 @@
 .call button { width:80px; height:80px; border:0; border-radius:50%; color:#fff; }
 .call .yes { background:#30c85e; } .call .no { background:#ff3b30; }
 .phone-screen:has(.call) .status-bar { color:#fff; }
+.lock-clock p { font-size:21px; } .lock-clock h1 { font-size:104px; font-weight:700; }
+.notifications { top:auto; bottom:155px; }
+.lock-shortcuts svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; }
+.lock-shortcuts button.on { background:#fff; color:#000; }
+#cancelPasscode { align-self:flex-end; margin-right:52px; border:0; background:none; color:#fff; font-size:15px; }
