@@ -22,3 +22,8 @@ const PHOTOS = [
   { src: 'assets/wallpapers/lockscreen.jpg', at: '2026-12-20T17:40', ket: 'Contoh foto 1' },
   { src: 'assets/wallpapers/homescreen.jpg', at: '2026-12-24T19:05', ket: 'Contoh foto 2' },
 ];
+
+// Incoming calls on the story clock (EXAMPLE)
+const CALLS = [{ name: 'Ibu', at: '2026-12-25T19:00' }];
+// YouTube (EXAMPLE). id = the part after watch?v=
+const VIDEOS = [{ title: 'Example video 1', channel: 'Channel A', id: '' }, { title: 'Example video 2', channel: 'Channel B', id: '' }];

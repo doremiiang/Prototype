@@ -1,0 +1,88 @@
+// Stacked layers, YouTube, Phone, calls, sound, notifications
+(() => {
+  const screen = document.querySelector('.phone-screen');
+  const el = (cls, html) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; return d; };
+  const stack = [];
+  function push(html) {
+    const layer = screen.appendChild(el('layer', html));
+    layer.style.zIndex = 9;
+    stack.push(layer);
+    return layer;
+  }
+  const pop = () => stack.pop()?.remove();
+  const clear = () => { while (stack.length) pop(); };
+  // home bar closes the app: drop its layers too
+  new MutationObserver(() => { if (!screen.classList.contains('app-open')) clear(); })
+    .observe(screen, { attributes: true, attributeFilter: ['class'] });
+  // swipe from the left edge = back
+  let x = null;
+  screen.addEventListener('pointerdown', e => { const r = screen.getBoundingClientRect(); x = e.clientX - r.left < 30 ? e.clientX : null; });
+  screen.addEventListener('pointerup', e => { if (x !== null && e.clientX - x > 60 && stack.length > 1) pop(); x = null; });
+
+  // sound (made in code, no audio files)
+  let ctx, ringing;
+  addEventListener('pointerdown', () => { ctx ||= new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); });
+  function beep(freq, at = 0, len = .15) {
+    if (!ctx) return;
+    const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + at;
+    o.frequency.value = freq; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + len);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + len);
+  }
+  const ding = () => { beep(880); beep(1320, .12); };
+  const ring = () => { [0, .2, .4].forEach(t => beep(740, t, .18)); navigator.vibrate?.(400); };
+
+  // notifications (shown while the app is open or in the background)
+  async function notify(title, body) {
+    if (!document.hidden || window.Notification?.permission !== 'granted') return;
+    (await navigator.serviceWorker.ready).showNotification(title, { body, icon: 'assets/icons/app-192.png' });
+  }
+  document.querySelector('[data-app="whatsapp"]').addEventListener('click', () => {
+    if (window.Notification?.permission === 'default') Notification.requestPermission();
+  });
+  const toast = document.querySelector('.wa-toast');
+  let seen = '';
+  new MutationObserver(() => {
+    const text = toast.innerText;
+    if (!toast.classList.contains('on') || text === seen) return;
+    seen = text; ding();
+    notify(toast.querySelector('strong').textContent, toast.querySelector('p').textContent);
+  }).observe(toast, { attributes: true, childList: true });
+
+  // calls
+  function call(name, incoming) {
+    const c = screen.appendChild(el('call', `<h2></h2><p>${incoming ? 'Incoming call' : 'Calling…'}</p>
+      <div>${incoming ? '<button class="yes">Accept</button>' : ''}<button class="no">${incoming ? 'Decline' : 'End'}</button></div>`));
+    c.querySelector('h2').textContent = name;
+    let timer;
+    if (incoming) { ring(); ringing = setInterval(ring, 2000); notify(name, 'Incoming call'); }
+    c.addEventListener('click', e => {
+      if (e.target.className === 'yes') {
+        clearInterval(ringing); e.target.remove(); c.querySelector('.no').textContent = 'End';
+        let s = 0;
+        timer = setInterval(() => c.querySelector('p').textContent = new Date(++s * 1000).toISOString().slice(14, 19), 1000);
+      } else if (e.target.className === 'no') { clearInterval(ringing); clearInterval(timer); c.remove(); }
+    });
+  }
+  let last = +now();
+  setInterval(() => { CALLS.forEach(c => { const t = Date.parse(c.at); if (t > last && t <= +now()) call(c.name, true); }); last = +now(); }, 1000);
+  const test = new URLSearchParams(location.search).get('call');
+  if (test) setTimeout(() => call(test, true), 3000);
+
+  // apps
+  const rows = (list, label) => list.map((v, i) => `<button class="row" data-i="${i}">${label(v)}</button>`).join('');
+  document.addEventListener('app:open', () => {
+    clear();
+    const app = document.getElementById('appWindow').dataset.app;
+    if (app === 'youtube') push(`<h1>YouTube</h1>${rows(VIDEOS, v => `<b>${v.title}</b><small>${v.channel}</small>`)}`).onclick = e => {
+      const v = VIDEOS[e.target.closest('.row')?.dataset.i];
+      if (!v) return;
+      const p = push(`<button class="back">‹ Back</button>${v.id ? `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}" allowfullscreen></iframe>` : '<div class="novid">No video yet</div>'}<h3>${v.title}</h3><small>${v.channel}</small>`);
+      p.querySelector('.back').onclick = pop;
+    };
+    if (app === 'phone') push(`<h1>Contacts</h1>${rows(CHATS, c => `<b>${c.name}</b><small>Call</small>`)}`).onclick = e => {
+      const c = CHATS[e.target.closest('.row')?.dataset.i];
+      if (c) call(c.name, false);
+    };
+  });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+})();
