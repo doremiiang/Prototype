@@ -1,52 +1,34 @@
-
-document.addEventListener("DOMContentLoaded", () => {
-  const phone = document.getElementById("phone");
+(() => {
   const stage = document.getElementById("stage");
-
-  if (!phone || !stage) {
-    console.error("Phone stage not found.");
-    return;
-  }
-
-  /* =========================
-     RESPONSIVE PHONE SCALING
-  ========================= */
+  const group = document.getElementById("deviceGroup");
+  const phone = document.getElementById("phone");
+  const subtitle = document.getElementById("subtitle");
 
   function fitPhone() {
-    const margin = window.innerWidth < 500 ? 16 : 24;
-
-    const scale = Math.min(
+    if (!stage || !group || !phone || !subtitle) return;
+    const viewport = window.visualViewport;
+    const width = viewport ? viewport.width : window.innerWidth;
+    const height = viewport ? viewport.height : window.innerHeight;
+    const safeMargin = width < 500 ? 18 : 28;
+    const subtitleHeight = 18;
+    const gap = 12;
+    const totalDesignHeight = 876 + gap + subtitleHeight;
+    const scale = Math.max(0.1, Math.min(
       1.15,
-      (stage.clientHeight - margin) / 876,
-      (stage.clientWidth - margin) / 417
-    );
-
-    phone.style.transform =
-      `translate(-50%, -50%) scale(${scale})`;
+      (height - safeMargin * 2) / totalDesignHeight,
+      (width - safeMargin * 2) / 417
+    ));
+    group.style.setProperty("--device-scale", scale);
   }
 
   fitPhone();
-
-  window.addEventListener("resize", fitPhone);
-
+  window.addEventListener("resize", fitPhone, { passive: true });
+  window.addEventListener("orientationchange", () => setTimeout(fitPhone, 100), { passive: true });
   if (window.visualViewport) {
-    window.visualViewport.addEventListener("resize", fitPhone);
+    window.visualViewport.addEventListener("resize", fitPhone, { passive: true });
+    window.visualViewport.addEventListener("scroll", fitPhone, { passive: true });
   }
 
-  /* =========================
-     INITIAL PHONE STATE
-  ========================= */
-
-  const lockScreen = document.getElementById("lockScreen");
-  const passcodeScreen = document.getElementById("passcodeScreen");
-
-  if (lockScreen) {
-    lockScreen.style.display = "block";
-  }
-
-  if (passcodeScreen) {
-    passcodeScreen.classList.remove("active");
-  }
-
-  console.log("Ranu's virtual phone is ready.");
-});
+  const home = document.getElementById("homeScreen");
+  if (home) home.hidden = true;
+})();
