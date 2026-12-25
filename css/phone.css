@@ -3,7 +3,7 @@
   width: min(
     100%,
     var(--phone-width),
-    calc((100svh - 190px) * 393 / 852)
+    calc((100svh - 150px) * 393 / 852)
   );
 
   aspect-ratio: 393 / 852;
@@ -14,7 +14,6 @@
 .phone-frame {
   width: 100%;
   height: 100%;
-
   padding: 9px;
 
   background: linear-gradient(
@@ -30,7 +29,7 @@
 
   box-shadow:
     0 0 0 3px #111,
-    0 12px 40px rgba(0,0,0,.6);
+    0 12px 40px rgba(0, 0, 0, .6);
 
   position: relative;
 }
