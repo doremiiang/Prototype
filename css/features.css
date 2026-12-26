@@ -32,3 +32,50 @@
 .row:has(.yt-thumb) { display:flex; gap:12px; align-items:flex-start; text-align:left; }
 .yt-thumb { flex:none; width:44%; aspect-ratio:16/9; border-radius:9px; background:#222 center/cover; color:#fff; display:grid; place-items:center; }
 .yt-info { display:flex; flex-direction:column; gap:4px; min-width:0; }
+
+/* YouTube history-first interface */
+.layer:has(.yt-app) { padding:0; background:#fff; color:#0f0f0f; }
+.yt-app { height:100%; min-height:0; display:flex; flex-direction:column; background:#fff; color:#0f0f0f; font-family:Arial, sans-serif; }
+.yt-top { flex:none; height:104px; padding:54px 16px 10px; display:flex; align-items:center; justify-content:space-between; }
+.yt-logo { display:flex; align-items:center; gap:7px; font-size:21px; letter-spacing:-1px; }
+.yt-logo i { width:28px; height:20px; display:grid; place-items:center; border-radius:6px; background:#f00; color:#fff; font-size:11px; font-style:normal; }
+.yt-logo b { font-weight:700; }
+.yt-top-icons { display:flex; gap:20px; font-size:24px; }
+.yt-search-wrap { flex:none; margin:3px 15px 12px; height:40px; display:flex; align-items:center; gap:9px; padding:0 13px; border:1px solid #ddd; border-radius:22px; background:#f8f8f8; color:#777; }
+.yt-search-wrap span { font-size:22px; }
+.yt-search { width:100%; border:0; outline:0; background:transparent; color:#111; font-size:13px; }
+.yt-history-title { display:flex; align-items:center; justify-content:space-between; padding:9px 16px 2px; }
+.yt-history-title h2 { margin:0; font-size:19px; letter-spacing:-.4px; }
+.yt-manage { border:0; border-radius:18px; padding:7px 13px; background:#f2f2f2; color:#222; font-size:12px; }
+.yt-date-label { margin:14px 16px 6px; color:#777; font-size:11px; }
+.yt-history-list { flex:1; min-height:0; overflow:auto; padding-bottom:12px; }
+.yt-history-row { width:100%; display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border:0; background:#fff; color:#111; text-align:left; }
+.yt-history-row:active { background:#f2f2f2; }
+.yt-thumb { width:42%; flex:none; aspect-ratio:16/9; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; border-radius:8px; background:#252d3a; color:#fff; }
+.yt-thumb i { width:27px; height:19px; display:grid; place-items:center; border-radius:6px; background:#f00; font-size:10px; font-style:normal; }
+.yt-thumb small { font-size:9px; letter-spacing:1.3px; opacity:.85; }
+.yt-thumb-1 { background:#f4d6e4; color:#4b2b3d; }
+.yt-thumb-2 { background:#e8d9ad; color:#574321; }
+.yt-info { flex:1; min-width:0; display:flex; flex-direction:column; gap:5px; padding-top:1px; }
+.yt-info b { font-size:12px; line-height:1.35; font-weight:600; }
+.yt-info small { color:#777; font-size:10px; line-height:1.3; }
+.yt-more { padding:0 2px; color:#777; font-size:20px; }
+.yt-bottom { flex:none; min-height:66px; display:flex; justify-content:space-around; align-items:center; padding:7px 4px 23px; border-top:1px solid #eee; background:#fff; }
+.yt-bottom>span { display:flex; flex-direction:column; align-items:center; gap:3px; color:#444; font-size:18px; }
+.yt-bottom>span small { font-size:9px; }
+.yt-bottom>span.active { color:#111; }
+.yt-bottom .yt-create { width:34px; height:34px; display:grid; place-items:center; border-radius:50%; background:#f1f1f1; font-size:23px; }
+.yt-detail { height:100%; overflow:auto; padding:54px 0 35px; background:#fff; }
+.yt-detail .back { margin:0 14px 12px; border:0; background:none; color:#333; font-size:13px; }
+.yt-player-placeholder { width:100%; aspect-ratio:16/9; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; background:#151515; color:#fff; }
+.yt-player-placeholder span { width:48px; height:34px; display:grid; place-items:center; border-radius:9px; background:#f00; }
+.yt-player-placeholder small { color:#bbb; font-size:11px; }
+.yt-detail h2 { margin:14px 15px 5px; font-size:17px; }
+.yt-channel { margin:0 15px; color:#777; font-size:12px; }
+.yt-detail-actions { display:flex; justify-content:space-around; padding:18px 8px; border-bottom:1px solid #eee; }
+.yt-detail-actions span { display:flex; flex-direction:column; align-items:center; gap:4px; font-size:20px; }
+.yt-detail-actions small { font-size:10px; }
+.yt-description { margin:14px; padding:13px; border-radius:12px; background:#f2f2f2; font-size:12px; }
+.yt-description p { margin:7px 0 0; color:#555; line-height:1.4; }
+.yt-history-row[hidden] { display:none; }
+.yt-manage-label { padding:7px 13px; border-radius:18px; background:#f2f2f2; color:#222; font-size:12px; }
