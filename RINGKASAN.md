@@ -66,3 +66,7 @@ Data cerita di js/data.js, nama Ranu, passcode 0670, kedua wallpaper, Jakarta, U
 - Notifikasi Calendar di lock screen masih tertimpa notifikasi WhatsApp.
 - Cuaca dan agenda widget masih teks tetap.
 - Video YouTube belum punya ID (isi di js/data.js).
+
+## Update 12
+- "Lihat aku dulu" = anomali tersendiri (awalan ~ di js/data.js), tidak dihubungkan dengan panggilan +21. Transkrip panggilan belum diubah, menunggu keputusan.
+- Berikutnya: tes HP, lalu layout YouTube dan WhatsApp ala HP-Kino.

@@ -2,6 +2,18 @@
 
 Pembaruan terbaru ditulis paling atas. File ini diperbarui di setiap kiriman.
 
+## Pembaruan 12 (26 Des 2026)
+
+**Perubahan**
+- "Lihat aku dulu…" di chat Nanda (Day +21 dan +27) jadi fragmen anomali: berkedip sekitar 2,5 detik saat chat dibuka, tanpa jam, lalu hilang. Tidak masuk notifikasi, badge, atau pratinjau daftar chat.
+- Canon: fragmen ini bukan percakapan normal dan bukan pemicu telepon. Terkait momen Ranu hampir memejamkan mata menjelang kecelakaan. Jangan dijelaskan sebelum twist akhir.
+- Panggilan +21 dan urutan kejadian tidak diubah.
+
+**Perlu dicek**
+- [ ] Buka chat Nanda di Day +21 dan +27: fragmen muncul sebentar, lalu tidak muncul lagi.
+- [ ] Layar kunci dan daftar chat tidak menampilkan kalimat itu.
+- [ ] Putuskan: kalimat sama di transkrip panggilan +21 tetap atau diganti.
+
 ## Pembaruan 11 (26 Des 2026)
 
 **Perubahan**
