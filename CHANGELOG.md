@@ -1,3 +1,18 @@
+## Pembaruan 25 (27 Des 2026)
+
+**Perubahan**
+- Mail, Notes, Kalender, Instagram (8 akun), X, dan riwayat T06 diisi dari draf 12.
+- Kalender kini satu sumber: CALENDAR di js/data.js.
+- Dialek Keluarga Adiwangsa: "Kue kuwi bentuke piye", "Kowe durung,,".
+- Jumlah suka yang dikarang di Instagram dihapus (draf tidak memuatnya).
+
+**Perlu dicek di HP** (`?reset`)
+- [ ] Profil, komentar, dan story Instagram; balasan X.
+- [ ] Mail, Notes, Kalender; riwayat telepon di Day +27.
+
+**Belum**
+- Layar berdering +21 dan T06, Part 2, foto asli.
+
 ## Pembaruan 24 (27 Des 2026)
 
 **Perubahan**

@@ -130,3 +130,7 @@ Catatan: WhatsApp saat ini tiga tab (Panggilan, Komunitas, Chat).
 - Chat, telepon (tanpa T06), dan memo Part 1 sudah selaras. Belum dites di HP. Detail di CHANGELOG.md.
 - Menunggu keputusan: dua kalimat berdialek Tegal di Keluarga Adiwangsa.
 - Berikutnya: layar telepon +21, lalu Instagram/X, Mail, Notes, Kalender, Part 2.
+
+## Pembaruan 25 (27 Des 2026)
+- Aplikasi Part 1 diisi dari draf 12; dialek direvisi ke Yogyakarta. Belum dites di HP.
+- Berikutnya: layar telepon +21 dan T06, lalu Part 2.
