@@ -65,18 +65,34 @@ const CHATS = [
  S(1,'19:00',`>Dua-duanya, Bu. Sudah saya transfer`)) },
 ];
 
-// ---- Foto. Punya file aslinya? Taruh di assets/photos/P01.jpg lalu tulis 'P01' di FOTO_ADA.
-const FOTO_ADA = [];
-const RAW = `-2484|Foto pertama berdua, miring;-2118|Tangan bercincin di atas berkas;-1824|Tangan kecil. Halo;-1459|Krim kue di hidung;-292|Nanda pura-pura baca bon;-132|Gudeg, Saka ketiduran;-40|Kopi dingin, gantungan kuning;-6|Resep sup, roket;0|Saka jadi Saturnus;0|Bekal nasi beruang. Laporan;2|Tiup lilin;10|Meja makan, empat kursi;-2400|Nanda tertawa, buram;-2118|Habis akad, dasi miring;-1900|Bayangan di trotoar;-700|Nanda ketiduran pegang stylus;-200|Selfie di lift;-60|Nanda pakai kaus Ranu;-14|Pap manyun;-1700|Saka tidur di dada Ayah;-1500|Merangkak ke kamera;-1200|Pakai sepatu Ayah;-800|Coretan di tembok;-400|Seragam pertama;-90|Selfie dahi;-30|Menyusun planet;-9|Lutut merah, es krim;-1|Hafalan pakai cincin;2|Sepeda baru;-2000|Meja dua keluarga;-1400|Digendong Akong;-900|Imlek;-500|Lebaran;-100|Cabai Bapak;8|Rawon, satu kursi buram;-132|Papan stasiun;-132|Jendela kereta;-132|Saka di kaca;-131|Becak;-131|Malioboro;-131|Menawar kaus;-130|Candi, payung kuning;-130|Es krim meleleh;-129|Koper pulang;-45|Harga kartu Pokémon;-25|Jadwal TK;-10|Cara betulkan tali tas;-3|Rundown Luar Angkasa;13|Jadwal planetarium;-19|Remote AC;-15|Struk, galon lupa;-12|Makan siang kantor;-8|Macet;-4|Nasi padang;-2|Foto jempol;1|Balon;6|Saka tidur melintang;11|Lampu lorong, terang sekali`;
+// ---- Foto. Punya file aslinya? Taruh di assets/img/ lalu daftarkan ID dan nama filenya di FOTO.
+const FOTO = {
+  P09: 'saka pake kostum saturnus',
+  P24: 'foto futsal',
+  P32: 'foto baju hanbok',
+  P59: 'adik kesyill',
+  P60: 'ini lagi mau pesen mam',
+  P61: 'lagi megang bola basket',
+  P62: 'lagi megang bola juga',
+  P63: 'random difotoin',
+  P64: 'rebahan di lantai',
+  P65: 'papa gendong saka (1)',
+  P66: 'wle',
+  P67: 'duduk melongo',
+  P68: 'dede gaya',
+  P69: 'gaya tengil',
+  P70: 'foto ayah megang paha papa',
+};
+const RAW = `-2484|Foto pertama berdua, miring;-2118|Tangan bercincin di atas berkas;-1824|Tangan kecil. Halo;-1459|Krim kue di hidung;-292|Nanda pura-pura baca bon;-132|Gudeg, Saka ketiduran;-40|Kopi dingin, gantungan kuning;-6|Resep sup, roket;0|Saka jadi Saturnus;0|Bekal nasi beruang. Laporan;2|Tiup lilin;10|Meja makan, empat kursi;-2400|Nanda tertawa, buram;-2118|Habis akad, dasi miring;-1900|Bayangan di trotoar;-700|Nanda ketiduran pegang stylus;-200|Selfie di lift;-60|Nanda pakai kaus Ranu;-14|Pap manyun;-1700|Saka tidur di dada Ayah;-1500|Merangkak ke kamera;-1200|Pakai sepatu Ayah;-800|Coretan di tembok;-400|Seragam pertama;-90|Selfie dahi;-30|Menyusun planet;-9|Lutut merah, es krim;-1|Hafalan pakai cincin;2|Sepeda baru;-2000|Meja dua keluarga;-1400|Digendong Akong;-900|Imlek;-500|Lebaran;-100|Cabai Bapak;8|Rawon, satu kursi buram;-132|Papan stasiun;-132|Jendela kereta;-132|Saka di kaca;-131|Becak;-131|Malioboro;-131|Menawar kaus;-130|Candi, payung kuning;-130|Es krim meleleh;-129|Koper pulang;-45|Harga kartu Pokémon;-25|Jadwal TK;-10|Cara betulkan tali tas;-3|Rundown Luar Angkasa;13|Jadwal planetarium;-19|Remote AC;-15|Struk, galon lupa;-12|Makan siang kantor;-8|Macet;-4|Nasi padang;-2|Foto jempol;1|Balon;6|Saka tidur melintang;11|Lampu lorong, terang sekali;-1450|Adik kesyill;-1250|Lagi mau pesen mam;-1100|Lagi megang bola basket;-1000|Megang bola lagi;-950|Random difotoin;-850|Rebahan di lantai;-700|Papa gendong Saka;-600|Wle, lagi ngemil;-500|Duduk melongo;-200|Dede gaya;-80|Gaya tengil;-60|Tangan Ayah di paha Papa`;
 // gambar sementara; dipakai Foto, Instagram, dan Kamera
-const fotoSrc = (id, ket) => FOTO_ADA.includes(id) ? `assets/photos/${id}.jpg` : 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#c9cede"/><text x="200" y="190" font-size="40" text-anchor="middle" fill="#2a2f4a">${id}</text><text x="200" y="240" font-size="22" text-anchor="middle" fill="#2a2f4a">${ket}</text></svg>`);
+const fotoSrc = (id, ket) => FOTO[id] ? encodeURI(`assets/img/${FOTO[id]}.jpg`) : 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#c9cede"/><text x="200" y="190" font-size="40" text-anchor="middle" fill="#2a2f4a">${id}</text><text x="200" y="240" font-size="22" text-anchor="middle" fill="#2a2f4a">${ket}</text></svg>`);
 // album -> daftar ID foto. Video: V01-V03.
 const ids = s => s.split(' ').map(x => x.includes('-') ? x.split('-') : [x]).flatMap(([a, b]) => b ? Array.from({ length: b - a + 1 }, (_, i) => +a + i) : [+a]).map(n => 'P' + String(n).padStart(2, '0'));
 const ALBUMS = {
   Favorit: ids('1-3 13 14 20'),
-  'Ranu & Nanda': ids('1 5 7 13-19'),
-  Family: ids('2 11 30-35'),
-  Saka: ids('3 4 9 11 20-29'),
+  'Ranu & Nanda': ids('1 5 7 13-19 70'),
+  Family: ids('2 11 30-35 65'),
+  Saka: ids('3 4 9 11 20-29 59 60 61 62 63 64 66 67 68 69'),
   Liburan: ids('6 36-44'),
   'Tangkapan Layar': ids('8 45-49'),
   Video: ['V01', 'V02', 'V03'],
@@ -142,9 +158,9 @@ const CALLS = [
 ];
 CALLS.push({ name: 'Bu Sinta TK', at: D(0, '13:30'), direction: 'in', duration: '' }, { name: 'Wisesa', at: D(21, '17:00'), missed: true });
 const VIDEOS = [
-  { title: 'Video tentang planet', channel: 'Riwayat tontonan', id: '', note: 'Riwayat video planet' },
-  { title: 'CoComelon', channel: 'Riwayat tontonan', id: '', note: 'Video anak' },
-  { title: 'Video Pokémon', channel: 'Riwayat tontonan', id: '', note: 'Video Pokémon' },
+  { title: 'Belajar planet', channel: 'Riwayat tontonan', id: 'PJIjtA2_EQ8', note: 'Riwayat video planet' },
+  { title: 'Ms Rachel', channel: 'Riwayat tontonan', id: '1ZQ9MyRgXcA', note: 'Video anak' },
+  { title: 'Video Pokémon', channel: 'Riwayat tontonan', id: 'r7sdAmAnXHM', note: 'Video Pokémon' },
 ];
 
 // ---- Aplikasi lain: [hari, judul, keterangan, isi]
@@ -173,7 +189,7 @@ const APPS = {
   clock: [['Mas bangun', 'Alarm', 'Aktif'], ['Jemput Saka', 'Alarm', 'Aktif'], ['INI BENERAN', 'Alarm', 'Aktif'], ['19:58', 'Tanpa nama', 'Aktif']],
   weather: [['Jakarta 28°', 'Berawan', 'H:30° L:24°']],
   settings: [['iPhone Ranu', 'Nama perangkat', 'Ranu'], ['Durasi Layar', 'iPad Saka', '1 jam per hari']],
-  music: [['Lagu yang Disukai', 'Lngshot', 'Belum ada audio.']],
+  music: [['Masterpiece', 'LNGSHOT', 'Lagu yang Disukai.'], ['Moya', 'LNGSHOT', 'Lagu yang Disukai.'], ['Moonwalkin\'', 'LNGSHOT', 'Lagu yang Disukai.'], ['Summer Eyes', 'OHYUL of LNGSHOT', 'Lagu yang Disukai.'], ['Trust Myself', 'RYUL of LNGSHOT', 'Lagu yang Disukai.']],
   health: [['Langkah', 'Hari ini', DAY < 21 ? '4.200 langkah. Tidur 6 j.' : '0 langkah. Tidur —']],
   findmy: [['Nanda', 'Lokasi', DAY < 21 ? 'Rumah' : 'Lokasi tidak ditemukan'], ['iPad Saka', 'Lokasi', DAY < 21 ? 'Rumah' : 'Lokasi tidak ditemukan']],
 };
