@@ -104,3 +104,20 @@ Data cerita di js/data.js, nama Ranu, passcode 0670, kedua wallpaper, Jakarta, U
 ## Update 22
 - Layout Instagram/X dirapikan, chat berdua tanpa avatar, jam pesan terkirim mengikuti jam HP. Belum dites di HP. Zip 21 harus diupload dulu.
 - Berikutnya: layar telepon Nanda Day +21.
+
+## Pembaruan 23 (26 Des 2026)
+
+**Perubahan**
+- css/style.css: safe-area dan mode standalone ala HP-Kino, gaya mode Layar Penuh, `touch-action: pan-y`.
+- js/main.js: ukuran frame mengikuti rumus HP-Kino (lebih besar di HP); sakelar Layar Penuh di Pengaturan.
+- css/features.css: status bar putih di Jam/Cuaca/Kamera; detail YouTube tanpa pinggiran abu-abu.
+- js/features.js: geser dari tepi kiri = kembali.
+- js/chat.js: posisi scroll tidak melompat; tanda "·" kosong di Panggilan dihapus.
+- index.html: tanpa `?v=`. sw.js: selalu cek ulang file ke server.
+
+**Perlu dicek di HP**
+- [ ] Frame, lalu Pengaturan > Layar Penuh (nyala dan mati).
+- [ ] Geser kiri di chat, detail YouTube, dan album Foto.
+- [ ] Scroll chat ke atas saat pesan baru masuk.
+
+Catatan: WhatsApp saat ini tiga tab (Panggilan, Komunitas, Chat).
