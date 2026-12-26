@@ -21,6 +21,17 @@
 
 Pembaruan terbaru ditulis paling atas. File ini diperbarui di setiap kiriman.
 
+## Pembaruan 18 (26 Des 2026)
+
+**Perubahan**
+- Grup: nama pengirim asli dengan warna dan avatar sendiri (bukan "Nama: pesan" di bawah nama grup).
+- Stiker, foto, video, dan voice note tampil sebagai media. Stiker memakai emoji dan voice note belum bisa diputar (sementara).
+- Avatar berwarna, latar ruang chat bermotif.
+
+**Perlu dicek**
+- [ ] Grup Keluarga Kecil, Adiwangsa, Karsa, TK, Tim.
+- [ ] Deskripsi di kotak foto/video adalah penanda sampai file asli dipasang.
+
 ## Pembaruan 17 (26 Des 2026)
 
 **Perubahan**

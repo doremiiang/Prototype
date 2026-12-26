@@ -79,3 +79,7 @@ Data cerita di js/data.js, nama Ranu, passcode 0670, kedua wallpaper, Jakarta, U
 ## Update 17
 - WhatsApp tinggal tab Panggilan, Komunitas, Chat (status dan akun tidak dipakai; jangan dikembalikan). Label "Chat". Garis baris antar app dirapikan. Sudah dipotret di Chromium desktop, belum di HP.
 - Berikutnya: rapikan layout per app, mulai WhatsApp, banding HP-Kino.
+
+## Update 18
+- Ruang chat WhatsApp dirapikan (pengirim grup, media, avatar). Pengguna merasa proyek "kurang greget".
+- Usulan berikutnya (belum disetujui): foto asli, lalu momen cerita (getar, mengetik lalu berhenti).
