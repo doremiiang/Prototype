@@ -75,3 +75,7 @@ Data cerita di js/data.js, nama Ranu, passcode 0670, kedua wallpaper, Jakarta, U
 ## Update 16
 - Isi HP diselaraskan dengan draf 1 (lampirkan juga file draf). Belum dites di HP. Detail dan hal yang perlu dicek ada di CHANGELOG.md, Pembaruan 16.
 - Berikutnya: tes HP dengan `?reset`, cek lock screen (notifikasi Calendar tertimpa), lalu foto asli.
+
+## Update 17
+- WhatsApp tinggal tab Panggilan, Komunitas, Chat (status dan akun tidak dipakai; jangan dikembalikan). Label "Chat". Garis baris antar app dirapikan. Sudah dipotret di Chromium desktop, belum di HP.
+- Berikutnya: rapikan layout per app, mulai WhatsApp, banding HP-Kino.

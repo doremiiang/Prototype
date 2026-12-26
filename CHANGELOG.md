@@ -21,6 +21,16 @@
 
 Pembaruan terbaru ditulis paling atas. File ini diperbarui di setiap kiriman.
 
+## Pembaruan 17 (26 Des 2026)
+
+**Perubahan**
+- WhatsApp: tab Pembaruan (status) dan Setelan (akun) dihapus; judul "Obrolan" jadi "Chat".
+- Garis pemisah dan jarak baris di Catatan, Rekaman, Jam, Telepon, Mail, Safari, Musik, dll. dirapikan (gaya WhatsApp sebelumnya bocor ke app lain).
+
+**Perlu dicek**
+- [ ] WhatsApp: tiga tab (Panggilan, Komunitas, Chat), daftar chat masih rapi.
+- [ ] Buka tiap app di HP, catat yang layoutnya belum pas.
+
 ## Pembaruan 16 (26 Des 2026)
 
 **Perubahan**
