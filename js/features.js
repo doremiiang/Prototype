@@ -21,7 +21,14 @@
   // swipe from the left edge = back
   let x = null;
   screen.addEventListener('pointerdown', e => { const r = screen.getBoundingClientRect(); x = e.clientX - r.left < 30 ? e.clientX : null; });
-  screen.addEventListener('pointerup', e => { if (x !== null && e.clientX - x > 60 && stack.length > 1) pop(); x = null; });
+  screen.addEventListener('pointerup', e => {
+    if (x !== null && e.clientX - x > 60) {
+      // tekan tombol kembali paling atas yang sedang tampil
+      [...screen.querySelectorAll('.layer .back, .kw.sub .nav .back, #chatRoot [data-back], #photoRoot [data-back], #photoRoot [data-close]')]
+        .filter(b => b.getClientRects().length).pop()?.click();
+    }
+    x = null;
+  });
 
   // sound (made in code, no audio files)
   let ctx, ringing;

@@ -90,7 +90,7 @@
   const head = (title, actions='') => `<div class="wa-head"><h1>${title}</h1><div class="wa-actions">${actions}</div></div>`;
   function calls() {
     const done = CALLS.filter(x => Date.parse(x.at) <= +now()).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
-    return head('Panggilan', `${ic('M4 4l16 16M20 4L4 20')}${ic('M12 5v14M5 12h14')}`) + `<div class="wa-list wa-call-list">${done.map(x => `<button class="wa-call-row" data-call="${esc(x.name)}"><span class="wa-call-avatar">${esc(x.name[0])}</span><span class="wa-call-detail"><b>${esc(x.name)}</b><small class="${x.missed?'missed':''}">${x.missed?'Panggilan tak terjawab':x.direction==='in'?'Panggilan masuk':'Panggilan keluar'} · ${esc(x.duration||'')}</small></span><time>${hm(x.at)}</time><span class="wa-call-icon">${ic('M6 3l3 5-2 2c1 3 4 6 7 7l2-2 5 3-2 3C10 22 2 14 3 5z')}</span></button>`).join('') || '<p class="wa-empty">Belum ada panggilan</p>'}</div>` + tabs();
+    return head('Panggilan', `${ic('M4 4l16 16M20 4L4 20')}${ic('M12 5v14M5 12h14')}`) + `<div class="wa-list wa-call-list">${done.map(x => `<button class="wa-call-row" data-call="${esc(x.name)}"><span class="wa-call-avatar">${esc(x.name[0])}</span><span class="wa-call-detail"><b>${esc(x.name)}</b><small class="${x.missed?'missed':''}">${x.missed?'Panggilan tak terjawab':x.direction==='in'?'Panggilan masuk':'Panggilan keluar'}${x.duration ? ' · ' + esc(x.duration) : ''}</small></span><time>${hm(x.at)}</time><span class="wa-call-icon">${ic('M6 3l3 5-2 2c1 3 4 6 7 7l2-2 5 3-2 3C10 22 2 14 3 5z')}</span></button>`).join('') || '<p class="wa-empty">Belum ada panggilan</p>'}</div>` + tabs();
   }
   function communities() {
     const groups = [['Keluarga Kecil','kecil','Ayah, Papa, dan Saka'],['Keluarga Adiwangsa','adiwangsa','Keluarga Ranu'],['Keluarga Karsa','karsa','Keluarga Nanda'],['TK B Matahari','tk','Grup kelas Saka'],['Tim Proyek','tim','Pekerjaan']];
@@ -140,11 +140,19 @@
     const html = c ? room(c) : tab === 'calls' ? calls() : tab === 'communities' ? communities() : list();
     if (html === last) return;
     const searching = document.activeElement && document.activeElement.className === 'wa-search';
+    // gambar ulang tidak boleh melempar posisi scroll pembaca
+    const view = current || tab;
+    const old = root.dataset.view === view && root.querySelector('.wa-msgs, .wa-list, .wa-community');
+    const top = old ? old.scrollTop : null;
+    const atBottom = old && old.scrollHeight - old.scrollTop - old.clientHeight < 60;
     root.innerHTML = last = html;
+    root.dataset.view = view;
     const search = root.querySelector('.wa-search');
     if (search) { search.value = query; filter(); if (searching) search.focus(); }
     const box = root.querySelector('.wa-msgs');
     if (box) box.scrollTop = box.scrollHeight;
+    const scroller = root.querySelector('.wa-msgs, .wa-list, .wa-community');
+    if (top !== null && scroller && !(box && atBottom)) scroller.scrollTop = top;
   }
 
   // notifikasi layar kunci, badge ikon, dan toast
