@@ -67,34 +67,24 @@
   const tick2 = read => `<svg class="ck ${read ? 'read' : ''}" viewBox="0 0 18 10" aria-label="${read ? 'Dibaca' : 'Terkirim'}"><path d="M1 5l3 3 6-7M7 7l1 1 7-7"/></svg>`;
   const filter = () => root.querySelectorAll('.wa-row').forEach(r => r.hidden = !r.querySelector('b').textContent.toLowerCase().includes(query.toLowerCase()));
   const TAB_ICON = {
-    updates: 'M12 3a9 9 0 100 18 9 9 0 000-18zm0 4v5l3 2',
     calls: 'M6 3l3 5-2 2c1 3 4 6 7 7l2-2 5 3-2 3C10 22 2 14 3 5z',
     communities: 'M3 5h18v12H8l-5 4zM8 9h8M8 13h5',
-    chats: 'M4 5h16v11H9l-5 4z',
-    settings: 'M12 8a4 4 0 100 8 4 4 0 000-8zm0-5v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1'
+    chats: 'M4 5h16v11H9l-5 4z'
   };
-  const tabs = () => `<nav class="wa-tabs">${[['updates','Pembaruan'],['calls','Panggilan'],['communities','Komunitas'],['chats','Chat'],['settings','Setelan']].map(([k,v]) => `<button data-tab="${k}" class="${tab===k?'on':''}">${ic(TAB_ICON[k])}<span>${v}</span></button>`).join('')}</nav>`;
+  const tabs = () => `<nav class="wa-tabs">${[['calls','Panggilan'],['communities','Komunitas'],['chats','Chat']].map(([k,v]) => `<button data-tab="${k}" class="${tab===k?'on':''}">${ic(TAB_ICON[k])}<span>${v}</span></button>`).join('')}</nav>`;
   const head = (title, actions='') => `<div class="wa-head"><h1>${title}</h1><div class="wa-actions">${actions}</div></div>`;
   function calls() {
     const done = CALLS.filter(x => Date.parse(x.at) <= +now()).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
     return head('Panggilan', `${ic('M4 4l16 16M20 4L4 20')}${ic('M12 5v14M5 12h14')}`) + `<div class="wa-list wa-call-list">${done.map(x => `<button class="wa-call-row" data-call="${esc(x.name)}"><span class="wa-call-avatar">${esc(x.name[0])}</span><span class="wa-call-detail"><b>${esc(x.name)}</b><small class="${x.missed?'missed':''}">${x.missed?'Panggilan tak terjawab':x.direction==='in'?'Panggilan masuk':'Panggilan keluar'} · ${esc(x.duration||'')}</small></span><time>${hm(x.at)}</time><span class="wa-call-icon">${ic('M6 3l3 5-2 2c1 3 4 6 7 7l2-2 5 3-2 3C10 22 2 14 3 5z')}</span></button>`).join('') || '<p class="wa-empty">Belum ada panggilan</p>'}</div>` + tabs();
   }
-  function updates() {
-    return head('Pembaruan', `${ic('M12 5v14M5 12h14')}${ic('M4 4h16v16H4z')}`) + `<div class="wa-updates"><h3>Status</h3><div class="wa-my-status"><span class="wa-status-ring">R</span><span><b>Status saya</b><small>Ketuk untuk menambahkan pembaruan</small></span><i>＋</i></div><h3>Terbaru</h3><div class="wa-empty-card">Belum ada pembaruan status.</div><h3>Saluran</h3><div class="wa-empty-card">Saluran yang diikuti akan muncul di sini.</div></div>` + tabs();
-  }
   function communities() {
     const groups = [['Keluarga Kecil','kecil','Ayah, Papa, dan Saka'],['Keluarga Adiwangsa','adiwangsa','Keluarga Ranu'],['Keluarga Karsa','karsa','Keluarga Nanda'],['TK B Matahari','tk','Grup kelas Saka'],['Tim Proyek','tim','Pekerjaan']];
     return head('Komunitas', `${ic('M12 5v14M5 12h14')}`) + `<div class="wa-community"><div class="wa-community-banner">${ic('M3 8h18v12H3zM8 8V5h8v3')}<span><b>Komunitas</b><small>Satukan grup yang saling terhubung</small></span></div><h3>Grup</h3>${groups.map(([name,id,sub])=>`<button class="wa-community-row" data-open-chat="${id}"><span class="wa-community-avatar">${esc(name[0])}</span><span><b>${esc(name)}</b><small>${esc(sub)}</small></span><span class="wa-chevron">›</span></button>`).join('')}</div>` + tabs();
   }
-  function settings() {
-    const items = [['Akun','Privasi, keamanan, ganti nomor'],['Privasi','Kontrol siapa yang dapat melihat'],['Avatar','Buat avatar'],['Daftar siaran','0 daftar'],['Perangkat tertaut',''],['Pesan berbintang',''],['Notifikasi','Nada pesan dan panggilan'],['Penyimpanan dan data',''],['Bantuan','Pusat bantuan, hubungi kami'],['Undang teman','']];
-    return head('Setelan') + `<div class="wa-settings"><div class="wa-profile"><span class="wa-profile-avatar">R</span><span><b>Ranu Adiwangsa</b><small>“Kan ada kalian.”</small></span><span class="wa-qr">▦</span></div>${items.map(([a,b])=>`<button class="wa-setting-row" data-setting="${a}"><span class="wa-setting-symbol">${a[0]}</span><span><b>${a}</b>${b?`<small>${b}</small>`:''}</span><span class="wa-chevron">›</span></button>`).join('')}<small class="wa-version">WhatsApp · versi simulasi</small></div>` + tabs();
-  }
-
   function list() {
     const rows = CHATS.map(c => ({ c, m: visible(c).pop(), n: unread(c) })).filter(r => r.m)
       .sort((a, b) => (b.c.pin || 0) - (a.c.pin || 0) || b.m.t - a.m.t);
-    return `<div class="wa-head"><h1>Obrolan</h1>${ic('M10 4a6 6 0 100 12 6 6 0 000-12zm4.500 10.500L20 20')}${ic('M4 20l1-4L16 5l3 3L8 19z')}</div><input class="wa-search" type="search" placeholder="Cari" aria-label="Cari chat"><div class="wa-list">` + rows.map(({ c, m, n }) =>
+    return `<div class="wa-head"><h1>Chat</h1>${ic('M10 4a6 6 0 100 12 6 6 0 000-12zm4.500 10.500L20 20')}${ic('M4 20l1-4L16 5l3 3L8 19z')}</div><input class="wa-search" type="search" placeholder="Cari" aria-label="Cari chat"><div class="wa-list">` + rows.map(({ c, m, n }) =>
       `<button class="wa-row" data-chat="${c.id}">${av(c)}
        <span class="rt"><span class="r1"><b>${esc(c.name)}</b><time>${hm(m.t)}</time></span>
        <span class="r2"><span>${pending(c) ? `<em>Draf:</em> ${esc(pending(c).text)}` : esc(m.text)}</span>${n ? `<i>${n}</i>` : ''}</span></span></button>`).join('') + `</div>` + tabs();
@@ -126,7 +116,7 @@
     if (typingBox && typingBox.isConnected) return; // jangan gambar ulang saat keyboard sedang jalan
     const c = CHATS.find(x => x.id === current);
     if (c && unread(c)) { save.seen[c.id] = +now(); store(); }
-    const html = c ? room(c) : tab === 'calls' ? calls() : tab === 'updates' ? updates() : tab === 'communities' ? communities() : tab === 'settings' ? settings() : list();
+    const html = c ? room(c) : tab === 'calls' ? calls() : tab === 'communities' ? communities() : list();
     if (html === last) return;
     const searching = document.activeElement && document.activeElement.className === 'wa-search';
     root.innerHTML = last = html;
@@ -179,12 +169,6 @@
     else if ('back' in b.dataset) current = null;
     else if (b.dataset.ask) { save.ans[b.dataset.ask] = { i: +b.dataset.i, at: +now() }; store(); }
     else if (b.dataset.call) { callFromHistory(b.dataset.call); return; }
-    else if (b.dataset.setting) {
-      const panel = document.createElement('div'); panel.className = 'wa-call-confirm';
-      panel.innerHTML = `<div><b>${esc(b.dataset.setting)}</b><small>Bagian ini merupakan tampilan simulasi WhatsApp.</small><button data-dismiss>Tutup</button></div>`;
-      panel.addEventListener('click', e => { if (e.target.closest('[data-dismiss]') || e.target === panel) panel.remove(); });
-      root.appendChild(panel); return;
-    }
     tick();
   });
   function reply(button) {
