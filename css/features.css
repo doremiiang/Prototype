@@ -25,6 +25,7 @@
 .sleep[hidden]{display:none}
 .reset{position:absolute;inset:0;z-index:99;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
 .reset .note{margin-top:60px;opacity:.6}
+.reset .again{margin-top:32px;padding:10px 22px;border:1px solid #fff6;border-radius:99px;background:none;color:#fff;font:inherit;cursor:pointer}
 
 /* YouTube */
 .yt-logo { display:flex; align-items:center; gap:7px; font-size:22px; letter-spacing:-1px; }

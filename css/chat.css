@@ -149,5 +149,6 @@ img.av { object-fit:cover; }
 .reset > h1 { animation-delay:1.5s; }
 .reset > p { animation-delay:3s; }
 .reset > .note { animation-delay:5.5s; }
+.reset > .again { animation-delay:7.5s; animation-fill-mode:both; }
 @keyframes muncul { from { opacity:0; } }
 @media (prefers-reduced-motion: reduce) { .reset, .reset > * { animation:none; } }
