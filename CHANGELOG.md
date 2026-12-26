@@ -2,6 +2,19 @@
 
 Pembaruan terbaru ditulis paling atas. File ini diperbarui di setiap kiriman.
 
+## Pembaruan 11 (26 Des 2026)
+
+**Perubahan**
+- Ikon Cuaca di Home diganti Memo Suara (label "Rekaman") (`js/memo.js`): 7 rekaman, pemutar simulasi, transkrip.
+- Widget Cuaca tetap ada dan tetap membuka Cuaca.
+- Voice memo dipindah dari Catatan ke Memo Suara.
+- Transkrip "Mas bangun" dan "Urutan planet" ditulis baru.
+
+**Perlu dicek**
+- [ ] Ketuk widget Cuaca, lalu ikon Memo Suara.
+- [ ] Putar, jeda, tutup app saat memutar.
+- [ ] Memo "Selamat lima tahun" muncul di Day +2, "Buat nanti" di Day +10.
+
 ## Pembaruan 10 (26 Des 2026)
 
 **Perubahan**

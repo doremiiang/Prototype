@@ -43,6 +43,8 @@ Data cerita di js/data.js, nama Ranu, passcode 0670, kedua wallpaper, Jakarta, U
 
 10. Keyboard buatan untuk balasan Ranu (js/keyboard.js), label Indonesia, Jakarta. BELUM di GitHub. Lolos tes otomatis Day 0 sampai reset.
 
+11. Ikon Cuaca diganti Memo Suara (js/memo.js); Cuaca dibuka lewat widget. BELUM di GitHub.
+
 ## Yang perlu dicek
 - [ ] Unggah update 10 sesuai folder (sudah mencakup update 9), lalu tes di HP (daftar di CHANGELOG.md).
 - [ ] Tes HP update 7 dan 8: Sleep sampai reset, buka semua app.
