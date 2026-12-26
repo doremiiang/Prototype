@@ -42,7 +42,14 @@
       return m;
     });
   }
-  const visible = c => timeline(c).filter(m => m.show <= +now());
+  const visible = c => timeline(c).filter(m => m.from !== 'ghost' && m.show <= +now());
+  // fragmen anomali: hanya terlihat 2,5 detik sejak pertama kali tampil di layar, lalu tidak pernah lagi
+  const flash = (c, m) => {
+    const key = c.id + ':' + m.t;
+    save.ghost = save.ghost || {};
+    if (!save.ghost[key]) { save.ghost[key] = +now(); store(); }
+    return +now() - save.ghost[key] < 2500;
+  };
   // pesan Ranu yang sedang menunggu diketik (hanya kalau pesan sebelumnya sudah masuk)
   const pending = c => {
     const all = timeline(c), i = all.findIndex(m => m.pending);
@@ -73,10 +80,10 @@
     const draft = pending(c);
     const q = [...shown].reverse().find(m => m.ask && !save.ans[m.ask.id]);
     let day = '';
-    const bubbles = shown.map(m => {
+    const bubbles = shown.filter(m => m.from !== 'ghost' || flash(c, m)).map(m => {
       const d = new Date(m.t).toLocaleDateString('id-ID', { day: 'numeric', month: 'long' });
       const sep = d !== day ? `<div class="wa-day">${day = d}</div>` : '';
-      return `${sep}<div class="bub ${m.from === 'me' ? 'me' : ''}">${esc(m.text)}<time>${hm(m.t)}</time></div>`;
+      return `${sep}<div class="bub ${m.from === 'me' ? 'me' : ''}">${esc(m.text)}${m.from === 'ghost' ? '' : `<time>${hm(m.t)}</time>`}</div>`;
     }).join('');
     return `<div class="wa-nav"><button data-back aria-label="Kembali">‹</button>${av(c)}<h2>${esc(c.name)}</h2></div>
       <div class="wa-msgs">${bubbles}${typing ? '<div class="bub typing"><i></i><i></i><i></i></div>' : ''}</div>

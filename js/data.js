@@ -1,8 +1,9 @@
 // ===== Cerita Ranu × Nanda =====
+// Baris berawalan ~ = fragmen anomali: berkedip sebentar di dalam chat lalu hilang.
 // S(hari, 'jam', `baris`): baris berawalan > = dikirim Ranu. Hari 0 = pertama kali dibuka.
 const S = (day, hm, text) => text.trim().split('\n').map((t, i) => {
   const at = new Date(Date.parse(D(day, hm)) + i * 20000);
-  return [t[0] === '>' ? 'me' : 'them', t.replace(/^>/, ''), at.toISOString()];
+  return [t[0] === '>' ? 'me' : t[0] === '~' ? 'ghost' : 'them', t.replace(/^[>~]/, ''), at.toISOString()];
 });
 const chat = (id, name, ...m) => ({ id, name, msgs: m.flat() });
 const CHATS = [
@@ -23,8 +24,8 @@ chat('nanda', 'Nandaku 🤍',
  S(10,'19:00',`Mas tadi tidurnya lama banget\n>Jam berapa emang\nNggak tau. Lama aja\nNanti pulang beli telur ya\n>Kemarin kan udah\nKemarin yang mana?`),
  S(15,'19:00',`Seru ya tadi. Saka diem pas lampunya mati\n>Aku fotoin kok nggak ada ya\nKamu nggak foto, Mas\n>Foto. Tiga kali\nYaudah, yang penting kamu lihat`),
  S(17,'21:00',`>Sayang, kamu ngerasa ada yang aneh nggak\nAneh gimana, Mas?\n>Foto yang di planetarium beneran nggak ada\nKamu capek kayaknya\nMau aku masakin sup?\n>Aku nanya foto\nIya, supnya pake jagung ya`),
- S(21,'19:50',`>Sayang kamu di mana\n>Saka udah dijemput?\nDi rumah, Mas\n>Aku di rumah\nLihat aku dulu. Pelan-pelan aja.`),
- S(27,'19:50',`>Kalau aku lupa sesuatu yang penting, kamu bakal kasih tau kan\nMas udah beli galon?\n>Nanda\nLihat aku dulu. Pelan-pelan aja.`)),
+ S(21,'19:50',`>Sayang kamu di mana\n>Saka udah dijemput?\nDi rumah, Mas\n>Aku di rumah\n~Lihat aku dulu. Pelan-pelan aja.`),
+ S(27,'19:50',`>Kalau aku lupa sesuatu yang penting, kamu bakal kasih tau kan\nMas udah beli galon?\n>Nanda\n~Lihat aku dulu. Pelan-pelan aja.`)),
 chat('kecil', 'Keluarga Kecil',
  S(-20,'20:00',`Nanda: Yang nyalain AC 16 siapa\n>Saturnus dingin katanya\nNanda: Saturnus apa ayahnya Saturnus\nSaka: aku tidur sama ayah papa yaaa 🥺🪐`),
  S(-7,'17:00',`Nanda: Malam ini mau makan apa\nSaka: naget dino 🦖\n>Ikut Saka\nNanda: Kalian berdua umurnya sama ya`),
