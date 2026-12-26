@@ -124,3 +124,9 @@ Sudah terpasang; detail di CHANGELOG.md. Menggantikan catatan lama soal CoComelo
 - [ ] Scroll chat ke atas saat pesan baru masuk.
 
 Catatan: WhatsApp saat ini tiga tab (Panggilan, Komunitas, Chat).
+
+## Pembaruan 24 (27 Des 2026)
+- Sumber utama: Story Foundation v6 dan isi HP draf 12. Nama: Oris, Seymour, Yuri. Orang tua Ranu: Yogyakarta.
+- Chat, telepon (tanpa T06), dan memo Part 1 sudah selaras. Belum dites di HP. Detail di CHANGELOG.md.
+- Menunggu keputusan: dua kalimat berdialek Tegal di Keluarga Adiwangsa.
+- Berikutnya: layar telepon +21, lalu Instagram/X, Mail, Notes, Kalender, Part 2.

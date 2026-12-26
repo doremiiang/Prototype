@@ -1,3 +1,18 @@
+## Pembaruan 24 (27 Des 2026)
+
+**Perubahan**
+- Nama ikut dokumen: Oris, Bang Seymour, Mama Yuri, Keluarga Kwon.
+- Chat W01–W12, telepon T01–T05 dan T07–T14, serta 12 memo suara disalin dari draf 12.
+- Dihapus: catatan di layar reset, balasan X Wildan, chat "ayah bangun".
+
+**Perlu dicek di HP** (buka dengan `?reset`)
+- [ ] Chat Oyisku dari Day 0 sampai +27, Mama Yuri, Meja Pojok, tombol Tidur.
+- [ ] Riwayat telepon dan Memo Suara.
+- [ ] Day +21: dering sederhana muncul pukul 20.00 cerita (sementara).
+
+**Belum**
+- Mail, Notes, Kalender, Instagram, X, layar telepon +21, T06, Part 2.
+
 ## Pembaruan 23 (26 Des 2026)
 
 **Perubahan**
