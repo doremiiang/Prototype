@@ -75,7 +75,7 @@
     });
   }
   let last = +now();
-  setInterval(() => { CALLS.forEach(c => { const t = Date.parse(c.at); if (t > last && t <= +now()) call(c.name, true); }); last = +now(); }, 1000);
+  setInterval(() => { CALLS.forEach(c => { const t = Date.parse(c.at); if (t > last && t <= +now() && !c.transcript) call(c.name, true); }); last = +now(); }, 1000);
   const test = new URLSearchParams(location.search).get('call');
   if (test) setTimeout(() => call(test, true), 3000);
 

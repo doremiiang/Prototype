@@ -4,7 +4,7 @@ const q = new URLSearchParams(location.search);
 let STORY = null;
 try {
   if (q.has('reset')) {
-    ['ranu:chat', 'ranu:story'].forEach(k => localStorage.removeItem(k));
+    ['ranu:chat', 'ranu:story', 'ranu:p2'].forEach(k => localStorage.removeItem(k));
     q.delete('reset'); history.replaceState(null, '', location.pathname + (q.size ? '?' + q : ''));
   }
   STORY = JSON.parse(localStorage.getItem('ranu:story'));

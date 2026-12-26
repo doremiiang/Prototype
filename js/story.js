@@ -4,8 +4,8 @@
   if (DAY === 28) {
     const d = new Date().toLocaleDateString('id-ID', { weekday: 'long', month: 'long', day: 'numeric' });
     const jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-    screen.insertAdjacentHTML('beforeend', `<div class="reset"><h1>Halo</h1><p>${d} · ${jam}</p><button class="again" type="button">Ulang dari awal</button></div>`);
-    screen.querySelector('.reset .again').onclick = () => location.replace(location.pathname + '?reset');
+    screen.insertAdjacentHTML('beforeend', `<div class="reset"><h1>Halo</h1><p>${d} · ${jam}</p><button class="again" type="button">Buka</button></div>`);
+    screen.querySelector('.reset .again').onclick = () => location.href = 'part2.html';
     return;
   }
   const btn = screen.appendChild(document.createElement('button'));
@@ -26,6 +26,6 @@
   setInterval(() => {
     const home = document.getElementById('lockScreen').classList.contains('unlocked') && !screen.classList.contains('app-open');
     if (!screen.classList.contains('app-open') && open) leave();
-    btn.hidden = !(home && STORY.read === STORY.ch && !chatPending('nanda'));
+    btn.hidden = !(home && STORY.read === STORY.ch && !chatPending('nanda') && !(DAY === 21 && !STORY.t3));
   }, 500);
 })();
