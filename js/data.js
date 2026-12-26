@@ -119,11 +119,17 @@ const X_POSTS = [
   [10, '18:30', 'nanda', 'Kalau ada yang tidur lama banget, boleh dibangunin kan', [['wisesa', 'romantis amat lu berdua'], ['wildan', 'kak itu mas ranu kan']]],
 ].filter(lama);
 
-const CALLS = [];
+const CALLS = [
+  { name: 'Nandaku 🤍', at: D(-9, '16:10'), direction: 'in', duration: '0:31', transcript: 'T04' },
+  { name: 'Nandaku 🤍', at: D(0, '07:40'), direction: 'in', duration: '0:38', transcript: 'T01' },
+  { name: 'Nandaku 🤍', at: D(1, '17:30'), direction: 'out', duration: '0:22', transcript: 'T05' },
+  { name: 'Ibu', at: D(10, '18:15'), direction: 'in', duration: '0:29', transcript: 'T02' },
+  { name: 'Nandaku 🤍', at: D(21, '19:50'), direction: 'out', duration: '0:44', transcript: 'T03' },
+];
 const VIDEOS = [
-  { title: 'Urutan planet untuk anak', channel: 'Riwayat', id: '' },
-  { title: 'CoComelon', channel: 'Riwayat', id: '' },
-  { title: 'Video Pokémon', channel: 'Riwayat', id: '' },
+  { title: 'Video tentang planet', channel: 'Riwayat tontonan', id: '', note: 'Riwayat video planet' },
+  { title: 'CoComelon', channel: 'Riwayat tontonan', id: '', note: 'Video anak' },
+  { title: 'Video Pokémon', channel: 'Riwayat tontonan', id: '', note: 'Video Pokémon' },
 ];
 
 // ---- Aplikasi lain: [hari, judul, keterangan, isi]

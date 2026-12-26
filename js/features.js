@@ -77,12 +77,19 @@
   document.addEventListener('app:open', () => {
     clear();
     const app = document.getElementById('appWindow').dataset.app;
-    if (app === 'youtube') push(`<h1 class="yt-logo"><i>▶</i>YouTube</h1><h3>Riwayat tontonan</h3>${rows(VIDEOS, v => `<span class="yt-thumb"${v.id ? ` style="background-image:url(https://i.ytimg.com/vi/${v.id}/mqdefault.jpg)"` : ''}>▶</span><span class="yt-info"><b>${v.title}</b><small>${v.channel}</small></span>`)}`).onclick = e => {
-      const v = VIDEOS[e.target.closest('.row')?.dataset.i];
-      if (!v) return;
-      const p = push(`<button class="back">‹ Kembali</button>${v.id ? `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}" allowfullscreen></iframe>` : '<div class="novid">Belum ada video</div>'}<h3>${v.title}</h3><small>${v.channel}</small>`);
-      p.querySelector('.back').onclick = pop;
-    };
+    if (app === 'youtube') {
+      const history = push(`<div class="yt-app"><div class="yt-top"><div class="yt-logo"><i>▶</i><b>YouTube</b></div><div class="yt-top-icons"><span>⌕</span><span>⋮</span></div></div><div class="yt-search-wrap"><span>⌕</span><input class="yt-search" placeholder="Telusuri riwayat tontonan" aria-label="Cari riwayat tontonan"></div><div class="yt-history-title"><h2>Riwayat tontonan</h2><span class="yt-manage-label">Kelola</span></div><p class="yt-date-label">Di perangkat ini</p><div class="yt-history-list">${VIDEOS.map((v,i)=>`<button class="yt-history-row" data-video="${i}"><span class="yt-thumb yt-thumb-${i}"><i>▶</i><small>${i===0?'PLANET':i===1?'KIDS':'POKÉMON'}</small></span><span class="yt-info"><b>${v.title}</b><small>${v.channel}</small><small>${v.note}</small></span><span class="yt-more">⋮</span></button>`).join('')}</div><div class="yt-bottom"><span class="active">⌂<small>Beranda</small></span><span>▶<small>Shorts</small></span><span class="yt-create">＋</span><span>▣<small>Subscription</small></span><span>◉<small>Anda</small></span></div></div>`);
+      const search = history.querySelector('.yt-search');
+      search.addEventListener('input', () => history.querySelectorAll('.yt-history-row').forEach(row => row.hidden = !row.innerText.toLowerCase().includes(search.value.toLowerCase())));
+      history.addEventListener('click', e => {
+        const row = e.target.closest('[data-video]');
+        if (!row) return;
+        const v = VIDEOS[Number(row.dataset.video)];
+        if (!v) return;
+        const detail = push(`<div class="yt-detail"><button class="back">‹ Kembali ke riwayat</button><div class="yt-player-placeholder"><span>▶</span><small>Pratinjau video tidak tersedia</small></div><h2>${v.title}</h2><p class="yt-channel">${v.channel}</p><div class="yt-detail-actions"><span>♡<small>Suka</small></span><span>↗<small>Bagikan</small></span><span>▤<small>Simpan</small></span></div><section class="yt-description"><b>Riwayat tontonan</b><p>Video ini tercatat di riwayat tontonan iPhone Ranu.</p></section></div>`);
+        detail.querySelector('.back').onclick = pop;
+      });
+    }
     if (app === 'phone') push(`<h1>Kontak</h1>${rows(CHATS, c => `<b>${c.name}</b><small>Telepon</small>`)}`).onclick = e => {
       const c = CHATS[e.target.closest('.row')?.dataset.i];
       if (c) call(c.name, false);

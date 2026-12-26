@@ -13,7 +13,8 @@
   root.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.chat) { open = b.dataset.chat; if (open === 'nanda') { STORY.read = STORY.ch; saveStory(); } }
+    const chatId = b.dataset.chat || b.dataset.openChat;
+    if (chatId) { open = chatId; if (open === 'nanda') { STORY.read = STORY.ch; saveStory(); } }
   }, true);
   const leave = () => {
     if (DAY >= 27 && open && !chatPending(open)) { STORY.x[open] = 1; saveStory(); trim(CHATS.find(c => c.id === open)); }
