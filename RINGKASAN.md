@@ -83,3 +83,7 @@ Data cerita di js/data.js, nama Ranu, passcode 0670, kedua wallpaper, Jakarta, U
 ## Update 18
 - Ruang chat WhatsApp dirapikan (pengirim grup, media, avatar). Pengguna merasa proyek "kurang greget".
 - Usulan berikutnya (belum disetujui): foto asli, lalu momen cerita (getar, mengetik lalu berhenti).
+
+## Update 19
+- Pengguna ingin tampilan, suasana, dan cerita semuanya dibuat lebih greget. Suasana tahap 1 selesai.
+- Berikutnya: foto asli (dari pengguna), adegan telepon +21, usulan cerita (belum disetujui; urutan peristiwa utama tidak diubah).

@@ -21,6 +21,17 @@
 
 Pembaruan terbaru ditulis paling atas. File ini diperbarui di setiap kiriman.
 
+## Pembaruan 19 (26 Des 2026)
+
+**Perubahan**
+- Bunyi dan getar saat notifikasi pesan muncul (`js/suasana.js`, file baru).
+- Day +27: chat Nandaku "mengetik…", berhenti, mengetik lagi, lalu diam.
+- Layar reset muncul pelan baris demi baris.
+
+**Perlu dicek**
+- [ ] Bunyi di HP (sentuh layar sekali dulu; iPhone tidak mendukung getar web).
+- [ ] Bab +27: buka chat Nandaku, tunggu 11 detik.
+
 ## Pembaruan 18 (26 Des 2026)
 
 **Perubahan**
