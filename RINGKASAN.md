@@ -134,3 +134,7 @@ Catatan: WhatsApp saat ini tiga tab (Panggilan, Komunitas, Chat).
 ## Pembaruan 25 (27 Des 2026)
 - Aplikasi Part 1 diisi dari draf 12; dialek direvisi ke Yogyakarta. Belum dites di HP.
 - Berikutnya: layar telepon +21 dan T06, lalu Part 2.
+
+## Pembaruan 26 (27 Des 2026)
+- Telepon +21/T06 dan Part 2 sudah dibuat, belum dites di HP.
+- Berikutnya: tes HP, samakan tampilan Part 2 dengan Part 1, foto asli.

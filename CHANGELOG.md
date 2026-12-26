@@ -1,3 +1,16 @@
+## Pembaruan 26 (27 Des 2026)
+
+**Perubahan**
+- Telepon layar penuh: T03 (Day +21) dan T06 (bab +27) di js/call.js.
+- Part 2 baru: part2.html, js/part2.js, js/data2.js, css/part2.css. Layar akhir Part 1 menuju ke sana.
+
+**Perlu dicek di HP** (`?reset`)
+- [ ] Dering, Tolak lalu berdering lagi, Terima.
+- [ ] Part 2 dari passcode sampai ending.
+
+**Belum**
+- Foto asli, wallpaper Part 2, audio. Tampilan Part 2 masih sederhana (belum setara HP-Kino).
+
 ## Pembaruan 25 (27 Des 2026)
 
 **Perubahan**
