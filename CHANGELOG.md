@@ -2,6 +2,19 @@
 
 Pembaruan terbaru ditulis paling atas. File ini diperbarui di setiap kiriman.
 
+## Pembaruan 13 (26 Des 2026)
+
+**Perubahan**
+- WhatsApp: daftar "Obrolan", avatar membulat, tab berikon, ruang chat dengan avatar/nama dan jam di samping balon (mengikuti HP-Kino).
+- YouTube: daftar riwayat dengan thumbnail.
+- Transkrip rekaman pindah ke `js/transkrip.js` (edit file itu saja).
+- `index.html`: nomor versi file dinaikkan.
+
+**Perlu dicek**
+- [ ] Chat Nanda dan Keluarga Kecil: balon, jam, keyboard, pilihan balasan, fragmen anomali.
+- [ ] YouTube: daftar, buka video, kembali.
+- [ ] Rekaman: baris transkrip tampil benar.
+
 ## Pembaruan 12 (26 Des 2026)
 
 **Perubahan**

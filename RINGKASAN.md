@@ -70,3 +70,7 @@ Data cerita di js/data.js, nama Ranu, passcode 0670, kedua wallpaper, Jakarta, U
 ## Update 12
 - "Lihat aku dulu" = anomali tersendiri (awalan ~ di js/data.js), tidak dihubungkan dengan panggilan +21. Transkrip panggilan belum diubah, menunggu keputusan.
 - Berikutnya: tes HP, lalu layout YouTube dan WhatsApp ala HP-Kino.
+
+## Update 13
+- Layout WhatsApp dan YouTube ala HP-Kino selesai, belum dites di HP. Transkrip rekaman diedit di js/transkrip.js.
+- Berikutnya: tes HP (termasuk update 12), lalu lengkapi isi dari draf.
