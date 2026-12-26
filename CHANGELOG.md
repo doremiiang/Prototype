@@ -300,3 +300,4 @@ Pembaruan terbaru ditulis paling atas. File ini diperbarui di setiap kiriman.
 - Music berisi 5 lagu LNGSHOT (daftar saja, tanpa audio).
 - YouTube memakai 3 video asli; CoComelon diganti Ms Rachel.
 - Teks laporan soto dan bekal Ranu di chat disamakan dengan draf 3.
+- Layar akhir "Halo" punya tombol "Ulang dari awal" (menghapus progres cerita dan chat).
