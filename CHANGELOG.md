@@ -1,3 +1,15 @@
+## Pembaruan 22 (26 Des 2026)
+
+**Perubahan**
+- Instagram: logo tulisan tangan, tombol + di Cerita Anda, tab dan grid profil. X: avatar, logo, garis tab.
+- Chat berdua: tanpa foto profil dan nama di balon.
+- Pesan yang baru terkirim memakai jam HP.
+
+**Perlu dicek**
+- [ ] Instagram (utama dan profil) dan X.
+- [ ] Chat berdua dan grup.
+- [ ] Ketik balasan, cocokkan jam balon dengan jam HP (pakai `?reset`).
+
 ## Pembaruan 21 (26 Des 2026)
 
 **Perubahan**

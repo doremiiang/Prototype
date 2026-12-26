@@ -100,3 +100,7 @@ Data cerita di js/data.js, nama Ranu, passcode 0670, kedua wallpaper, Jakarta, U
 ## Update 21
 - Layout HP-Kino untuk Foto, bar X, header Instagram. Belum dites di HP.
 - Berikutnya: layar telepon Nanda Day +21.
+
+## Update 22
+- Layout Instagram/X dirapikan, chat berdua tanpa avatar, jam pesan terkirim mengikuti jam HP. Belum dites di HP. Zip 21 harus diupload dulu.
+- Berikutnya: layar telepon Nanda Day +21.
