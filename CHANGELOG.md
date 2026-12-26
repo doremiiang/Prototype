@@ -1,3 +1,12 @@
+## Pembaruan 21 (26 Des 2026)
+
+**Perubahan**
+- Layout HP-Kino: Foto (judul Pustaka, jumlah foto, tab mengambang), bar bawah X, ikon hati dan kirim di header Instagram (ikon hiasan).
+
+**Perlu dicek**
+- [ ] Foto: tiga tab, album, buka foto.
+- [ ] X dan Instagram di HP.
+
 ## Pembaruan 15 (26 Des 2026)
 
 **Perubahan**

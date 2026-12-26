@@ -96,3 +96,7 @@ Data cerita di js/data.js, nama Ranu, passcode 0670, kedua wallpaper, Jakarta, U
 ## Update 20
 - Chat anomali jelas muncul lalu hilang (awalan ~ di js/data.js). X dan app lain belum. Belum dites di HP.
 - Berikutnya: layar telepon Nanda Day +21.
+
+## Update 21
+- Layout HP-Kino untuk Foto, bar X, header Instagram. Belum dites di HP.
+- Berikutnya: layar telepon Nanda Day +21.
