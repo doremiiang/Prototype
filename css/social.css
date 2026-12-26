@@ -82,3 +82,18 @@
 .xbar span { display:grid; place-items:center; }
 .xbar svg { width:25px; height:25px; fill:none; stroke:#0f1419; stroke-width:1.7; stroke-linejoin:round; }
 .xbar .on svg { stroke-width:2.6; }
+#appWindow .kw.insta .nav .logo { font:700 30px "Snell Roundhand","Segoe Script","Dancing Script",cursive; }
+.kw .post .phd { font-weight:600; }
+.kw .story { position:relative; }
+.kw .story .plus { position:absolute; right:4px; top:44px; width:22px; height:22px; border-radius:50%; background:#0095f6; color:#fff; border:2.5px solid #fff; display:grid; place-items:center; font-style:normal; font-size:15px; line-height:1; }
+.kw .igtabs { display:flex; border-bottom:.5px solid #dbdbdb; }
+.kw .igtabs span { flex:1; display:grid; place-items:center; padding:10px; color:#8e8e93; }
+.kw .igtabs span.on { color:#000; border-bottom:1.5px solid #000; }
+.kw .igtabs svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.6; }
+#appWindow .kw .iggrid button { aspect-ratio:4/5; }
+#appWindow .kw.xapp:not(.sub) .nav h2 { position:relative; display:grid; place-items:center; min-height:28px; }
+.kw .xme { position:absolute; left:0; top:0; }
+.kw svg.xlogo { width:24px; height:24px; fill:#000; }
+.kw .xtabs span { position:relative; }
+.kw .xtabs span.on { box-shadow:none; }
+.kw .xtabs span.on::after { content:""; position:absolute; left:35%; right:35%; bottom:0; height:4px; border-radius:2px; background:#1d9bf0; }
