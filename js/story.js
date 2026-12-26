@@ -3,7 +3,8 @@
   const screen = document.querySelector('.phone-screen'), root = document.getElementById('chatRoot');
   if (DAY === 28) {
     const d = new Date().toLocaleDateString('id-ID', { weekday: 'long', month: 'long', day: 'numeric' });
-    screen.insertAdjacentHTML('beforeend', `<div class="reset"><h1>Halo</h1><p>${d}</p><p class="note">Nanda. Kuning. Bilang makasih.</p></div>`);
+    const jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    screen.insertAdjacentHTML('beforeend', `<div class="reset"><h1>Halo</h1><p>${d} · ${jam}</p><p class="note">Nanda. Kuning. Bilang makasih.</p></div>`);
     return;
   }
   const btn = screen.appendChild(document.createElement('button'));

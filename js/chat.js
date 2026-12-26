@@ -93,7 +93,7 @@
 
   function list() {
     const rows = CHATS.map(c => ({ c, m: visible(c).pop(), n: unread(c) })).filter(r => r.m)
-      .sort((a, b) => b.m.t - a.m.t);
+      .sort((a, b) => (b.c.pin || 0) - (a.c.pin || 0) || b.m.t - a.m.t);
     return `<div class="wa-head"><h1>Obrolan</h1>${ic('M10 4a6 6 0 100 12 6 6 0 000-12zm4.500 10.500L20 20')}${ic('M4 20l1-4L16 5l3 3L8 19z')}</div><input class="wa-search" type="search" placeholder="Cari" aria-label="Cari chat"><div class="wa-list">` + rows.map(({ c, m, n }) =>
       `<button class="wa-row" data-chat="${c.id}">${av(c)}
        <span class="rt"><span class="r1"><b>${esc(c.name)}</b><time>${hm(m.t)}</time></span>
@@ -146,7 +146,7 @@
   let lockHtml = '', since = +now(), hide;
 
   function tick() {
-    const fresh = CHATS.flatMap(c => visible(c).filter(m => m.from !== 'me' && m.show > (save.seen[c.id] || 0)).map(m => ({ c, m })))
+    const fresh = CHATS.filter(c => !c.mute).flatMap(c => visible(c).filter(m => m.from !== 'me' && m.show > (save.seen[c.id] || 0)).map(m => ({ c, m })))
       .sort((a, b) => b.m.t - a.m.t);
     badge.textContent = fresh.length; badge.hidden = !fresh.length;
     const html = fresh.slice(0, 3).map(f => card(f.c, f.m)).join('');
