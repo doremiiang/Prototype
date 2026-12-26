@@ -87,3 +87,12 @@ Data cerita di js/data.js, nama Ranu, passcode 0670, kedua wallpaper, Jakarta, U
 ## Update 19
 - Pengguna ingin tampilan, suasana, dan cerita semuanya dibuat lebih greget. Suasana tahap 1 selesai.
 - Berikutnya: foto asli (dari pengguna), adegan telepon +21, usulan cerita (belum disetujui; urutan peristiwa utama tidak diubah).
+
+## Revisi draf (26 Des 2026)
+- T03 jadi Nanda → Ranu, sekitar 20.00; dialog termasuk "Lihat aku dulu" tetap. Lampirkan draf revisi.
+- Berikutnya: buat layar panggilan masuk Day +21 di kode.
+- Teks anomali di draf 2 sudah ditandai 🔴/🟡 (tanda hanya untuk penulis).
+
+## Update 20
+- Chat anomali jelas muncul lalu hilang (awalan ~ di js/data.js). X dan app lain belum. Belum dites di HP.
+- Berikutnya: layar telepon Nanda Day +21.

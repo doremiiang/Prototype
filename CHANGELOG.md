@@ -21,6 +21,23 @@
 
 Pembaruan terbaru ditulis paling atas. File ini diperbarui di setiap kiriman.
 
+## Pembaruan 20 (26 Des 2026)
+
+**Perubahan**
+- Chat masuk yang anomali jelas muncul 2,5 detik lalu hilang, tanpa jam, notifikasi, atau pratinjau.
+
+**Perlu dicek**
+- [ ] Chat Nandaku, Keluarga Kecil, Adiwangsa, Ibu, Wisesa, Bu Sinta (pakai `?reset`).
+
+## Tanda anomali di draf (26 Des 2026)
+
+- Teks anomali di draf 2 ditandai 🔴 (jelas) dan 🟡 (halus). Kode tidak berubah.
+
+## Revisi draf (26 Des 2026)
+
+- T03: Day +21 sekitar 20.00, Nanda menelepon Ranu (sebelumnya 19.50, Ranu menelepon). Dialog tetap.
+- Urutan Day +21 ditambahkan ke draf. Kode belum diubah.
+
 ## Pembaruan 19 (26 Des 2026)
 
 **Perubahan**
