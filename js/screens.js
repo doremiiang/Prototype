@@ -9,7 +9,7 @@ document.getElementById("homeBar").insertAdjacentHTML("beforebegin", [
 "<div class=\"notifications\">",
 "<article class=\"notification\">",
 "<div class=\"notification-header\"><span>PESAN</span><span>sekarang</span></div>",
-"<strong>Nanda</strong><p>Jangan lupa sarapan besok, ya.</p>",
+"<strong>Oyisku 🤍</strong><p>Mas, kostumnya jangan ketinggalan di mobil</p>",
 "</article>",
 "<article class=\"notification\">",
 "<div class=\"notification-header\"><span>KALENDER</span><span>1 jam lalu</span></div>",

@@ -93,7 +93,7 @@
     return head('Panggilan', `${ic('M4 4l16 16M20 4L4 20')}${ic('M12 5v14M5 12h14')}`) + `<div class="wa-list wa-call-list">${done.map(x => `<button class="wa-call-row" data-call="${esc(x.name)}"><span class="wa-call-avatar">${esc(x.name[0])}</span><span class="wa-call-detail"><b>${esc(x.name)}</b><small class="${x.missed?'missed':''}">${x.missed?'Panggilan tak terjawab':x.direction==='in'?'Panggilan masuk':'Panggilan keluar'}${x.duration ? ' · ' + esc(x.duration) : ''}</small></span><time>${hm(x.at)}</time><span class="wa-call-icon">${ic('M6 3l3 5-2 2c1 3 4 6 7 7l2-2 5 3-2 3C10 22 2 14 3 5z')}</span></button>`).join('') || '<p class="wa-empty">Belum ada panggilan</p>'}</div>` + tabs();
   }
   function communities() {
-    const groups = [['Keluarga Kecil','kecil','Ayah, Papa, dan Saka'],['Keluarga Adiwangsa','adiwangsa','Keluarga Ranu'],['Keluarga Karsa','karsa','Keluarga Nanda'],['TK B Matahari','tk','Grup kelas Saka'],['Tim Proyek','tim','Pekerjaan']];
+    const groups = [['Keluarga Kecil','kecil','Ayah, Papa, dan Saka'],['Keluarga Adiwangsa','adiwangsa','Keluarga Ranu'],['Keluarga Kwon','karsa','Keluarga Oris'],['TK B Matahari','tk','Grup kelas Saka'],['Tim Proyek','tim','Pekerjaan']];
     return head('Komunitas', `${ic('M12 5v14M5 12h14')}`) + `<div class="wa-community"><div class="wa-community-banner">${ic('M3 8h18v12H3zM8 8V5h8v3')}<span><b>Komunitas</b><small>Satukan grup yang saling terhubung</small></span></div><h3>Grup</h3>${groups.map(([name,id,sub])=>`<button class="wa-community-row" data-open-chat="${id}"><span class="wa-community-avatar">${esc(name[0])}</span><span><b>${esc(name)}</b><small>${esc(sub)}</small></span><span class="wa-chevron">›</span></button>`).join('')}</div>` + tabs();
   }
   function list() {
@@ -107,7 +107,7 @@
 
   function room(c) {
     const all = timeline(c), shown = all.filter(m => m.show <= +now());
-    // Day +27: Nandaku mengetik, berhenti, mengetik lagi, lalu diam
+    // Day +27: Oyisku mengetik, berhenti, mengetik lagi, lalu diam
     const lama = Date.now() - opened;
     const ragu = c.id === 'nanda' && DAY >= 27 && ((lama > 1500 && lama < 6000) || (lama > 9000 && lama < 11000));
     const typing = ragu || all.some(m => m.from !== 'me' && m.show < Infinity && m.show > +now() && m.show - now() < 8000);
