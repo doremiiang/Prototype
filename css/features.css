@@ -79,3 +79,10 @@
 .yt-description p { margin:7px 0 0; color:#555; line-height:1.4; }
 .yt-history-row[hidden] { display:none; }
 .yt-manage-label { padding:7px 13px; border-radius:18px; background:#f2f2f2; color:#222; font-size:12px; }
+
+/* status bar putih di aplikasi berlatar gelap */
+.phone-screen.app-open:has(.kw.dark-app, .kw.weather, .kw.cam, .kw.igstory) .status-bar { color:#fff; }
+.phone-screen.app-open:has(.kw.dark-app, .kw.weather, .kw.cam, .kw.igstory) .battery { border-color:#fff; }
+.phone-screen.app-open:has(.kw.dark-app, .kw.weather, .kw.cam, .kw.igstory) :is(.battery::after, .battery i) { background:#fff; }
+.phone-screen.app-open:has(.kw.dark-app, .kw.weather, .kw.cam) #homeBar { background:#fff; }
+.layer:has(.yt-detail) { padding:0; background:#fff; }
