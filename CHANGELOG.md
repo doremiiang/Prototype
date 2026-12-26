@@ -1,3 +1,22 @@
+## Pembaruan 15 (26 Des 2026)
+
+**Perubahan**
+- YouTube difokuskan pada Riwayat tontonan: daftar tiga video yang disebut di draf, pencarian riwayat, halaman detail, dan placeholder pemutar karena ID/video asli belum tersedia.
+- Navigasi grup dari tab Komunitas ikut memakai pelacakan buka/tutup chat pada sistem cerita.
+- WhatsApp kini memiliki lima tab: Pembaruan, Panggilan, Komunitas, Chat, dan Setelan. Daftar grup membuka ruang chat yang sesuai; riwayat panggilan memakai waktu dan durasi T01–T05 dari draf.
+- Tujuh transkrip Voice Memos dilengkapi sesuai dokumen `Ranu × Nanda isi HP (draf 1)`. Pemutar tetap simulasi tanpa file audio.
+- Cache versi file terkait dinaikkan di `index.html`.
+
+**Perlu dicek di HP**
+- [ ] Buka YouTube, cari tiga item riwayat, buka detail, lalu kembali.
+- [ ] Buka kelima tab WhatsApp; masuk ke grup melalui Komunitas dan kembali ke daftar Komunitas.
+- [ ] Buka Panggilan dan pastikan riwayat mengikuti Day cerita.
+- [ ] Buka Memo Suara, putar setiap rekaman, dan cocokkan transkrip serta durasi.
+- [ ] Coba tampilan pada ukuran layar ponsel; belum dapat diverifikasi di perangkat fisik.
+
+**Catatan**
+- ID video YouTube dan file audio asli belum ada di draf, jadi tidak dibuat-buat. Halaman video memakai pratinjau placeholder dan Voice Memos memakai pemutar waktu simulasi.
+
 # Catatan Pembaruan
 
 Pembaruan terbaru ditulis paling atas. File ini diperbarui di setiap kiriman.

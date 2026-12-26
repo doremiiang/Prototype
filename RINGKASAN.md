@@ -27,45 +27,38 @@ Lampirkan juga Prototype_vs_HP-Kino_audit_and_comparison.docx, dan Prototype-upd
 ## Pertahankan
 Data cerita di js/data.js, nama Ranu, passcode 0670, kedua wallpaper, Jakarta, UI dan cerita bahasa Indonesia, daftar app termasuk YouTube, ?now= dan ?reset, progres chat, HTML/CSS/JS terpisah tanpa build.
 
-## Pembaruan
-1. Layer JS (YouTube, video, Contacts), bisa dipasang, suara, simulasi panggilan, notifikasi lokal. SUDAH di GitHub.
-2. Lock screen baru, gesture, konten contoh (APPS), PANDUAN.md. SUDAH di GitHub.
-3. js/screens.js, tab WhatsApp (Chats, Calls) dan foto profil, Photos per bulan dan Memories. SUDAH di GitHub.
-4. Perbaikan animasi keluar app (features.js, homescreen.css, index.html). SUDAH di GitHub. Dites otomatis di browser tanpa error JavaScript; belum dites di HP.
-5. Ikon dari HP-Kino dan gesture baru (icons.js, gestures.js). SUDAH di GitHub.
-6. Koleksi SVG dimasukkan (js/icon-library.js, assets/icons/svg/), ikon Home dan status bar. SUDAH di GitHub.
-
-7. Isi cerita Ranu × Nanda, jam cerita per bab, anomali dan reset (js/story.js). SUDAH di GitHub. Belum dites di HP.
-
-8. Layout HP-Kino untuk 11 app (js/kino.js, css/kino.css). SUDAH di GitHub, lolos tes otomatis di browser, belum dites di HP.
-
-9. Instagram, X, Kamera (js/social.js) dan album Foto. BELUM di GitHub. Lolos tes otomatis, belum dites di HP. Berikutnya: YouTube dan WhatsApp.
-
-10. Keyboard buatan untuk balasan Ranu (js/keyboard.js), label Indonesia, Jakarta. BELUM di GitHub. Lolos tes otomatis Day 0 sampai reset.
-
-11. Ikon Cuaca diganti Memo Suara (js/memo.js); Cuaca dibuka lewat widget. BELUM di GitHub.
+## Kondisi fitur pada ZIP terakhir
+- Fondasi layar HP, lock screen, home, passcode, wallpaper, jam cerita, dan reset sudah tersedia.
+- WhatsApp sebelumnya sudah memiliki daftar chat, ruang chat, balasan, notifikasi, pencarian, dan tab Panggilan.
+- Memo Suara sudah memiliki daftar rekaman dan pemutar simulasi.
+- Instagram, X, Kamera, Photos, dan aplikasi pendukung sudah ada di repository yang diunggah.
+- Pembaruan lokal 26 Desember 2026: YouTube difokuskan pada Riwayat tontonan; WhatsApp memiliki lima tab utama; tujuh transkrip Voice Memos dilengkapi.
+- Perubahan lokal ini belum dianggap sudah diunggah ke GitHub.
 
 ## Yang perlu dicek
-- [ ] Unggah update 10 sesuai folder (sudah mencakup update 9), lalu tes di HP (daftar di CHANGELOG.md).
-- [ ] Tes HP update 7 dan 8: Sleep sampai reset, buka semua app.
+- [ ] Terapkan patch ZIP ke root repository dan commit ke GitHub.
+- [ ] Tes di HP: kelima tab WhatsApp, pencarian chat, buka grup dari Komunitas, dan riwayat Panggilan.
+- [ ] Tes YouTube: pencarian riwayat, buka detail, dan kembali.
+- [ ] Tes ketujuh transkrip Memo Suara serta durasi pemutar simulasi.
+- [ ] Tes alur Sleep sampai reset dan pastikan progres chat lama tidak rusak.
 
-## Rencana (ikuti urutan ini)
-1. Tes update 7, 8, 9 di HP.
-2. Layout YouTube dan WhatsApp ala HP-Kino.
-3. Lengkapi isi dari draf (chat, notes, mail, calls, voice memo), syarat special memo, foto asli.
-4. Supabase untuk push saat aplikasi tertutup (cek harga terbaru).
+## Rencana berikutnya
+1. Tes patch ini di HP dan perbaiki jika ada masalah layout/interaksi.
+2. Lengkapi konten aplikasi lain dari draf (chat, notes, mail, syarat special memo, foto asli).
+3. Bahas Supabase untuk push notification saat aplikasi tertutup (cek harga terbaru sebelum implementasi).
 
 ## Sudah diputuskan
 - Foto Saka mulai berkurang di Day +15.
 - Cuaca Jakarta, label Indonesia.
 
 ## Keterbatasan saat ini
+- YouTube hanya menampilkan riwayat yang disebut draf; ID video tidak tersedia sehingga halaman detail memakai placeholder.
+- Voice Memos belum memiliki file audio asli; durasi dan transkrip disimulasikan.
 - Panggilan hanya simulasi tanpa suara lawan bicara.
 - Notifikasi hanya saat aplikasi berjalan.
 - Senter hanya berubah tampilan; tombol kamera belum berfungsi.
 - Notifikasi Calendar di lock screen masih tertimpa notifikasi WhatsApp.
 - Cuaca dan agenda widget masih teks tetap.
-- Video YouTube belum punya ID (isi di js/data.js).
 
 ## Update 12
 - "Lihat aku dulu" = anomali tersendiri (awalan ~ di js/data.js), tidak dihubungkan dengan panggilan +21. Transkrip panggilan belum diubah, menunggu keputusan.

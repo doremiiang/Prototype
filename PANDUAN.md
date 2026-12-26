@@ -8,8 +8,9 @@ Hampir semua konten ada di `js/data.js`.
 | Foto | `RAW` dan `ALBUMS` (file foto taruh di `assets/photos/`) |
 | Instagram | `IG_POSTS`, `IG_STORIES` |
 | X | `X_POSTS` |
-| Panggilan masuk | `CALLS` |
-| Video YouTube | `VIDEOS` |
+| Riwayat panggilan WhatsApp | `CALLS` |
+| Riwayat tontonan YouTube | `VIDEOS` |
+| Transkrip Memo Suara | `js/transkrip.js` (`REKAMAN`) |
 | Aplikasi lain | `APPS` |
 
 Wallpaper: ganti file di `assets/wallpapers/` dengan nama yang sama.
@@ -25,8 +26,15 @@ Wallpaper: ganti file di `assets/wallpapers/` dengan nama yang sama.
       ['Ide', 'Hari ini', 'Tulis idemu di sini.'],
     ],
 
-## Video YouTube
-Dari `youtube.com/watch?v=ABC123`, isi `id: 'ABC123'`.
+## YouTube
+- Isi riwayat tontonan di `VIDEOS` dalam `js/data.js`.
+- Jika ID video asli tersedia dari `youtube.com/watch?v=ABC123`, isi `id: 'ABC123'`.
+- Jika ID kosong, halaman detail menampilkan placeholder, bukan video acak.
+
+## Memo Suara
+- Tujuh rekaman diatur dalam `js/transkrip.js` melalui `REKAMAN`.
+- Format: `[Day, 'judul', durasiDetik, \`transkrip\`]`.
+- Transkrip muncul saat rekaman dibuka/diputar. Pemutar saat ini simulasi; belum ada file audio asli.
 
 ## Tes
 - `?now=2026-12-25T18:59` memajukan jam cerita.
