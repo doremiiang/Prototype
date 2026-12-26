@@ -47,14 +47,14 @@
     const el = page('insta igprof', u, `<div class="ighd">${av(u, 'ig big')}<div><b>${list.length}</b>postingan</div></div>
       <div class="igname"><b>${info.name}</b></div>
       <div class="stories">${info.highlights.map(h => `<div class="story"><div class="ring seen"><div>${av(h.length > 2 ? h : '★', 'big')}</div></div><span>${h}</span></div>`).join('')}</div>
-      <div class="iggrid">${list.map(p => `<button data-p="${p.k}"><img src="${img(p.foto)}" alt="${esc(p.cap)}"></button>`).join('')}</div>`, { sub: true, footer: igBar(u === 'ranuadiwangsa' ? 'me' : '') });
+      <div class="igtabs">${[IG.grid, IG.reels].map((s, i) => `<span class="${i ? '' : 'on'}">${s}</span>`).join('')}</div><div class="iggrid">${list.map(p => `<button data-p="${p.k}"><img src="${img(p.foto)}" alt="${esc(p.cap)}"></button>`).join('')}</div>`, { sub: true, footer: igBar(u === 'ranuadiwangsa' ? 'me' : '') });
     wireIg(el);
     on(el, '[data-p]', b => { const v = page('insta', 'Postingan', card(list.find(p => p.k === +b.dataset.p)), { sub: true }); wireIg(v); });
   }
   function instagram() {
     const stories = IG_STORIES.map(([d, user, foto, text]) => ({ user, foto, text, at: D(d, '09:00') })).filter(s => shown(s.at) && now() - new Date(s.at) < 864e5);
     const el = page('insta', `<span class="logo">Instagram</span><span class="igact">${IG.heart}${IG.send}</span>`,
-      `<div class="stories"><button class="story" data-u="ranuadiwangsa"><div class="ring none"><div>${av('r', 'ig big')}</div></div><span>Cerita Anda</span></button>${stories.map((s, i) => `<button class="story" data-s="${i}"><div class="ring"><div>${av(s.user, 'ig big')}</div></div><span>${s.user}</span></button>`).join('')}</div>` +
+      `<div class="stories"><button class="story" data-u="ranuadiwangsa"><div class="ring none"><div>${av('r', 'ig big')}</div></div><span>Cerita Anda</span><i class="plus">+</i></button>${stories.map((s, i) => `<button class="story" data-s="${i}"><div class="ring"><div>${av(s.user, 'ig big')}</div></div><span>${s.user}</span></button>`).join('')}</div>` +
       igPosts().map(card).join(''), { footer: igBar('home') });
     wireIg(el);
     on(el, '[data-s]', b => {
@@ -85,7 +85,7 @@
   }
   function x() {
     const list = xPosts();
-    const el = page('xapp', '<span class="xlogo">𝕏</span>', `<div class="xtabs"><span>Untuk Anda</span><span class="on">Mengikuti</span></div>${list.map(p => xCard(p)).join('') || '<div class="xempty">Belum ada postingan</div>'}`, { footer: `<div class="xbar">${['M3 11l9-8 9 8v10h-6v-6H9v6H3z', 'M11 4a7 7 0 100 14 7 7 0 000-14zm5 12l5 5', 'M6 17V10a6 6 0 0112 0v7l2 2H4zm4 3h4', 'M3 6h18v12H3zm0 0l9 7 9-7'].map((d, i) => `<span class="${i ? '' : 'on'}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg></span>`).join('')}</div>` });
+    const el = page('xapp', `<span class="xme">${av('Ranu', 'xs')}</span><svg class="xlogo" viewBox="0 0 24 24"><path d="M17.7 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.1 21H2l7.3-8.3L1.6 3H8l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>`, `<div class="xtabs"><span>Untuk Anda</span><span class="on">Mengikuti</span></div>${list.map(p => xCard(p)).join('') || '<div class="xempty">Belum ada postingan</div>'}`, { footer: `<div class="xbar">${['M3 11l9-8 9 8v10h-6v-6H9v6H3z', 'M11 4a7 7 0 100 14 7 7 0 000-14zm5 12l5 5', 'M6 17V10a6 6 0 0112 0v7l2 2H4zm4 3h4', 'M3 6h18v12H3zm0 0l9 7 9-7'].map((d, i) => `<span class="${i ? '' : 'on'}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg></span>`).join('')}</div>` });
     wireX(el, list);
   }
 

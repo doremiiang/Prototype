@@ -38,7 +38,8 @@
         else { m.show = Infinity; m.pending = key; blocked = true; }
       } else if (release) release = m.show = release + Math.min(4000, 1500 + m.text.length * 40);
       else return m;
-      if (m.show < Infinity) m.t = Math.min(m.t, m.show);
+      // jam di balon = jam terkirim di HP; tanggal naskah lain tetap dipertahankan
+      if (m.show < Infinity) m.t = new Date(m.t).toDateString() === new Date(m.show).toDateString() ? m.show : Math.min(m.t, m.show);
       return m;
     });
   }
@@ -123,7 +124,7 @@
       const head = sep || kunci !== prev;
       prev = kunci;
       const read = !them && shown.some(x => x.from === 'them' && x.show > m.show);
-      return `${sep}<div class="km ${them ? '' : 'me'} ${head ? 'head' : ''}">${them ? (head ? av(g ? { name: nama } : c) : '<span class="gap"></span>') : ''}<div class="col">${them && head ? `<span class="who" style="color:${hue(nama)}">${esc(nama)}</span>` : ''}<div class="line"><div class="bub ${them ? '' : 'me'}">${isi(teks)}</div>${m.from === 'ghost' ? '' : `<time>${them ? '' : tick2(read)}${hm(m.t)}</time>`}</div></div></div>`;
+      return `${sep}<div class="km ${them ? '' : 'me'} ${head ? 'head' : ''}">${them && GRUP.includes(c.id) ? (head ? av(g ? { name: nama } : c) : '<span class="gap"></span>') : ''}<div class="col">${them && head && GRUP.includes(c.id) ? `<span class="who" style="color:${hue(nama)}">${esc(nama)}</span>` : ''}<div class="line"><div class="bub ${them ? '' : 'me'}">${isi(teks)}</div>${m.from === 'ghost' ? '' : `<time>${them ? '' : tick2(read)}${hm(m.t)}</time>`}</div></div></div>`;
     }).join('');
     return `<div class="wa-nav"><button data-back aria-label="Kembali">‹</button>${av(c)}<h2>${esc(c.name)}<small>${typing ? 'mengetik…' : shown.some(m => m.from === 'them' && now() - m.show < 120000) ? 'online' : ''}</small></h2></div>
       <div class="wa-msgs">${bubbles}${typing ? '<div class="bub typing"><i></i><i></i><i></i></div>' : ''}</div>
