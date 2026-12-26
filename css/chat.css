@@ -72,3 +72,10 @@ img.av { object-fit:cover; }
 .km time { flex:none; font-size:10px; color:#667; padding-bottom:1px; }
 .km .bub { max-width:100%; min-width:0; font-size:15px; border-radius:15px; word-break:break-word; }
 .km.head .bub { border-top-left-radius:4px; } .km.me.head .bub { border-top-left-radius:15px; border-top-right-radius:4px; }
+
+.wa-search { margin:0 16px 6px; padding:8px 14px; border:0; border-radius:18px; background:#f0f0f0; font:inherit; font-size:15px; }
+#chatRoot .wa-row[hidden] { display:none; }
+.ck { width:15px; height:9px; margin-right:3px; fill:none; stroke:#8e8e93; stroke-width:1.5; } .ck.read { stroke:#34a8eb; }
+.wa-nav h2 small { display:block; font-size:12px; font-weight:400; color:#667; }
+.wa-reply .mic { align-self:center; width:36px; height:36px; border-radius:50%; background:#128c7e; display:grid; place-items:center; }
+.wa-reply .mic svg { width:20px; height:20px; fill:none; stroke:#fff; stroke-width:1.8; stroke-linecap:round; }
