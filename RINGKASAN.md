@@ -74,3 +74,7 @@ Data cerita di js/data.js, nama Ranu, passcode 0670, kedua wallpaper, Jakarta, U
 ## Update 13
 - Layout WhatsApp dan YouTube ala HP-Kino selesai, belum dites di HP. Transkrip rekaman diedit di js/transkrip.js.
 - Berikutnya: tes HP (termasuk update 12), lalu lengkapi isi dari draf.
+
+## Update 14
+- Detail chat (centang, status, pencarian, mik) selesai, belum dites di HP.
+- Berikutnya: tampilan video (feed, pemutar, komentar, navigasi bawah).

@@ -2,6 +2,16 @@
 
 Pembaruan terbaru ditulis paling atas. File ini diperbarui di setiap kiriman.
 
+## Pembaruan 14 (26 Des 2026)
+
+**Perubahan**
+- Chat: centang terkirim/dibaca, status "mengetik…"/"online", pencarian nama, ikon mikrofon (hiasan).
+
+**Perlu dicek**
+- [ ] Cari nama, hapus pencarian.
+- [ ] Centang berubah biru setelah balasan masuk.
+- [ ] Ketik balasan: keyboard dan kolom ketik tetap rapi.
+
 ## Pembaruan 13 (26 Des 2026)
 
 **Perubahan**
