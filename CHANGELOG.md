@@ -299,3 +299,4 @@ Pembaruan terbaru ditulis paling atas. File ini diperbarui di setiap kiriman.
 - Foto dari assets/img dipasang (P09, P24, P32) dan 12 foto baru ditambahkan.
 - Music berisi 5 lagu LNGSHOT (daftar saja, tanpa audio).
 - YouTube memakai 3 video asli; CoComelon diganti Ms Rachel.
+- Teks laporan soto dan bekal Ranu di chat disamakan dengan draf 3.
