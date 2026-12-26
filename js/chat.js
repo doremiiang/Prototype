@@ -59,7 +59,9 @@
   const unread = c => visible(c).filter(m => m.from !== 'me' && m.show > (save.seen[c.id] || 0)).length;
 
   const av = c => c.foto ? `<img class="av" src="${c.foto}" alt="">` : `<span class="av">${esc(c.name[0])}</span>`;
-  const tabs = () => `<nav class="wa-tabs">${[['chats', 'Chat'], ['calls', 'Panggilan']].map(([k, v]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${v}</button>`).join('')}</nav>`;
+  const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const ICON = { chats: 'M4 5h16v11H9l-5 4z', calls: 'M6 3l3 5-2 2c1 3 4 6 7 7l2-2 5 3-2 3C10 22 2 14 3 5z' };
+  const tabs = () => `<nav class="wa-tabs">${[['chats', 'Chat'], ['calls', 'Panggilan']].map(([k, v]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${ic(ICON[k])}${v}</button>`).join('')}</nav>`;
   function calls() {
     const done = CALLS.filter(x => Date.parse(x.at) <= +now());
     return `<div class="wa-head"><h1>Panggilan</h1></div><div class="wa-list">${done.map(x => `<div class="wa-call"><b>${esc(x.name)}</b><time>${hm(x.at)}</time></div>`).join('') || '<p>Belum ada panggilan</p>'}</div>` + tabs();
@@ -68,7 +70,7 @@
   function list() {
     const rows = CHATS.map(c => ({ c, m: visible(c).pop(), n: unread(c) })).filter(r => r.m)
       .sort((a, b) => b.m.t - a.m.t);
-    return `<div class="wa-head"><h1>Chat</h1></div><div class="wa-list">` + rows.map(({ c, m, n }) =>
+    return `<div class="wa-head"><h1>Obrolan</h1>${ic('M10 4a6 6 0 100 12 6 6 0 000-12zm4.500 10.500L20 20')}${ic('M4 20l1-4L16 5l3 3L8 19z')}</div><div class="wa-list">` + rows.map(({ c, m, n }) =>
       `<button class="wa-row" data-chat="${c.id}">${av(c)}
        <span class="rt"><span class="r1"><b>${esc(c.name)}</b><time>${hm(m.t)}</time></span>
        <span class="r2"><span>${pending(c) ? `<em>Draf:</em> ${esc(pending(c).text)}` : esc(m.text)}</span>${n ? `<i>${n}</i>` : ''}</span></span></button>`).join('') + `</div>` + tabs();
@@ -79,11 +81,14 @@
     const typing = all.some(m => m.from !== 'me' && m.show < Infinity && m.show > +now() && m.show - now() < 8000);
     const draft = pending(c);
     const q = [...shown].reverse().find(m => m.ask && !save.ans[m.ask.id]);
-    let day = '';
+    let day = '', prev = '';
     const bubbles = shown.filter(m => m.from !== 'ghost' || flash(c, m)).map(m => {
       const d = new Date(m.t).toLocaleDateString('id-ID', { day: 'numeric', month: 'long' });
       const sep = d !== day ? `<div class="wa-day">${day = d}</div>` : '';
-      return `${sep}<div class="bub ${m.from === 'me' ? 'me' : ''}">${esc(m.text)}${m.from === 'ghost' ? '' : `<time>${hm(m.t)}</time>`}</div>`;
+      const head = sep || m.from !== prev;
+      prev = m.from;
+      const them = m.from !== 'me';
+      return `${sep}<div class="km ${them ? '' : 'me'} ${head ? 'head' : ''}">${them ? (head ? av(c) : '<span class="gap"></span>') : ''}<div class="col">${them && head ? `<span class="who">${esc(c.name)}</span>` : ''}<div class="line"><div class="bub ${them ? '' : 'me'}">${esc(m.text)}</div>${m.from === 'ghost' ? '' : `<time>${hm(m.t)}</time>`}</div></div></div>`;
     }).join('');
     return `<div class="wa-nav"><button data-back aria-label="Kembali">‹</button>${av(c)}<h2>${esc(c.name)}</h2></div>
       <div class="wa-msgs">${bubbles}${typing ? '<div class="bub typing"><i></i><i></i><i></i></div>' : ''}</div>

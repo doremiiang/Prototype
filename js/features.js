@@ -77,7 +77,7 @@
   document.addEventListener('app:open', () => {
     clear();
     const app = document.getElementById('appWindow').dataset.app;
-    if (app === 'youtube') push(`<h1>YouTube</h1>${rows(VIDEOS, v => `<b>${v.title}</b><small>${v.channel}</small>`)}`).onclick = e => {
+    if (app === 'youtube') push(`<h1 class="yt-logo"><i>▶</i>YouTube</h1><h3>Riwayat tontonan</h3>${rows(VIDEOS, v => `<span class="yt-thumb"${v.id ? ` style="background-image:url(https://i.ytimg.com/vi/${v.id}/mqdefault.jpg)"` : ''}>▶</span><span class="yt-info"><b>${v.title}</b><small>${v.channel}</small></span>`)}`).onclick = e => {
       const v = VIDEOS[e.target.closest('.row')?.dataset.i];
       if (!v) return;
       const p = push(`<button class="back">‹ Kembali</button>${v.id ? `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}" allowfullscreen></iframe>` : '<div class="novid">Belum ada video</div>'}<h3>${v.title}</h3><small>${v.channel}</small>`);
