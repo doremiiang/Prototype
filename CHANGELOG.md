@@ -21,6 +21,22 @@
 
 Pembaruan terbaru ditulis paling atas. File ini diperbarui di setiap kiriman.
 
+## Pembaruan 16 (26 Des 2026)
+
+**Perubahan**
+- Semua chat WhatsApp disusun ulang persis dari draf; baris yang tadinya terlewat sudah masuk. "Oh ya?" (Ko Shawn) dan "pusing 🪐" (Saka) ikut jadi fragmen yang berkedip lalu hilang.
+- "Mas, sudah makan? / Ibu di sini" pindah ke Keluarga Adiwangsa (sesuai draf).
+- Nandaku dan Keluarga Kecil disematkan; TK B dan Tim Proyek bisu (tanpa notifikasi).
+- Catatan, Kalender, Mail, Jam, Safari, dan transkrip telepon T01–T05 dilengkapi. Layar reset menampilkan jam.
+
+**Perlu dicek**
+- [ ] Buka dengan `?reset` (progres lama tidak cocok lagi), main sampai reset.
+- [ ] Obrolan: urutan, sematan, grup bisu, fragmen Day +22 dan +25.
+- [ ] Telepon, Mail, Catatan, Kalender.
+- [ ] Isian sementara: Day chat tambahan tanpa tanggal (Adiwangsa, Karsa, Tim = Day -30), jam panggilan Bu Sinta dan Wisesa.
+- [ ] Putuskan: "Lihat aku dulu" di transkrip telepon +21 tetap atau diganti.
+- [ ] Belum ikut draf: Foto Saka berkurang sejak +15 (draf juga menyebut +18); ganti nama kontak baru terlihat di bab +27 (draf +24); animasi "mengetik lalu berhenti" di +27.
+
 ## Pembaruan 14 (26 Des 2026)
 
 **Perubahan**

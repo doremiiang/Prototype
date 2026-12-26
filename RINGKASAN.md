@@ -71,3 +71,7 @@ Data cerita di js/data.js, nama Ranu, passcode 0670, kedua wallpaper, Jakarta, U
 ## Update 14
 - Detail chat (centang, status, pencarian, mik) selesai, belum dites di HP.
 - Berikutnya: tampilan video (feed, pemutar, komentar, navigasi bawah).
+
+## Update 16
+- Isi HP diselaraskan dengan draf 1 (lampirkan juga file draf). Belum dites di HP. Detail dan hal yang perlu dicek ada di CHANGELOG.md, Pembaruan 16.
+- Berikutnya: tes HP dengan `?reset`, cek lock screen (notifikasi Calendar tertimpa), lalu foto asli.
