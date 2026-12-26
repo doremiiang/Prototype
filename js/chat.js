@@ -1,7 +1,7 @@
 (() => {
   const win = document.getElementById('appWindow'), root = document.getElementById('chatRoot');
   const screen = document.querySelector('.phone-screen');
-  let save = { seen: {}, ans: {}, sent: {} }, current = null, last = '', tab = 'chats', typingBox = null;
+  let save = { seen: {}, ans: {}, sent: {} }, current = null, last = '', tab = 'chats', typingBox = null, opened = 0;
   try { save = Object.assign(save, JSON.parse(localStorage.getItem('ranu:chat'))); } catch (e) {}
   const store = () => { try { localStorage.setItem('ranu:chat', JSON.stringify(save)); } catch (e) {} };
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -106,7 +106,10 @@
 
   function room(c) {
     const all = timeline(c), shown = all.filter(m => m.show <= +now());
-    const typing = all.some(m => m.from !== 'me' && m.show < Infinity && m.show > +now() && m.show - now() < 8000);
+    // Day +27: Nandaku mengetik, berhenti, mengetik lagi, lalu diam
+    const lama = Date.now() - opened;
+    const ragu = c.id === 'nanda' && DAY >= 27 && ((lama > 1500 && lama < 6000) || (lama > 9000 && lama < 11000));
+    const typing = ragu || all.some(m => m.from !== 'me' && m.show < Infinity && m.show > +now() && m.show - now() < 8000);
     const draft = pending(c);
     const q = [...shown].reverse().find(m => m.ask && !save.ans[m.ask.id]);
     let day = '', prev = '';
@@ -180,7 +183,7 @@
     if (!b) return;
     if ('type' in b.dataset) return reply(b);
     typingBox = null; last = '';
-    if (b.dataset.chat) current = b.dataset.chat;
+    if (b.dataset.chat) { current = b.dataset.chat; opened = Date.now(); }
     else if (b.dataset.openChat) current = b.dataset.openChat;
     else if (b.dataset.tab) { current = null; tab = b.dataset.tab; }
     else if ('back' in b.dataset) current = null;
