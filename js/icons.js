@@ -2,7 +2,7 @@
 (() => {
   // nama app di proyek ini -> nama ikon di koleksi (findmy tetap pakai gambar sendiri; whatsapp dan youtube dipasang di bawah)
   const PAKAI = { phone: 'phone', mail: 'mail', camera: 'camera', settings: 'settings', clock: 'clock', notes: 'notes',
-    weather: 'weather', health: 'health', music: 'music', photos: 'photos', instagram: 'insta', calendar: 'calendar', x: 'x', safari: 'safari' };
+    weather: 'weather', memo: 'memo', health: 'health', music: 'music', photos: 'photos', instagram: 'insta', calendar: 'calendar', x: 'x', safari: 'safari' };
   const pasang = (app) => {
     const icon = SVGLIB.ICONS[PAKAI[app]];
     document.querySelectorAll('.app[data-app="' + app + '"] .icon').forEach(el => el.innerHTML = typeof icon === 'function' ? icon(now()) : icon);

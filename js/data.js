@@ -134,11 +134,7 @@ const APPS = {
     [-99,'Jangan dilupakan soal Saka','Disematkan','Nggak suka daun bawang. Lampu lorong nyala. Kalau nangis, peluk dulu'],
     [-99,'Ide hadiah Nanda','Keluarga','Mug penghangat. Gantungan baru? Jangan, dia sayang yang lama'],
     [-99,'Pertanyaan aneh','Saka','"Saturnus kalau cincinnya lepas, masih Saturnus?"'],
-    [-99,'Tumbuh kembang','Saka','Kata pertama: Yah. Papa protes 3 hari'],
-    [-99,'Voice memo: Latihan ngomong','0:42','"Nanda, aku mau... Bukan. Saya mau. Kenapa jadi saya lagi. Aku suka kamu."'],
-    [-99,'Voice memo: Yah','0:18','Saka: Yah.<br>Nanda: Aku yang begadang, kamu yang disebut?'],
-    [2,'Voice memo: Selamat lima tahun','0:35','Saka: Aku mau Ayah sama Papa sama aku terus. Sama sepeda.'],
-    [9,'Voice memo: Buat nanti','0:50','"Dia kalau gambar, lidahnya keluar sedikit. Saka juga."'])
+    [-99,'Tumbuh kembang','Saka','Kata pertama: Yah. Papa protes 3 hari'])
     .concat(memo ? [['Tanpa judul', '', 'Aku nggak ingat persis pertama kali lihat kamu. Yang aku punya cuma suara kamu dan sesuatu warna kuning<br><br>Selebihnya aku ingat semua.']] : []),
   calendar: pick([-99,'Deadline ilustrasi Nanda','H-4','Jangan diajak ngobrol'],[-99,'Hari Luar Angkasa TK B','Day 0','Bawa cincin'],[-99,'Ulang tahun ke-5 Saka','+2 hari','Kue Saturnus'],[-99,'Makan di rumah Ibu','+8 hari','Rawon'],[-99,'Planetarium bertiga','+15 hari','3 tiket']),
   phone: pick([0,'Nandaku 🤍','0:38','Nanda: Mas, cincinnya?<br>Ranu: Di anaknya<br>Nanda: Didudukin nggak?<br>Ranu: ...Sedikit'],
