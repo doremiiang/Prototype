@@ -142,3 +142,12 @@ img.av { object-fit:cover; }
 .vn { display:flex; align-items:center; gap:9px; min-width:170px; color:#128c7e; }
 .vn i { flex:1; height:16px; background:repeating-linear-gradient(90deg,#9aa 0 2px,transparent 2px 5px); }
 .bub em { display:block; margin-top:3px; font-size:12px; color:#777; }
+
+/* layar reset muncul pelan, baris demi baris */
+.reset { animation:muncul 2.5s ease both; }
+.reset > * { animation:muncul 1.8s ease both; }
+.reset > h1 { animation-delay:1.5s; }
+.reset > p { animation-delay:3s; }
+.reset > .note { animation-delay:5.5s; }
+@keyframes muncul { from { opacity:0; } }
+@media (prefers-reduced-motion: reduce) { .reset, .reset > * { animation:none; } }
