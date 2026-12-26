@@ -74,3 +74,11 @@
 #appWindow .kw .cam-flip{width:46px;height:46px;border-radius:50%;background:#ffffff26;font-size:24px}
 #appWindow .kw .cam-full{position:absolute;inset:0;background:#000;width:100%}
 .kw .cam-full img{width:100%;max-height:100%;object-fit:contain}
+
+/* gaya HP-Kino */
+.igact { float:right; display:flex; gap:18px; }
+.igact svg { width:25px; height:25px; fill:none; stroke:#000; stroke-width:1.8; stroke-linejoin:round; }
+.xbar { flex:none; display:grid; grid-template-columns:repeat(4,1fr); padding:10px 0 30px; border-top:.5px solid #eff3f4; background:#fff; }
+.xbar span { display:grid; place-items:center; }
+.xbar svg { width:25px; height:25px; fill:none; stroke:#0f1419; stroke-width:1.7; stroke-linejoin:round; }
+.xbar .on svg { stroke-width:2.6; }
