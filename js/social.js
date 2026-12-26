@@ -9,7 +9,7 @@
     return m < 60 ? `${Math.max(1, m | 0)}m` : m < 1440 ? `${m / 60 | 0}j` : new Date(t).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', ...(m > 525600 && { year: 'numeric' }) });
   };
   const av = (name, cls = '') => `<span class="sav ${cls}">${esc(name[0].toUpperCase())}</span>`;
-  const img = id => fotoSrc(id, (PHOTOS.find(p => p.id === id) || {}).ket || '');
+  const img = id => { const p = PHOTOS.find(x => x.id === id); return fotoSrc(id.startsWith('P') && p ? id : 'IG', p ? p.ket : id.slice(0, 32)); };
 
   // halaman: root (menu utama) atau sub (ada tombol kembali)
   function page(cls, title, body, { sub, footer = '' } = {}) {
@@ -29,7 +29,7 @@
   const card = p => `<div class="post"><button class="phd" data-u="${p.user}">${av(p.user, 'ig')}<b>${p.user}</b></button>
     <div class="img"><img src="${img(p.foto)}" alt=""></div>
     <div class="acts"><button class="lk ${liked.has(p.k) ? 'on' : ''}" data-l="${p.k}" data-n="${p.likes}">${liked.has(p.k) ? IG.heartF : IG.heart}</button>${IG.com}${IG.send}<span class="bm">${IG.bm}</span></div>
-    <div class="cap"><b class="n">${p.likes + liked.has(p.k)} suka</b><br><b>${p.user}</b> ${esc(p.cap)}${p.com.map(([u, t]) => `<div><b>${esc(u)}</b> ${esc(t)}</div>`).join('')}</div>
+    <div class="cap"><b class="n">${liked.has(p.k) ? '1 suka' : ''}</b><br><b>${p.user}</b> ${esc(p.cap)}${p.com.map(([u, t]) => `<div><b>${esc(u)}</b> ${esc(t)}</div>`).join('')}</div>
     <div class="tm">${ago(new Date(p.at))}</div></div>`;
   const igBar = tab => `<div class="igbar"><button data-tab="home" class="${tab === 'home' ? 'on' : ''}">${IG.home}</button><button>${IG.search}</button><button>${IG.add}</button><button>${IG.reels}</button><button data-tab="me" class="${tab === 'me' ? 'on' : ''}">${av('r', 'ig xs')}</button></div>`;
   function wireIg(el) {
@@ -37,22 +37,23 @@
     on(el, '[data-l]', b => {
       const k = +b.dataset.l; liked.has(k) ? liked.delete(k) : liked.add(k);
       b.classList.toggle('on', liked.has(k)); b.innerHTML = liked.has(k) ? IG.heartF : IG.heart;
-      b.closest('.post').querySelector('.n').textContent = `${+b.dataset.n + liked.has(k)} suka`;
+      b.closest('.post').querySelector('.n').textContent = liked.has(k) ? '1 suka' : '';
     });
     on(el, '[data-tab]', b => { home(); if (b.dataset.tab === 'me') profile('ranuadiwangsa'); });
   }
   function profile(u) {
     const info = IG_USERS[u]; if (!info) return;
     const list = igPosts().filter(p => p.user === u);
-    const el = page('insta igprof', u, `<div class="ighd">${av(u, 'ig big')}<div><b>${list.length}</b>postingan</div></div>
-      <div class="igname"><b>${info.name}</b></div>
+    const el = page('insta igprof', u, `<div class="ighd">${av(u, 'ig big')}<div><b>${list.length}</b>postingan</div><div><b>${info.followers}</b>pengikut</div><div><b>${info.following}</b>mengikuti</div></div>
+      <div class="igname"><b>${info.name}</b><br>${esc(info.bio)}</div>
       <div class="stories">${info.highlights.map(h => `<div class="story"><div class="ring seen"><div>${av(h.length > 2 ? h : '★', 'big')}</div></div><span>${h}</span></div>`).join('')}</div>
       <div class="igtabs">${[IG.grid, IG.reels].map((s, i) => `<span class="${i ? '' : 'on'}">${s}</span>`).join('')}</div><div class="iggrid">${list.map(p => `<button data-p="${p.k}"><img src="${img(p.foto)}" alt="${esc(p.cap)}"></button>`).join('')}</div>`, { sub: true, footer: igBar(u === 'ranuadiwangsa' ? 'me' : '') });
     wireIg(el);
     on(el, '[data-p]', b => { const v = page('insta', 'Postingan', card(list.find(p => p.k === +b.dataset.p)), { sub: true }); wireIg(v); });
   }
   function instagram() {
-    const stories = IG_STORIES.map(([d, user, foto, text]) => ({ user, foto, text, at: D(d, '09:00') })).filter(s => shown(s.at) && now() - new Date(s.at) < 864e5);
+    let stories = IG_STORIES.map(([d, user, foto, text]) => ({ user, foto, text, at: D(d, '09:00') })).filter(s => shown(s.at) && now() - new Date(s.at) < 864e5);
+    if (DAY >= 26) stories = [...new Set(IG_STORIES.map(s => s[1]))].filter(u => u !== 'ranuadiwangsa').map(user => ({ user, foto: '', text: 'Story ini tidak tersedia', at: D(DAY, '09:00') }));
     const el = page('insta', `<span class="logo">Instagram</span><span class="igact">${IG.heart}${IG.send}</span>`,
       `<div class="stories"><button class="story" data-u="ranuadiwangsa"><div class="ring none"><div>${av('r', 'ig big')}</div></div><span>Cerita Anda</span><i class="plus">+</i></button>${stories.map((s, i) => `<button class="story" data-s="${i}"><div class="ring"><div>${av(s.user, 'ig big')}</div></div><span>${s.user}</span></button>`).join('')}</div>` +
       igPosts().map(card).join(''), { footer: igBar('home') });

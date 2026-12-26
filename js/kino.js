@@ -21,7 +21,7 @@
       each(el, i => note('notes notepage', 'Catatan', list[i][0], list[i][1], list[i][2]));
     },
     calendar() {
-      const ev = [[-4,'Deadline ilustrasi Oris','Jangan diajak ngobrol','#af52de'],[0,'Hari Luar Angkasa TK B','Bawa cincin','#ff9500'],[2,'Ulang tahun ke-5 Saka','Kue Saturnus','#ff2d55'],[8,'Makan di rumah Ibu','Rawon','#34c759'],[15,'Planetarium bertiga','3 tiket','#007aff'],[21,'Beli galon','','#8e8e93'],[73,'Anniversary jadian','','#ff2d55']].map(([d, ...r]) => [D(d).slice(0, 10), ...r]);
+      const ev = CALENDAR.map(([d, a, n]) => [D(d).slice(0, 10), a, n, '#ff9500']);
       const key = d => D(0).slice(0, 0) + `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       const today = key(now()); let y = now().getFullYear(), m = now().getMonth(), sel = today;
       const el = page({ cls: 'notepage cal', body: '<div class="calwrap"></div>' });

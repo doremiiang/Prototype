@@ -49,8 +49,8 @@ const CHATS = [
  S(25,"19:00",">Kalian lagi di mana\nSaka anakku 🤍: Ayah liat gambar aku\n>Mana, kak?\n~Saka anakku 🤍: [foto tidak dapat dimuat]\n>Papa mana\n~Saka anakku 🤍: Ayah jangan nanya terus nanti pusing 🪐")),pin:1 },
 { ...chat("adiwangsa", "Keluarga Adiwangsa",
  S(-60,"19:00","Ibu: Mas, helm yang lama itu masih dipakai? Ganti yang bagus, Le\n>Sekarang naik mobil terus, Bu\nIbu: Ya tetap. Ibu kepikiran, lho"),
- S(-18,"19:00","Ibu: Mas, Saka tingginya wis berapa?\n>Sepinggang lebih dikit, Bu\nBapak: [video: tutorial tanam cabai, 11 menit]\nWildan: Pak, nggak ada yang nonton\nBapak: Koen durung,,\nIbu: Oyis sehat? Bilangi, aja begadang gambar terus\nOyisku 🤍: Sehat, Bu. Ini lagi nggak begadangg\n>Jam 1 kemarin\nOyisku 🤍: Mas 🙂"),
- S(0,"19:00","Ibu: Minggu depan mangan di rumah ya. Ibu masak rawon\nBapak: [video: kucing jatuh dari kulkas]\nWildan: Mas, kado Saka titip di gue aja dulu. Jangan bilang anaknya\nIbu: Saka mau kue apa?\n>Saturnus, Bu\nIbu: Kue kuwe bentuke priben"),
+ S(-18,"19:00","Ibu: Mas, Saka tingginya wis berapa?\n>Sepinggang lebih dikit, Bu\nBapak: [video: tutorial tanam cabai, 11 menit]\nWildan: Pak, nggak ada yang nonton\nBapak: Kowe durung,,\nIbu: Oyis sehat? Bilangi, aja begadang gambar terus\nOyisku 🤍: Sehat, Bu. Ini lagi nggak begadangg\n>Jam 1 kemarin\nOyisku 🤍: Mas 🙂"),
+ S(0,"19:00","Ibu: Minggu depan mangan di rumah ya. Ibu masak rawon\nBapak: [video: kucing jatuh dari kulkas]\nWildan: Mas, kado Saka titip di gue aja dulu. Jangan bilang anaknya\nIbu: Saka mau kue apa?\n>Saturnus, Bu\nIbu: Kue kuwi bentuke piye"),
  S(12,"19:00","Wildan: Mas, Ibu dari tadi nanyain lu\n>Gue baru chat Ibu pagi\nWildan: Masa. Nggak masuk"),
  S(19,"19:00",">Bu, waktu aku kecelakaan dulu aku dirawat berapa lama\nIbu: Wis mangan, Mas?\n>Sampun. Berapa lama, Bu\nIbu: Aja tidur kemalaman\n~Ibu: Ibu kangen"),
  S(21,"19:00","Ibu: Mas, wis mangan?\n~Ibu: Ibu di sini")) },
@@ -135,43 +135,141 @@ if (DAY >= 15) {
 
 // ---- Instagram: [hari, akun, ID foto, caption, suka, komentar]
 const IG_USERS = {
-  ranuadiwangsa: { name: 'Ranu Adiwangsa', highlights: ['Saka', 'Cintaku'] },
-  'orison.kwon': { name: 'Orison Kwon', highlights: ['👨‍👩‍👦‍👦', '❤️'] },
+ "ranuadiwangsa": {
+  "name": "Ranu Adiwangsa",
+  "bio": "Ayahnya Saturnus",
+  "followers": "1.204",
+  "following": "388",
+  "highlights": [
+   "Saka",
+   "Cintaku"
+  ]
+ },
+ "orison.kwon": {
+  "name": "Orison Kwon",
+  "bio": "Gambar buku anak. Kopi menyusul",
+  "followers": "9.870",
+  "following": "402",
+  "highlights": [
+   "👨‍👩‍👦‍👦",
+   "❤️"
+  ]
+ },
+ "wisesanugraha": {
+  "name": "Wisesa Nugraha",
+  "bio": "Entertainment by day, entertainment juga by night",
+  "followers": "3.286",
+  "following": "1.903",
+  "highlights": []
+ },
+ "seymour.kwon": {
+  "name": "Seymour Kwon",
+  "bio": "Keramik, teh, dan sabar yang terbatas",
+  "followers": "8.140",
+  "following": "212",
+  "highlights": []
+ },
+ "wildan.adw": {
+  "name": "Wildan",
+  "bio": "Composer / producer. Belum tidur",
+  "followers": "12.408",
+  "following": "311",
+  "highlights": []
+ },
+ "marlobennett": {
+  "name": "Marlo Bennett",
+  "bio": "Learning Indonesian. Currently: wkwk",
+  "followers": "1.033",
+  "following": "640",
+  "highlights": []
+ },
+ "jusaatmadja": {
+  "name": "Jusa Atmadja",
+  "bio": "Staf kantor. Staf Melody juga",
+  "followers": "655",
+  "following": "131",
+  "highlights": []
+ },
+ "jendralsaputra": {
+  "name": "Jendral Saputra",
+  "bio": "Sambal Jendral. PO tiap Jumat",
+  "followers": "5.902",
+  "following": "877",
+  "highlights": []
+ }
 };
 // Mulai reset (Day +27) postingan baru hilang, yang lama bertahan
 const lama = r => DAY < 27 || r[0] < -1000;
 const IG_POSTS = [
-  [-2118, 'ranuadiwangsa', 'P14', 'Sah', 214],
-  [-1824, 'ranuadiwangsa', 'P03', 'Halo, Saka', 301],
-  [-1459, 'ranuadiwangsa', 'P04', 'Satu', 188],
-  [-292, 'ranuadiwangsa', 'P05', 'Lima. Masih', 176, [['wisesa', 'Komisi gue mana']]],
-  [-132, 'ranuadiwangsa', 'P06', 'Jogja, koper jadi kasur', 142, [['orison.kwon', 'Kopernya aku yang geret ya Mas']]],
-  [-40, 'ranuadiwangsa', 'P07', 'Kopinya dingin lagi', 97, [['seymour.kwon', 'Buang. Udah basi itu']]],
-  [-200, 'orison.kwon', 'P17', 'Mas foto aku, hasilnya begini', 233],
-  [-291, 'orison.kwon', 'P05', 'Anniv. Dia latihan muka nggak kaget', 265, [['wisesa', 'Komisi gue mana']]],
-  [-131, 'orison.kwon', 'P41', 'Jogja', 190],
-  [-60, 'orison.kwon', 'P57', 'Sketsa Saka tidur', 412, [['ranuadiwangsa', 'Mirip. Ngileran juga']]],
-  [-45, 'orison.kwon', 'P07', 'Kopi ke-2, masih penuh', 156],
-  [-10, 'orison.kwon', 'P08', 'Roket kardus', 178],
-  [-4, 'orison.kwon', 'P54', 'Deadline, tolong', 121],
-  [0, 'orison.kwon', 'P09', 'Astronot gagal, jadi planet', 356],
-  [2, 'orison.kwon', 'P11', 'Lima tahun jadi Papa', 389],
-].filter(lama);
+    [-2118, "ranuadiwangsa", "P02", "Sah", 0, [["wisesanugraha", "Komisi menyusul ya 💸"], ["jendralsaputra", "Akhirnya."]]],
+    [-1824, "ranuadiwangsa", "P03", "Halo, Saka", 0, [["seymour.kwon", "Untung mirip adek gue"], ["marlobennett", "OMG so tiny, can I hold him? Kapan? 😭"]]],
+    [-132, "ranuadiwangsa", "Saka tidur di koper", "Jogja, koper jadi kasur", 0, [["orison.kwon", "Kopernya aku yang geret ya Mas 🙂"], ["wildan.adw", "Ganteng, kayak om nya"]]],
+    [-40, "ranuadiwangsa", "Gelas kopi", "Kopinya dingin lagi", 0, [["jusaatmadja", "Diminum."]]],
+    [-1400, "orison.kwon", "Sketsa Saka tidur", "Model tidak bisa diam, kecuali begini", 0, [["ranuadiwangsa", "Mirip. Ngileran juga"]]],
+    [-292, "orison.kwon", "P05", "Anniv. Dia latihan muka nggak kaget", 0, [["wisesanugraha", "KOMISI GUE 🤨"], ["ranuadiwangsa", "Nggak kaget kok, cuma sesak"]]],
+    [-11, "orison.kwon", "Kardus roket", "Kamar siapa ini sekarang", 0, [["wildan.adw", "Studio gue kalah gede"]]],
+    [2, "orison.kwon", "P11", "Lima tahun jadi Papa 🤍", 0, [["seymour.kwon", "Selamat, masih waras"]]],
+    [-600, "wisesanugraha", "ID card baru", "Resmi jadi budak korporat. Yang dihibur bukan gue", 0, []],
+    [-90, "wisesanugraha", "Kopi sachet dan HT", "Makan malam jam 1", 0, [["orison.kwon", "Itu bukan makan, Sa 😠"]]],
+    [-2, "wisesanugraha", "Drum mini", "Sudah dilarang, jadi dibeli", 0, [["ranuadiwangsa", "Gue taro depan kosan lu"], ["orison.kwon", "Sesaaa 🙄"]]],
+    [6, "wisesanugraha", "Konfeti di sepatu", "Acara sukses. Gue belum 💀", 0, []],
+    [-900, "seymour.kwon", "Foto keluarga pakai hanbok", "Yang paling rapi di tengah 💅", 0, [["orison.kwon", "Di tengah karena dorong aku"]]],
+    [-420, "seymour.kwon", "Mangkuk penyok", "Karya murid. Katanya gaya", 0, [["orison.kwon", "Itu punya aku 🥺"]]],
+    [-16, "seymour.kwon", "Screenshot chat", "AKHIRNYA DIPANGGIL BANG", 0, [["orison.kwon", "Kepencet"]]],
+    [4, "seymour.kwon", "Cangkir bercincin biru", "Pesanan keponakan. Bayarnya stiker", 0, []],
+    [-700, "wildan.adw", "Layar penuh track", "Lagu pertama yang dibayar", 0, []],
+    [-260, "wildan.adw", "Mixer, jam 4 pagi", "Kick kurang 1 dB", 0, []],
+    [-30, "wildan.adw", "Catatan klien", "Mirip lagu itu tapi jangan mirip", 0, []],
+    [5, "wildan.adw", "Waveform pendek", "Sampel baru: bel sepeda", 0, []],
+    [-350, "marlobennett", "Nasi goreng gosong", "Attempt one!! The smoke alarm also learned Indonesian today 😭", 0, [["jendralsaputra", "Kurang sambel."]]],
+    [-200, "marlobennett", "Nasi padang", "I point, they pile. Perfect system ✨", 0, [["ranuadiwangsa", "Lu bayar lebih itu wkwk"]]],
+    [-70, "marlobennett", "Buku kosakata", "Today: “masuk angin”. Which angin? Masuk from where?? Discuss 👇", 0, [["jusaatmadja", "Perut."]]],
+    [-25, "marlobennett", "Nasi goreng dua porsi", "Attempt nine. Dua porsi, kebetulan 👀", 0, [["jusaatmadja", "Boros."], ["jendralsaputra", "Kebetulan, katanya."]]],
+    [-480, "jusaatmadja", "Kucing Persia putih di laptop", "Melody. Atasan asli saya.", 0, [["marlobennett", "Cantik. The cat too 😊"]]],
+    [-180, "jusaatmadja", "Kartu absen", "Gabut, jadi masuk.", 0, [["ranuadiwangsa", "Gajinya buat gue aja"]]],
+    [-95, "jusaatmadja", "Kandang dua tingkat", "Renovasi penghuni utama.", 0, [["jendralsaputra", "Lebih gede dari kos gue."]]],
+    [-12, "jusaatmadja", "Melody di keranjang cucian", "Punya kasur, pilih ini.", 0, [["marlobennett", "Can I visit her? And you, sedikit 👉👈"], ["jendralsaputra", "Udah tua masih cinta monyet."]]],
+    [-400, "jendralsaputra", "Toples berlabel miring", "Brand identity.", 0, [["ranuadiwangsa", "Miringnya niat banget"]]],
+    [-250, "jendralsaputra", "Lapangan futsal", "Menang secara moral.", 0, [["jusaatmadja", "2-9."]]],
+    [-60, "jendralsaputra", "Gorengan satu nampan", "Tes rasa. Sambelnya, bukan gorengannya.", 0, [["marlobennett", "I tested five. For science 🔬"]]],
+    [-20, "jendralsaputra", "Toples berstiker planet", "Edisi anak. Nggak pedes sama sekali.", 0, [["ranuadiwangsa", "Itu saus"]]],
+  ].filter(lama);
 // story: [hari, akun, ID foto, teks] (tampil 1 hari)
-const IG_STORIES = [[2, 'orison.kwon', 'P11', 'Kue Saturnus, cincinnya miring. "Ayahnya yang bawa"']];
+const IG_STORIES = [
+    [2, "orison.kwon", "semangkuk sup dan kue Saturnus, cincinnya miring", "Ayahnya yang bawa"],
+    [0, "wisesanugraha", "", "Klien minta konsep ‘mewah tapi murah’"],
+    [10, "wisesanugraha", "", "Revisi lagi 😭"],
+    [2, "seymour.kwon", "", "Kelas libur, ada yang ulang tahun"],
+    [15, "seymour.kwon", "", "Jangan sentuh yang masih basah"],
+    [0, "wildan.adw", "", "Ada deadline. Kado dititip aman"],
+    [15, "marlobennett", "", "Which platform. Help 😭"],
+    [10, "jusaatmadja", "Melody tidur", "Saya iri."],
+    [21, "jendralsaputra", "wajan", "Kok sepi."],
+  ];
 
 // ---- X: [hari, jam, akun, teks, balasan]
-const X_USERS = { ranu: 'Ranu', nanda: 'Oris', wisesa: 'Wisesa', wildan: 'Wildan' };
+const X_USERS = { ranu: 'Ranu', oris: 'Oris', seymour: 'Seymour', wisesa: 'Wisesa', marlo: 'Marlo' };
 const X_POSTS = [
-  [-292, '22:10', 'ranu', 'Lima tahun. Orang yang sama, untungnya'],
-  [-30, '17:45', 'ranu', 'Rapat jam 4 jadi jam 6'],
-  [-15, '18:50', 'ranu', 'Galon lupa lagi'],
-  [-8, '18:20', 'ranu', 'Macet. Saka nanya kenapa mobil nggak terbang'],
-  [-25, '07:05', 'nanda', 'Ada yang manasin mobil sampai aku selesai satu halaman'],
-  [-5, '14:30', 'nanda', 'Klien: bisa lebih ceria?\nAku: (tidak ceria)'],
-  [-2, '20:15', 'nanda', 'Anakku tanya Pluto sedih nggak. Aku nggak siap'],
-  [10, '18:30', 'nanda', 'Kalau ada yang tidur lama banget, boleh dibangunin kan', [['wisesa', 'romantis amat lu berdua']]],
-].filter(lama);
+    [-210, "12:00", "ranu", "Mobil sehat. Yang bilang tidak, silakan jalan kaki", []],
+    [-150, "12:00", "ranu", "Kalah hitung mundur sama anak 4 tahun", [["seymour", "Lu juga kalah sama gue"]]],
+    [-100, "12:00", "ranu", "Macet. Saka nanya kenapa mobil nggak terbang", []],
+    [-40, "12:00", "ranu", "Rapat jam 4 jadi jam 6", []],
+    [-15, "12:00", "ranu", "Galon lupa lagi", []],
+    [-11, "12:00", "ranu", "Beli mainan roket. Yang dimainin kardusnya", []],
+    [0, "12:00", "ranu", "Siang ini makan bekal paling lucu seumur hidup", [["marlo", "I have photos"]]],
+    [2, "12:00", "ranu", "Lima tahun dipanggil Ayah. Masih nengok tiap kali", []],
+    [-292, "12:00", "oris", "Lima tahun. Orang yang sama, untungnya", []],
+    [-180, "12:00", "oris", "Ada yang manasin mobil sampai aku selesai satu halaman", []],
+    [-70, "12:00", "oris", "Kopi ditemukan di microwave. Pelaku bukan aku (pelaku aku)", []],
+    [-25, "12:00", "oris", "Lauk Mama sampai. Kulkas resmi bukan milik kami lagi", [["seymour", "Bagi"], ["oris", "Panggil aku yang sopan"], ["seymour", "Gue yang abang di sini"]]],
+    [-6, "12:00", "oris", "Anakku tanya Pluto sedih nggak. Aku nggak siap", []],
+    [-5, "12:00", "oris", "Bulannya sudah aku kasih alis. Semoga semua pihak puas", []],
+    [-4, "12:00", "oris", "Klien: Bisa lebih ceria? Aku: (tidak ceria)", []],
+    [10, "18:30", "oris", "Kalau ada yang tidur lama banget, boleh dibangunin kan", [["wisesa", "Romantis amat lu berdua"]]],
+    [-16, "12:00", "seymour", "Dipanggil Bang satu kali. Sudah aku screenshot, bingkai, pajang", [["oris", "Kepencet"]]],
+    [2, "12:00", "seymour", "Keponakanku lima tahun dan sudah bisa memeras om-nya", []],
+    [-2, "12:00", "wisesa", "Beli kado drum untuk anak orang. Doakan pertemanan kami", []],
+  ].filter(lama);
 
 const CALLS = [
   { name: "Oyisku 🤍", at: D(-75, '11:20'), direction: 'in', duration: '0:36', transcript: 'T07' },
@@ -187,6 +285,7 @@ const CALLS = [
   { name: "Wildan", at: D(12, '20:40'), direction: 'in', duration: '0:24', transcript: 'T14' },
   { name: "Bang Seymour", at: D(18, '13:00'), direction: 'in', duration: '0:26', transcript: 'T10' },
   { name: "Oyisku 🤍", at: D(21, '20:00'), direction: 'in', duration: '0:44', transcript: 'T03' },
+  { name: '0812-0000-0114', at: D(23, '15:14'), direction: 'in', duration: '', transcript: 'T06' },
   { name: 'Bu Sinta TK', at: D(0, '13:30'), direction: 'in', duration: '' },
 ];
 const VIDEOS = [
@@ -196,21 +295,39 @@ const VIDEOS = [
 ];
 
 // ---- Aplikasi lain: [hari, judul, keterangan, isi]
+const CALENDAR = [
+    [-35, "Ingat: kursi kerja Oris", "Seymour sudah mengingatkan"],
+    [-25, "Lauk dari Mama Yuri", "Kosongkan kulkas"],
+    [-4, "Deadline ilustrasi Oris", "Jangan diajak ngobrol"],
+    [0, "Hari Luar Angkasa TK B", "Bawa cincin"],
+    [2, "Ulang tahun ke-5 Saka", "Sup pagi, kue Saturnus"],
+    [8, "Makan di rumah Ibu", "Rawon"],
+    [15, "Planetarium bertiga", "3 tiket"],
+    [21, "Beli galon", ""],
+    [73, "Anniversary jadian", ""],
+    [117, "Ulang tahun Oris", ""],
+    [257, "Ulang tahun Ranu", ""],
+  ];
 const pick = (...rows) => rows.filter(r => r[0] <= DAY).map(r => r.slice(1));
 const memo = DAY >= 2 && DAY < 15;
 const APPS = {
-  notes: DAY >= 27 ? [] : pick(
-    [-99,'Belanja minggu ini','Disematkan','Telur, galon, susu Saka, lem (buat cincin), kopi Oris. Jangan lupa satu barang lagi (pasti lupa)'],
-    [-99,'Jangan dilupakan soal Saka','Disematkan','Nggak suka daun bawang. Tidur harus lampu lorong nyala. Kalau nangis, jangan ditanya dulu, dipeluk dulu'],
-    [-99,'Ide hadiah Oris','Keluarga','Mug penghangat (biar kopinya nggak dingin). Kursi kerja. Gantungan barunya? Jangan, dia sayang yang lama padahal udah pudar'],
-    [-99,'Pertanyaan aneh','Saka','"Saturnus kalau cincinnya lepas, masih Saturnus?" "Ayah waktu kecil udah jadi ayah belum?"'],
-    [-99,'Tumbuh kembang','Saka','Kata pertama: Yah. Papa protes 3 hari. Umur 4: bisa pakai sepatu sendiri, kebalik'],
-    [-99,'Random jam 1 pagi','Personal','Kenapa orang bisa hafal suara langkah orang lain'],
-    [-99,'Anniversary','Keluarga','Tempat balas budi. Pesan meja pojok. Jangan pura-pura kaget'],
-    [-99,'Rapat','Work','Denah blok C, tenggat Jumat, Pak Jaya minta opsi kedua'])
+  notes: DAY >= 27 ? [] : pick(...[
+    [-99, "Belanja minggu ini", "Disematkan", "Telur, galon, susu Saka, lem (buat cincin), kopi Oris. Jangan lupa satu barang lagi (pasti lupa)"],
+    [-99, "Jangan dilupakan soal Saka", "Disematkan", "Nggak suka daun bawang. Tidur harus lampu lorong nyala. Kalau nangis, jangan ditanya dulu, dipeluk dulu"],
+    [-99, "Random jam 1 pagi", "Personal", "Kenapa orang bisa hafal suara langkah orang lain"],
+    [-99, "Ide hadiah Oris", "Family", "Mug penghangat (biar kopinya nggak dingin). Kursi kerja. Gantungan barunya? Jangan, dia sayang yang lama padahal udah pudar"],
+    [-99, "Anniversary", "Family", "Tempat balas budi. Pesan meja pojok. Jangan pura-pura kaget"],
+    [3, "Hadiah", "Saka", "“Hadiah yang paling disukai: kardusnya”"],
+    [14, "Akhir-akhir ini sering lupa habis ngapain", "Personal", "“Akhir-akhir ini sering lupa habis ngapain”"],
+    [-99, "Panggilan (biar nggak salah)", "Family", "Mertua: Mama Yuri, Papa Hendra. Seymour dipanggil Bang. Saka manggil Om"],
+    [-99, "Pertanyaan aneh", "Saka", "“Saturnus kalau cincinnya lepas, dia masih Saturnus?” “Ayah waktu kecil udah jadi ayah belum?”"],
+    [-99, "Tumbuh kembang", "Saka", "Kata pertama: Yah. Papa protes 3 hari. Umur 4: bisa pakai sepatu sendiri, kebalik"],
+    [-99, "Rapat", "Work", "Denah blok C, tenggat Jumat, Pak Jaya minta opsi kedua"],
+  ])
     .concat(memo ? [['Tanpa judul', '', 'Aku nggak ingat persis pertama kali lihat kamu. Orang bilang harusnya aku cerita itu dengan bangga, tapi yang aku punya cuma suara kamu dan sesuatu warna kuning<br><br>Selebihnya aku ingat semua. Cara kamu ngetik kalau panik. Kopi kamu. Muka kamu waktu dia manggil aku duluan<br><br>Kalau suatu hari aku lupa urutannya, nggak apa-apa. Yang penting aku sempat di sini']] : []),
-  calendar: pick([-99,'Deadline ilustrasi Oris','H-4','Jangan diajak ngobrol'],[-99,'Hari Luar Angkasa TK B','Day 0','Bawa cincin'],[-99,'Ulang tahun ke-5 Saka','+2 hari','Kue Saturnus'],[-99,'Makan di rumah Ibu','+8 hari','Rawon'],[-99,'Planetarium bertiga','+15 hari','3 tiket'],[-99,'Beli galon','+21 hari',''],[-99,'Anniversary jadian','+73 hari',''],[-99,'Ulang tahun Oris','+117 hari',''],[-99,'Ulang tahun Ranu','+257 hari','']),
+  calendar: CALENDAR.map(([d, a, n]) => [a, d ? (d > 0 ? '+' + d + ' hari' : 'H' + d) : 'Day 0', n]),
   phone: pick(
+    [23, "0812-0000-0114", "", "Oris: Halo? Ini nomornya Ranu?<br>Ranu: Iya. Ini siapa<br>Oris: Aku yang waktu itu. Kamu... baik-baik aja?<br>Ranu: Yang waktu kapan<br>(sambungan terputus)"],
     [-75, "Oyisku 🤍", "0:36", "Oris: 37,8, Mas<br>Ranu: Udah minum obat?<br>Oris: Udah. Kompres udah. Minum udah<br>Ranu: Kamu udah minum belum<br>Oris: ...Belum<br>Ranu: Minum dulu, Sayang"],
     [-60, "Ibu", "0:41", "Ibu: Mas, wis sampai rumah?<br>Ranu: Nggih, sudah, Bu<br>Ibu: Helmnya diganti ya<br>Ranu: Bu, aku naik mobil<br>Ibu: Ya kalau sewaktu-waktu. Ngeyel banget anak iku<br>Ranu: Nggih, Bu"],
     [-25, "Mama Yuri", "0:33", "Mama Yuri: Ranu, lauknya sudah sampai?<br>Ranu: Sudah, Ma. Makasih<br>Mama Yuri: Sudah dimasukkan kulkas?<br>Ranu: ...Sebentar lagi<br>Mama Yuri: Sekarang. Mama tunggu"],
@@ -224,7 +341,23 @@ const APPS = {
     [12, "Wildan", "0:24", "Wildan: Mas, lu di mana<br>Ranu: Di rumah. Kenapa<br>Wildan: Ibu nungguin<br>Ranu: Nungguin apa<br>Wildan: ...Nggak tau. Nungguin aja"],
     [18, "Bang Seymour", "0:26", "Seymour: Ran, lu sehat?<br>Ranu: Sehat, Bang<br>Seymour: Adek gue bilang lu belum makan<br>Ranu: Udah. Tadi bareng dia<br>Seymour: Dia dari pagi sama gue"],
     [21, "Oyisku 🤍", "0:44", "Ranu: Kamu di mana<br>Oris: Di sini<br>Ranu: Aku nggak lihat<br>Oris: Lihat aku dulu. Pelan-pelan aja<br>Ranu: ...Kok kamu ngomongnya gitu<br>Oris: Gitu gimana, Mas? Aku selalu gitu<br>(sambungan terputus)"]),
-  mail: pick([-99,'Tiket Yogyakarta','3 orang','Kereta dan hotel.'],[-99,'Reservasi meja pojok','Anniversary','Terkonfirmasi.'],[1,'Invoice Bu Yani','Katering','Lunas.'],[15,'E-tiket planetarium','3 orang','Status: digunakan 1'],[-12,'Tagihan listrik','PLN','Tagihan bulan ini.'],[-11,'Roket kardus dikirim','Toko mainan','Pesanan dalam pengiriman.'],[-8,'Notulen rapat denah blok C','Kantor','Notulen terlampir.'],[-5,'Revisi halaman 7','Klien Oris','"Bulannya kurang ramah"'],[-3,'Rundown Hari Luar Angkasa','TK B','Rundown terlampir.'],[1,'Foto kegiatan','TK B','Foto Hari Luar Angkasa.']),
+  mail: pick(...[
+    [24, "Daftar hadir minggu ini", "TK B Matahari", "Nama siswa: (kolom kosong)"],
+    [16, "Sinkronisasi foto selesai", "Penyimpanan awan", "0 item baru. 0 item dihapus."],
+    [15, "E-tiket 3 orang", "Planetarium", "Status: digunakan 1"],
+    [9, "Re: Revisi denah", "Kantor", "Pak Jaya: Sudah diterima. Ada satu lembar kosong, apakah sengaja?"],
+    [1, "Invoice ulang tahun Saka", "Bu Yani Katering", "Nasi kuning dan mie ulang tahun. Status: lunas."],
+    [1, "Foto kegiatan Hari Luar Angkasa", "TK B Matahari", "Terlampir 24 foto. Saturnus muncul di 19 di antaranya."],
+    [-2, "Paket diterima: drum mini", "Toko daring", "Pengirim: Wisesa. “Sudah dibilang jangan, jadi saya beli.”"],
+    [-3, "Rundown Hari Luar Angkasa", "TK B Matahari", "08.00 parade planet, 09.00 pentas urutan planet, 10.00 bekal bersama."],
+    [-5, "Revisi halaman 7", "Klien Oris (diteruskan Oris)", "“Bulannya kurang ramah.” Catatan Oris saat meneruskan: “Mas. Baca. Aku butuh saksi.”"],
+    [-8, "Notulen rapat denah blok C", "Kantor", "Tindak lanjut: Ranu (opsi kedua), Marlo (ukuran ulang), Jusa (jadwal), Jendral (konsumsi)."],
+    [-11, "Pesanan dikirim: Roket Kardus Jumbo", "Toko mainan", "Perhatian: perlu dirakit orang dewasa. Tinggi 140 cm."],
+    [-12, "Tagihan bulan ini tersedia", "Listrik", "Pemakaian naik dibanding bulan lalu."],
+    [-40, "Re: Jadwal lapangan blok C", "Kantor, Pak Jaya", "Mas Ranu, survei dimajukan. Mohon siapkan denah cetak. Kopi saya yang traktir."],
+    [-132, "E-tiket Jakarta–Yogyakarta, 3 penumpang", "Kereta & hotel", "Penumpang: Ranu Adiwangsa, Orison Kwon, Saka Adiwangsa Kwon. Hotel 3 malam, 1 kasur besar."],
+    [-292, "Reservasi Anda dikonfirmasi", "Restoran (meja pojok)", "Meja pojok untuk 2 orang, 19.00. Catatan tamu: “Tolong jangan taruh bon di depan yang satunya.”"],
+  ]),
   safari: [['kenapa Saturnus punya cincin', 'Tab', 'Cincinnya dari es dan batu.'], ['sup untuk anak', 'Tab', 'Resep.'], ['harga kartu Pokémon', 'Tab', 'Pencarian.'], ['roket mainan', 'Tab', 'Pencarian.']],
   clock: [['Mas bangun', 'Alarm', 'Aktif'], ['Jemput Saka', 'Alarm', 'Aktif'], ['INI BENERAN', 'Alarm', 'Aktif'], ['19:58', 'Tanpa nama', 'Aktif']],
   weather: [['Jakarta 28°', 'Berawan', 'H:30° L:24°']],
