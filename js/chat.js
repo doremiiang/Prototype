@@ -58,7 +58,21 @@
   window.chatPending = id => { const c = CHATS.find(x => x.id === id); return !!c && timeline(c).some(m => m.pending); };
   const unread = c => visible(c).filter(m => m.from !== 'me' && m.show > (save.seen[c.id] || 0)).length;
 
-  const av = c => c.foto ? `<img class="av" src="${c.foto}" alt="">` : `<span class="av">${esc(c.name[0])}</span>`;
+  const HUE = ['#c2556b', '#3b7dd8', '#2a9d8f', '#d9822b', '#7a5cc7', '#4c956c', '#b5651d', '#5c6bc0'];
+  const hue = n => HUE[[...n].reduce((a, x) => a + x.codePointAt(0), 0) % HUE.length];
+  const av = c => c.foto ? `<img class="av" src="${c.foto}" alt="">` : `<span class="av" style="background:${hue(c.name)};color:#fff">${esc(c.name[0])}</span>`;
+  const GRUP = ['kecil', 'adiwangsa', 'karsa', 'tk', 'tim'];
+  // stiker, foto, video, dan voice note tampil sebagai media, bukan teks dalam kurung
+  function isi(t) {
+    if (/^(\[stiker[^\]]*\]\s*)+$/.test(t)) return `<span class="stk">${t.includes('nangis') ? '😭' : ['🪐', '🚀', '⭐'].slice(0, t.match(/\[/g).length).join('')}</span>`;
+    const m = t.match(/^\[(foto|video|voice note)[ :]*([^\]]*)\]\s*([\s\S]*)$/);
+    if (!m) return esc(t);
+    const [, jenis, ket, sisa] = m;
+    const kotak = jenis === 'voice note'
+      ? `<span class="vn">▶ <i></i> ${esc(ket.slice(0, 4))}</span><em>${esc(ket.slice(4).replace(/^:\s*/, ''))}</em>`
+      : `<span class="media">${jenis === 'video' ? '▶' : '📷'}<small>${esc(ket)}</small></span>`;
+    return kotak + esc(sisa);
+  }
   const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   const ICON = { chats: 'M4 5h16v11H9l-5 4z', calls: 'M6 3l3 5-2 2c1 3 4 6 7 7l2-2 5 3-2 3C10 22 2 14 3 5z' };
   let query = '';
@@ -99,11 +113,14 @@
     const bubbles = shown.filter(m => m.from !== 'ghost' || flash(c, m)).map(m => {
       const d = new Date(m.t).toLocaleDateString('id-ID', { day: 'numeric', month: 'long' });
       const sep = d !== day ? `<div class="wa-day">${day = d}</div>` : '';
-      const head = sep || m.from !== prev;
-      prev = m.from;
       const them = m.from !== 'me';
+      const g = them && GRUP.includes(c.id) && m.text.match(/^([^:\n\[]{1,24}):\s+([\s\S]*)$/);
+      const nama = g ? g[1] : c.name, teks = g ? g[2] : m.text;
+      const kunci = them ? m.from + nama : 'me';
+      const head = sep || kunci !== prev;
+      prev = kunci;
       const read = !them && shown.some(x => x.from === 'them' && x.show > m.show);
-      return `${sep}<div class="km ${them ? '' : 'me'} ${head ? 'head' : ''}">${them ? (head ? av(c) : '<span class="gap"></span>') : ''}<div class="col">${them && head ? `<span class="who">${esc(c.name)}</span>` : ''}<div class="line"><div class="bub ${them ? '' : 'me'}">${esc(m.text)}</div>${m.from === 'ghost' ? '' : `<time>${them ? '' : tick2(read)}${hm(m.t)}</time>`}</div></div></div>`;
+      return `${sep}<div class="km ${them ? '' : 'me'} ${head ? 'head' : ''}">${them ? (head ? av(g ? { name: nama } : c) : '<span class="gap"></span>') : ''}<div class="col">${them && head ? `<span class="who" style="color:${hue(nama)}">${esc(nama)}</span>` : ''}<div class="line"><div class="bub ${them ? '' : 'me'}">${isi(teks)}</div>${m.from === 'ghost' ? '' : `<time>${them ? '' : tick2(read)}${hm(m.t)}</time>`}</div></div></div>`;
     }).join('');
     return `<div class="wa-nav"><button data-back aria-label="Kembali">‹</button>${av(c)}<h2>${esc(c.name)}<small>${typing ? 'mengetik…' : shown.some(m => m.from === 'them' && now() - m.show < 120000) ? 'online' : ''}</small></h2></div>
       <div class="wa-msgs">${bubbles}${typing ? '<div class="bub typing"><i></i><i></i><i></i></div>' : ''}</div>
