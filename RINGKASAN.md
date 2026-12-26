@@ -51,6 +51,9 @@ Data cerita di js/data.js, nama Ranu, passcode 0670, kedua wallpaper, Jakarta, U
 - Foto Saka mulai berkurang di Day +15.
 - Cuaca Jakarta, label Indonesia.
 
+## Pembaruan foto, lagu, YouTube (26 Des 2026)
+Sudah terpasang; detail di CHANGELOG.md. Menggantikan catatan lama soal CoComelon, ID video, dan placeholder. Perlu dites di HP.
+
 ## Keterbatasan saat ini
 - YouTube hanya menampilkan riwayat yang disebut draf; ID video tidak tersedia sehingga halaman detail memakai placeholder.
 - Voice Memos belum memiliki file audio asli; durasi dan transkrip disimulasikan.

@@ -294,3 +294,8 @@ Pembaruan terbaru ditulis paling atas. File ini diperbarui di setiap kiriman.
 ## Selanjutnya
 - Tahap 3: header seragam, ikon lebih detail, dan tampilan khusus untuk app lain.
 - Nanti: Supabase untuk push saat aplikasi tertutup.
+
+## 26 Des 2026: foto, lagu, YouTube
+- Foto dari assets/img dipasang (P09, P24, P32) dan 12 foto baru ditambahkan.
+- Music berisi 5 lagu LNGSHOT (daftar saja, tanpa audio).
+- YouTube memakai 3 video asli; CoComelon diganti Ms Rachel.
