@@ -131,3 +131,14 @@ img.av { object-fit:cover; }
 #chatRoot .wa-call-confirm>div { width:78%; padding:24px; display:flex; flex-direction:column; align-items:center; gap:12px; border-radius:18px; background:#fff; box-shadow:0 12px 40px #0003; }
 #chatRoot .wa-call-confirm small { color:#888; }
 #chatRoot .wa-call-confirm button { margin-top:8px; padding:9px 18px; border-radius:18px; background:#128c7e; color:#fff; }
+
+/* media, nama pengirim grup, dan latar ruang chat */
+.wa-msgs { background:#efe7de radial-gradient(rgba(120,100,70,.13) 1px, transparent 1.5px) 0 0/18px 18px; }
+.km .who { font-weight:600; }
+.km .bub { box-shadow:0 1px 1px rgba(0,0,0,.12); }
+.stk { display:block; font-size:54px; line-height:1.15; }
+.media { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; width:190px; max-width:100%; height:140px; margin:1px 0 4px; border-radius:10px; background:linear-gradient(160deg,#8aa0b4,#4d6074); color:#fff; font-size:28px; text-align:center; }
+.media small { padding:0 10px; font-size:11px; }
+.vn { display:flex; align-items:center; gap:9px; min-width:170px; color:#128c7e; }
+.vn i { flex:1; height:16px; background:repeating-linear-gradient(90deg,#9aa 0 2px,transparent 2px 5px); }
+.bub em { display:block; margin-top:3px; font-size:12px; color:#777; }
