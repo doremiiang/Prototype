@@ -9,11 +9,11 @@
 #chatRoot .wa-row { display:flex; gap:12px; width:100%; padding:11px 16px; text-align:left; }
 #chatRoot .wa-row:active { background:#e5e5ea; }
 .av { flex:none; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; background:#c7c7cc; color:#fff; font-size:20px; }
-.rt { flex:1; min-width:0; border-bottom:.5px solid #c6c6c8; }
-.r1, .r2 { display:flex; justify-content:space-between; gap:8px; }
-.r1 { font-size:17px; } .r1 time { font-size:14px; color:#8e8e93; }
-.r2 { font-size:15px; color:#8e8e93; padding-bottom:8px; }
-.r2 span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.wa-row .rt { flex:1; min-width:0; border-bottom:.5px solid #c6c6c8; }
+.wa-row .r1, .wa-row .r2 { display:flex; justify-content:space-between; gap:8px; }
+.wa-row .r1 { font-size:17px; } .wa-row .r1 time { font-size:14px; color:#8e8e93; }
+.wa-row .r2 { font-size:15px; color:#8e8e93; padding-bottom:8px; }
+.wa-row .r2 span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .r2 i, .badge { min-width:20px; padding:0 6px; border-radius:10px; background:#25d366; color:#fff; font:600 12px/20px var(--font); font-style:normal; text-align:center; }
 .wa-nav { display:flex; align-items:center; gap:10px; padding:54px 10px 8px; background:#f6f6f6; border-bottom:.5px solid #c6c6c8; }
 #chatRoot .wa-nav button { color:#007aff; font-size:32px; padding:0 8px; }
@@ -59,7 +59,7 @@ img.av { object-fit:cover; }
 /* layout daftar & ruang chat ala HP-Kino, warna WhatsApp */
 .wa-head { display:flex; align-items:center; gap:18px; padding:56px 18px 10px; } .wa-head h1 { flex:1; font-size:22px; }
 .wa-head svg, .wa-tabs svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linejoin:round; }
-#chatRoot .wa-row { padding:9px 18px; gap:13px; } .wa-row .rt { border:0; padding-top:3px; } .r1 { font-size:16px; } .r1 time { font-size:12px; }
+#chatRoot .wa-row { padding:9px 18px; gap:13px; } .wa-row .rt { border:0; padding-top:3px; } .wa-row .r1 { font-size:16px; } .wa-row .r1 time { font-size:12px; }
 .av { border-radius:18px; }
 #chatRoot .wa-tabs button { display:flex; flex-direction:column; align-items:center; gap:3px; font-size:10px; }
 .wa-nav { background:#efe7de; border:0; }
