@@ -4,7 +4,8 @@
   if (DAY === 28) {
     const d = new Date().toLocaleDateString('id-ID', { weekday: 'long', month: 'long', day: 'numeric' });
     const jam = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-    screen.insertAdjacentHTML('beforeend', `<div class="reset"><h1>Halo</h1><p>${d} · ${jam}</p><p class="note">Nanda. Kuning. Bilang makasih.</p></div>`);
+    screen.insertAdjacentHTML('beforeend', `<div class="reset"><h1>Halo</h1><p>${d} · ${jam}</p><p class="note">Nanda. Kuning. Bilang makasih.</p><button class="again" type="button">Ulang dari awal</button></div>`);
+    screen.querySelector('.reset .again').onclick = () => location.replace(location.pathname + '?reset');
     return;
   }
   const btn = screen.appendChild(document.createElement('button'));
